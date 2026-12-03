@@ -58,16 +58,16 @@ class PageTests(unittest.TestCase):
         self.at.button(key=f"pick_{SEEDED[0]}").click().run()
         self.assertFalse(self.at.exception)
         self.assertEqual([t.label for t in self.at.tabs],
-                         ["Meal plan", "All dishes", "Price table", "How it was read"])
+                         ["Your order", "All dishes", "Prices", "How it works"])
         captions = " ".join(c.value for c in self.at.caption)
-        self.assertIn("Checked by the code", captions)
+        markdown = " ".join(m.value for m in self.at.markdown); self.assertIn("Checked by the code", captions + markdown)
 
     @unittest.skipUnless(SEEDED, "no seeds generated yet")
     def test_table_settings_change_the_plan_heading(self):
         self.at.button(key=f"pick_{SEEDED[0]}").click().run()
         self.at.number_input(key="party_size").set_value(4).run()
         subheaders = " ".join(s.value for s in self.at.subheader)
-        self.assertIn("A meal for 4 people", subheaders)
+        markdown = " ".join(m.value for m in self.at.markdown); self.assertIn("Your order for 4 people", markdown)
 
     @unittest.skipUnless(SEEDED, "no seeds generated yet")
     def test_choosing_another_menu_returns_to_the_picker(self):

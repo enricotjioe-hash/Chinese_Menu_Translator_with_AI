@@ -24,6 +24,7 @@ from __future__ import annotations
 
 import dataclasses
 import hashlib
+import html
 import io
 import json
 import sys
@@ -67,7 +68,6 @@ from menu_vision.recommend import (  # noqa: E402
     Recommendation,
     ScoredDish,
     build_plan,
-    budget_line,
 )
 from menu_vision.report import (  # noqa: E402
     items_dataframe,
@@ -133,6 +133,31 @@ def _page_setup() -> None:
           .staff-card .big { font-size: 2.1rem; font-weight: 700; line-height: 1.25; }
           .staff-card .ask { font-size: 1.25rem; margin-top: 0.4rem; }
           .staff-card .en { font-size: 0.85rem; opacity: 0.75; margin-top: 0.3rem; }
+          .staff-card ol { text-align: left; font-size: 1.5rem; font-weight: 700;
+            line-height: 1.5; margin: 0.4rem 0 0.4rem 1.6rem; padding: 0; }
+          /* Streamlit's caption grey measured 4.1:1 on the paper colour (axe);
+             inheriting the text colour at 80% clears 4.5:1 in both themes. */
+          [data-testid="stCaptionContainer"] { color: inherit !important; opacity: 0.8; }
+          /* Same for the yellow warning text (4.07:1); the yellow box still signals it. */
+          [data-testid="stAlert"]:has([data-testid="stAlertContentWarning"]),
+          [data-testid="stAlert"]:has([data-testid="stAlertContentWarning"]) * {
+            color: inherit !important; }
+          .mv-brand { font-family: serif; font-weight: 700; font-size: 1.3rem; }
+          .order-sum { display: flex; flex-wrap: wrap; align-items: baseline;
+            gap: 0.2rem 0.9rem; padding: 0.85rem 1rem; border-radius: 10px;
+            background: rgba(166, 64, 45, 0.07); margin: 0.2rem 0 0.4rem; }
+          .order-sum .total { font-size: 1.9rem; font-weight: 700; line-height: 1.1; }
+          .order-sum .meta { opacity: 0.8; }
+          .order-list { list-style: none; margin: 0.1rem 0 0.6rem !important;
+            padding: 0 !important; }
+          .order-list li { margin: 0 !important; }
+          .order-list li { display: flex; justify-content: space-between; gap: 1rem;
+            padding: 0.7rem 0.1rem; border-bottom: 1px solid rgba(128, 112, 100, 0.25); }
+          .order-list .cn { font-weight: 700; font-size: 1.08rem; }
+          .order-list .en { font-size: 0.88rem; opacity: 0.8; }
+          .order-list .why { font-size: 0.8rem; opacity: 0.72; margin-top: 0.1rem; }
+          .order-list .price { font-weight: 700; white-space: nowrap; text-align: right; }
+          .order-list .unit { display: block; font-weight: 400; font-size: 0.8rem; opacity: 0.75; }
           @media (max-width: 640px) {
             .block-container, [data-testid="stMainBlockContainer"] {
               padding-left: 0.8rem !important; padding-right: 0.8rem !important;
@@ -298,11 +323,16 @@ def _rescan() -> None:
 # --------------------------------------------------------------------------- #
 # Page sections
 # --------------------------------------------------------------------------- #
-def _brand() -> None:
+def _brand(compact: bool = False) -> None:
+    if compact:
+        # Once a menu is open the page is about that menu: the name stays as a
+        # quiet anchor and the tagline goes.
+        st.html('<div class="mv-brand">Menu Vision</div>')
+        return
     st.markdown("# Menu Vision")
-    st.caption(
-        "Photograph a Chinese menu. Every dish is translated and explained, the AI's "
-        "guesses are checked, and a meal is picked for your table and budget."
+    st.markdown(
+        "Point your phone at a Chinese menu. See what every dish is, what to order "
+        "for your table, and how to ask for it."
     )
 
 
@@ -364,14 +394,13 @@ def _sample_gallery() -> None:
 
 
 def _menu_chosen(current: dict) -> None:
-    """Once a menu is open, the picker folds to one line so the result is on screen."""
-    st.markdown("### 1 · Your menu")
+    """Once a menu is open, the picker folds to one line so the answer is on screen."""
     source = {"sample": "sample photo", "upload": "your photo", "camera": "camera photo",
               "saved": "saved menu"}.get(current.get("source", ""), "menu")
     label = f"{current.get('name') or 'Saved menu'} · {source}"
     with st.container(border=True, horizontal=True, vertical_alignment="center"):
         st.markdown(f":material/menu_book: {label}", width="stretch")
-        st.button("Choose another menu", icon=":material/swap_horiz:", key="change_menu",
+        st.button("Other menu", icon=":material/swap_horiz:", key="change_menu",
                   on_click=_close_menu, type="tertiary")
 
 
@@ -423,7 +452,7 @@ def _table_summary() -> str:
     return " · ".join(parts)
 
 
-def _table_settings() -> TasteProfile:
+def _table_settings(compact: bool = False) -> TasteProfile:
     """Party, budget, taste and restrictions: the things only the diner knows."""
     stored, _warnings = _stated_profile()
 
@@ -440,8 +469,10 @@ def _table_settings() -> TasteProfile:
     seed("adventure", float(stored.adventurousness))
     seed("diet_notes", stored.dietary_notes)
 
-    st.markdown("### 2 · Your table")
-    with st.expander(_table_summary(), icon=":material/groups:"):
+    if not compact:
+        st.markdown("### 2 · Your table")
+    label = f"For {_table_summary()}" if compact else _table_summary()
+    with st.expander(label, icon=":material/groups:"):
         left, right = st.columns(2, gap="medium")
         with left:
             st.number_input("How many people?", 1, 12, key="party_size")
@@ -553,51 +584,50 @@ def _result_for(current: dict, translate: bool, has_key: bool) -> tuple[MenuResu
 # Result header
 # --------------------------------------------------------------------------- #
 def _header(result: MenuResult, meta: dict, has_key: bool) -> None:
+    """Restaurant, what kind of menu it is, and any rule printed on it."""
     stats = summary(result)
     image_bytes = meta.get("image")
-    left, right = st.columns([0.27, 0.73], gap="medium", vertical_alignment="top")
-    with left:
-        if image_bytes:
+    st.markdown(f"## {meta.get('restaurant') or 'This menu'}")
+    with st.container(horizontal=True, gap="xsmall", wrap=True):
+        st.badge(_plural(stats["items"], "dish", "dishes"), color="primary",
+                 icon=":material/restaurant:")
+        if stats["priced"]:
+            span = (f"¥{stats['price_min']:g}–{stats['price_max']:g}"
+                    if stats["priced"] > 1 else f"¥{stats['price_min']:g}")
+            st.badge(span, color="orange")
+        else:
+            st.badge("no prices printed", color="gray")
+        fact = result.metrics.get("fact_check") or {}
+        if fact.get("dishes_checked"):
+            st.badge(
+                "Fact-checked", color="green", icon=":material/fact_check:",
+                help="The code compared the AI's guesses with the characters in each dish "
+                     "name (辣 = spicy, 肉 = not vegetarian, 花生 = peanut) and corrected "
+                     f"{_plural(fact.get('corrections', 0), 'guess', 'guesses')} that disagreed.",
+            )
+        if meta.get("origin") == "saved":
+            st.badge(f"Saved {_when(meta.get('when', ''))}", color="gray",
+                     icon=":material/bookmark:")
+        else:
+            seconds = (stats["total_ms"] or 0) / 1000
+            st.badge(f"Read in {seconds:.0f}s", color="gray", icon=":material/timer:")
+    for note in result.notes:
+        st.info(f"**Menu rule:** {note.get('cn', '')}  \n{note.get('en', '')}",
+                icon=":material/info:")
+    if result.warnings:
+        st.warning("\n\n".join(result.warnings[:3]), icon=":material/warning:")
+    if image_bytes:
+        # The diner is holding the menu; the photo is a check, not the headline.
+        with st.expander("Menu photo", icon=":material/image:"):
             st.image(
-                thumbnail(image_bytes, _fit(_display_size(image_bytes) or result.image_size, 700, 420),
-                          background=_mat()),
+                thumbnail(image_bytes, _fit(_display_size(image_bytes) or result.image_size,
+                                            900, 900), background=_mat()),
                 width="stretch", alt="The menu photo",
             )
-    with right:
-        st.markdown(f"## {meta.get('restaurant') or 'This menu'}")
-        with st.container(horizontal=True, gap="xsmall", wrap=True):
-            st.badge(_plural(stats["items"], "dish", "dishes"), color="primary",
-                     icon=":material/restaurant:")
-            if stats["priced"]:
-                span = (f"¥{stats['price_min']:g}–{stats['price_max']:g}"
-                        if stats["priced"] > 1 else f"¥{stats['price_min']:g}")
-                st.badge(span, color="orange")
-            else:
-                st.badge("no prices printed", color="gray")
-            if meta.get("origin") == "saved":
-                st.badge(f"Saved menu · {_when(meta.get('when', ''))}", color="gray",
-                         icon=":material/bookmark:")
-            else:
-                seconds = (stats["total_ms"] or 0) / 1000
-                st.badge(f"Read just now in {seconds:.0f}s", color="gray", icon=":material/timer:")
-            fact = result.metrics.get("fact_check") or {}
-            if fact.get("dishes_checked"):
-                st.badge(
-                    f"Fact-checked · {_plural(fact.get('corrections', 0), 'correction')}",
-                    color="green", icon=":material/fact_check:",
-                    help="The code compared the AI's guesses with the characters in each "
-                         "dish name (辣 = spicy, 肉 = not vegetarian, 花生 = peanut) and "
-                         "corrected any that disagreed.",
-                )
-        for note in result.notes:
-            st.info(f"**Menu rule:** {note.get('cn', '')}  \n{note.get('en', '')}",
-                    icon=":material/info:")
-        if result.warnings:
-            st.warning("\n\n".join(result.warnings[:3]), icon=":material/warning:")
-        if has_key and meta.get("image"):
-            st.button("Read this photo again", icon=":material/refresh:", key="rescan",
-                      on_click=_rescan, type="tertiary",
-                      help="Ignore the saved copy and scan the photo again.")
+            if has_key:
+                st.button("Read this photo again", icon=":material/refresh:", key="rescan",
+                          on_click=_rescan, type="tertiary",
+                          help="Ignore the saved copy and scan the photo again.")
 
 
 # --------------------------------------------------------------------------- #
@@ -640,15 +670,18 @@ def _answer_body(item: EnrichedItem, profile: TasteProfile, reasons: tuple,
             st.caption(note)
 
 
-def _fact_line(item: EnrichedItem) -> None:
+def _fact_chips(item: EnrichedItem) -> None:
+    """The fact check as two quiet chips; the detail is in the chip's tooltip."""
     dish = item.dish
     if dish.checks:
-        st.caption(":green[**Checked:**] " + " ".join(dish.checks))
+        st.badge("Corrected by check" if any("corrected" in c for c in dish.checks)
+                 else "Checked", color="green", icon=":material/fact_check:",
+                 help=" ".join(dish.checks))
     if dish.ai_guess:
-        st.caption(
-            ":orange[**AI guess:**] " + ", ".join(dish.ai_guess)
-            + " (not printed on the menu; ask the staff if it matters to you)"
-        )
+        st.badge("AI guess: " + ", ".join(dish.ai_guess), color="orange",
+                 icon=":material/help:",
+                 help="Not printed on the menu. Ask the staff if it matters to you "
+                      "(the Show staff card has the question in Chinese).")
 
 
 def _feedback_buttons(item: EnrichedItem, scope: str, source: str) -> None:
@@ -673,15 +706,14 @@ def _dish_card(item: EnrichedItem, profile: TasteProfile, reasons: tuple = (), *
     dish = item.dish
     avoid = set(profile.avoid_allergens)
     with st.container(border=True, height="stretch", gap="small"):
-        head_left, head_right = st.columns([0.64, 0.36], vertical_alignment="top")
-        with head_left:
-            st.markdown(f"#### {item.cn}", anchors=False)
-        with head_right:
+        # A horizontal row, not st.columns: columns stack on a phone and pushed
+        # the price onto its own line under the name.
+        with st.container(horizontal=True, vertical_alignment="top", gap="small"):
+            st.markdown(f"#### {item.cn}", anchors=False, width="stretch")
             if item.price_display:
-                st.markdown(f"**{_price_text(item)}**", text_alignment="right", width="stretch")
+                st.markdown(f"**{_price_text(item)}**", text_alignment="right")
             else:
-                with st.container(horizontal_alignment="right"):
-                    st.badge("no price", color="gray")
+                st.badge("no price", color="gray")
         if dish.en:
             st.markdown(f"**{dish.en}**")
         if dish.pinyin:
@@ -705,7 +737,7 @@ def _dish_card(item: EnrichedItem, profile: TasteProfile, reasons: tuple = (), *
                              help="On your avoid list" if allergen in avoid else "Contains this allergen")
                 if len(dish.allergens) > 4:
                     st.badge(f"+{len(dish.allergens) - 4} more", color="gray")
-            _fact_line(item)
+                _fact_chips(item)
 
         st.space("stretch")
         with st.container(horizontal=True, gap="xsmall", wrap=True):
@@ -748,55 +780,65 @@ def _tab_dishes(result: MenuResult, profile: TasteProfile, recs: Recommendation,
 # Meal plan
 # --------------------------------------------------------------------------- #
 def _checklist(check: MealCheck) -> None:
-    """The code's verdict on a meal, one chip per rule."""
-    with st.container(horizontal=True, gap="xsmall", wrap=True):
-        for item in check.checks:
-            label = CHECK_LABELS.get(item.name, item.name)
-            st.badge(label, color="green" if item.passed else "red",
-                     icon=":material/check:" if item.passed else ":material/close:",
-                     help=item.detail)
+    """The code's verdict on a meal: one green line when all is well, reasons when not."""
+    if check.passed:
+        names = ", ".join(CHECK_LABELS.get(c.name, c.name).lower() for c in check.checks
+                          if c.name != "valid dishes")
+        st.markdown(f":green[:material/verified: **Checked by the code:** {names}]")
+        return
     for item in check.failures():
-        st.caption(f":red[**{CHECK_LABELS.get(item.name, item.name)}:**] {item.detail}")
+        st.warning(f"**{CHECK_LABELS.get(item.name, item.name)}:** {item.detail}",
+                   icon=":material/error:")
+    passed = ", ".join(CHECK_LABELS.get(c.name, c.name).lower() for c in check.checks
+                       if c.passed and c.name != "valid dishes")
+    if passed:
+        st.caption(f":green[:material/check:] Still fine: {passed}")
 
 
-def _meal_rows(ids: tuple[int, ...], items_by_id: dict[int, EnrichedItem]) -> None:
+def _order_list(ids, items_by_id: dict[int, EnrichedItem], why: dict[int, str] | None = None) -> None:
+    """The order as a plain list: Chinese name, English, price. No card per dish."""
+    rows = []
     for item_id in ids:
         item = items_by_id.get(item_id)
         if item is None:
             continue
-        with st.container(border=True, horizontal=True, vertical_alignment="center"):
-            st.markdown(f"**{item.cn}** · {item.dish.en}", width="stretch")
-            st.markdown(f"**{_price_text(item) or 'no price'}**")
+        unit = portion_label(item.price_raw)
+        price = html.escape(item.price_display or "no price")
+        reason = (why or {}).get(item_id, "")
+        rows.append(
+            "<li><div>"
+            f'<div class="cn">{html.escape(item.cn)}</div>'
+            f'<div class="en">{html.escape(item.dish.en or "")}</div>'
+            + (f'<div class="why">{html.escape(reason)}</div>' if reason else "")
+            + f'</div><div class="price">{price}'
+            + (f'<span class="unit">{html.escape(unit)}</span>' if unit else "")
+            + "</div></li>"
+        )
+    st.html(f'<ul class="order-list">{"".join(rows)}</ul>')
 
 
-def _plan_card(slot, dish: ScoredDish | None, item: EnrichedItem | None) -> None:
-    with st.container(border=True, gap="xsmall"):
-        left, right = st.columns([0.68, 0.32], vertical_alignment="top")
-        with left:
-            st.badge(slot.slot.upper(), color="primary")
-            st.markdown(f"#### {slot.cn}", anchors=False)
-            if slot.en:
-                st.caption(slot.en)
-        with right:
-            price = _price_text(item) if item is not None else slot.price_display
-            if price:
-                st.markdown(f"**{price}**", text_alignment="right", width="stretch")
-            else:
-                with st.container(horizontal_alignment="right"):
-                    st.badge("no price", color="gray")
-        why = (tuple(r.text for r in dish.reasons if r.component != "budget")[:2]
-               if dish is not None else slot.why[:1])
-        if why:
-            st.caption(" · ".join(why))
+def _staff_order(ids, items_by_id: dict[int, EnrichedItem], key: str) -> None:
+    """The whole order in big Chinese, to turn the phone round at the counter."""
+    names = [items_by_id[i].cn for i in ids if i in items_by_id]
+    english = ", ".join(items_by_id[i].dish.en or items_by_id[i].cn
+                        for i in ids if i in items_by_id)
+    with st.popover("Show order to staff", icon=":material/record_voice_over:",
+                    type="primary", width="stretch", key=key):
+        items = "".join(f"<li>{html.escape(name)}</li>" for name in names)
+        st.html(
+            '<div class="staff-card"><div class="ask">你好！我们要点：</div>'
+            f'<ol>{items}</ol><div class="ask">谢谢！</div>'
+            f'<div class="en">Hello! We would like: {html.escape(english)}. Thank you!</div></div>'
+        )
 
 
 def _review_section(result: MenuResult, profile: TasteProfile, recs: Recommendation,
                     items_by_id: dict[int, EnrichedItem], has_key: bool) -> None:
-    st.subheader("AI review", icon=":material/rate_review:", divider=False)
+    st.markdown("#### Want a second opinion?")
     st.caption(
-        "The plan above is built by rules. The AI can read your notes and the menu's "
-        "own rules, and suggest a better combination from this menu. Its suggestion is "
-        "shown only if the code confirms it keeps your budget and restrictions."
+        "The AI reads your notes (like “halal”) and the menu's own rules, and may suggest "
+        "a better meal from this menu. You only see it if the code confirms it still fits "
+        "your budget and restrictions."
     )
     review_key = ("review", _menu_key(), profile.model_dump_json(exclude={"updated_at"}),
                   tuple(slot.item_id for slot in recs.plan.slots))
@@ -816,17 +858,20 @@ def _review_section(result: MenuResult, profile: TasteProfile, recs: Recommendat
         with st.container(border=True):
             st.markdown("**The AI suggests this instead**")
             st.write(outcome.reason)
-            _meal_rows(outcome.proposed_ids, items_by_id)
-            total = f"¥{outcome.check.total:g}" if outcome.check.total is not None else "unknown"
-            st.caption(f"Total {total} · checked by the code:")
+            total = f"¥{outcome.check.total:g}" if outcome.check.total is not None else "Price unknown"
+            st.html(f'<div class="order-sum"><span class="total">{total}</span>'
+                    f'<span class="meta">{_plural(len(outcome.proposed_ids), "dish", "dishes")}'
+                    "</span></div>")
+            _order_list(outcome.proposed_ids, items_by_id)
             _checklist(outcome.check)
             if outcome.attempts > 1:
                 st.caption("The code rejected the AI's first try and sent it back with the "
                            "reasons; this is its corrected suggestion.")
+            _staff_order(outcome.proposed_ids, items_by_id, key="staff_order_ai")
     elif outcome.verdict == "rejected":
         st.warning(
             "The AI suggested a different meal, but the code rejected it twice, so the "
-            "plan above stands.", icon=":material/gpp_bad:",
+            "order above stands.", icon=":material/gpp_bad:",
         )
         if outcome.check is not None:
             _checklist(outcome.check)
@@ -838,71 +883,75 @@ def _review_section(result: MenuResult, profile: TasteProfile, recs: Recommendat
 def _tab_plan(result: MenuResult, profile: TasteProfile, recs: Recommendation,
               client: object | None, has_key: bool) -> None:
     if not result.items:
-        st.info("No dishes were read from this photo, so there is nothing to plan.")
+        st.info("No dishes were read from this photo, so there is nothing to order.")
         return
     plan = recs.plan
-    st.subheader(f"A meal for {_plural(profile.party_size, 'person', 'people')}",
-                 icon=":material/groups:", divider=False)
-    if plan.slots:
-        st.caption(budget_line(plan))
-    total_label = f"¥{plan.total_known:g}" if plan.total_known is not None else "unknown"
-    per_head = f"¥{plan.per_head:g}" if plan.per_head is not None else "—"
-    a, b, c = st.columns(3)
-    a.metric("Dishes", len(plan.slots), border=True, icon=":material/receipt_long:")
-    b.metric("Total", total_label, border=True, icon=":material/payments:")
-    c.metric("Per person", per_head, border=True, icon=":material/person:")
-
-    if recs.unknown_allergen_ids and profile.avoid_allergens:
-        st.warning("Some dishes in this plan list no allergens. That means unknown, not "
-                   "safe: ask the staff before ordering (each dish has a *Show staff* card).")
-    for note in plan.notes:
-        st.caption(note)
     if not plan.slots:
-        st.info("Nothing could be planned from this menu. Loosen a restriction in "
-                "*Your table* to see the dishes.")
+        st.info("Nothing fits your table on this menu. Loosen a restriction under "
+                "*For …* above to see options.")
+        for note in plan.notes:
+            st.caption(note)
         return
 
     items_by_id = {item.id: item for item in result.items}
-    plan_check = check_meal([slot.item_id for slot in plan.slots], result.items, profile)
-    st.caption("Checked by the code:")
-    _checklist(plan_check)
+    ids = tuple(slot.item_id for slot in plan.slots)
+    st.markdown(f"#### Your order for {_plural(profile.party_size, 'person', 'people')}")
+    total = f"¥{plan.total_known:g}" if plan.total_known is not None else "Price unknown"
+    meta = [_plural(len(plan.slots), "dish", "dishes")]
+    if plan.per_head is not None:
+        meta.append(f"¥{plan.per_head:g} each")
+    if plan.budget:
+        meta.append(f"budget ¥{plan.budget:g}")
+    if plan.unpriced_count:
+        meta.append(f"{plan.unpriced_count} without a printed price")
+    st.html(f'<div class="order-sum"><span class="total">{html.escape(total)}</span>'
+            f'<span class="meta">{html.escape(" · ".join(meta))}</span></div>')
 
-    scored_by_id = {dish.item_id: dish for dish in recs.shortlist}
-    for slot in plan.slots:
-        _plan_card(slot, scored_by_id.get(slot.item_id), items_by_id.get(slot.item_id))
+    _checklist(check_meal(list(ids), result.items, profile))
+    if recs.unknown_allergen_ids and profile.avoid_allergens:
+        st.warning("Some dishes list no allergens. That means unknown, not safe: ask the "
+                   "staff before ordering.", icon=":material/warning:")
 
+    scored = {dish.item_id: dish for dish in recs.shortlist}
+    why = {
+        i: next((r.text for r in scored[i].reasons
+                 if r.polarity == "pro" and r.component != "budget"), "")
+        for i in ids if i in scored
+    }
+    _order_list(ids, items_by_id, why)
+    _staff_order(ids, items_by_id, key="staff_order")
+    notes = [n for n in plan.notes if "allergen" not in n]
+    if notes:
+        st.caption(" ".join(notes))
+
+    st.space("small")
     _review_section(result, profile, recs, items_by_id, has_key)
 
-    planned = {slot.item_id for slot in plan.slots}
-    others = [dish for dish in recs.shortlist if dish.item_id not in planned]
+    planned = set(ids)
+    others = [dish for dish in recs.shortlist if dish.item_id not in planned][:6]
     if others:
         with st.expander("Other good options", icon=":material/list:"):
-            for dish in others[:6]:
-                item = items_by_id.get(dish.item_id)
-                if item is None:
-                    continue
-                with st.container(border=True, horizontal=True, vertical_alignment="center"):
-                    reason = next((r.text for r in dish.reasons
-                                   if r.polarity == "pro" and r.component != "budget"), "")
-                    st.markdown(f"**{dish.cn}** · {dish.en}  \n:gray[{reason}]", width="stretch")
-                    st.markdown(f"**{_price_text(item) or 'no price'}**")
+            _order_list(tuple(d.item_id for d in others), items_by_id,
+                        {d.item_id: next((r.text for r in d.reasons
+                                          if r.polarity == "pro" and r.component != "budget"), "")
+                         for d in others})
 
-    st.subheader("Ask about this menu", icon=":material/forum:", divider=False)
-    question = st.text_input("Your question", key="menu_q", label_visibility="collapsed",
-                             placeholder="Which dish is the mildest? What is good for four people?")
-    menu_answer_key = ("menu", _menu_key())
-    if st.button("Ask", key="menu_ask", icon=":material/send:"):
-        if question.strip():
-            with st.spinner("Thinking"):
-                st.session_state.setdefault("answers", {})[menu_answer_key] = ask_about_menu(
-                    question, result, profile, recs, client=client,
-                    language=_settings().target_language,
-                )
-        else:
-            st.caption("Type a question first.")
-    menu_answer: Answer | None = st.session_state.get("answers", {}).get(menu_answer_key)
-    if menu_answer is not None:
-        st.write(menu_answer.text)
+    with st.expander("Ask a question about this menu", icon=":material/forum:"):
+        question = st.text_input("Your question", key="menu_q", label_visibility="collapsed",
+                                 placeholder="Which dish is the mildest? What is good for four people?")
+        menu_answer_key = ("menu", _menu_key())
+        if st.button("Ask", key="menu_ask", icon=":material/send:"):
+            if question.strip():
+                with st.spinner("Thinking"):
+                    st.session_state.setdefault("answers", {})[menu_answer_key] = ask_about_menu(
+                        question, result, profile, recs, client=client,
+                        language=_settings().target_language,
+                    )
+            else:
+                st.caption("Type a question first.")
+        menu_answer: Answer | None = st.session_state.get("answers", {}).get(menu_answer_key)
+        if menu_answer is not None:
+            st.write(menu_answer.text)
 
 
 # --------------------------------------------------------------------------- #
@@ -1031,16 +1080,16 @@ def main() -> None:
     settings = _settings()
     has_key = bool(settings.llm_api_key)
 
-    _brand()
+    current = st.session_state.get("current")
+    _brand(compact=bool(current))
     translate = _advanced_sidebar(settings)
     if not has_key:
         _setup_notice()
-    current = st.session_state.get("current")
     if current:
         _menu_chosen(current)
     else:
         _menu_input(has_key)
-    stated = _table_settings()
+    stated = _table_settings(compact=bool(current))
     _memory_sidebar(stated)
     for warning in st.session_state.get("data_warnings", []):
         st.sidebar.warning(warning)
@@ -1050,7 +1099,6 @@ def main() -> None:
                    "saved menu or a sample.")
         return
 
-    st.space("small")
     result, meta = _result_for(current, translate, has_key)
     st.session_state["venue"] = venue_key(result, meta.get("restaurant", ""))
 
@@ -1060,7 +1108,7 @@ def main() -> None:
     client = text_client(settings)
 
     _header(result, meta, has_key)
-    tabs = st.tabs(["Meal plan", "All dishes", "Price table", "How it was read"])
+    tabs = st.tabs(["Your order", "All dishes", "Prices", "How it works"])
     with tabs[0]:
         _tab_plan(result, profile, recs, client, has_key)
     with tabs[1]:

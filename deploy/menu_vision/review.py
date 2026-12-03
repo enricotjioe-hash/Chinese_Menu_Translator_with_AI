@@ -236,7 +236,8 @@ Hard rules:
 
 Reply with ONE JSON object only, no markdown:
 {"verdict": "keep" or "change", "reason": "<one or two plain sentences for the \
-students>", "dish_ids": [ids of the full recommended meal]}
+students; name dishes by their Chinese or English name, never by id number>", \
+"dish_ids": [ids of the full recommended meal]}
 """
 
 
