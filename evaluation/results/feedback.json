@@ -1,0 +1,100 @@
+[
+ {
+  "menu": "test",
+  "persona": "solo_tight",
+  "disliked": "酸辣土豆丝",
+  "left_plan": true,
+  "plan_size_after": 1
+ },
+ {
+  "menu": "test",
+  "persona": "four_friends_mild",
+  "disliked": "凉瓜鸡蛋饭",
+  "left_plan": true,
+  "plan_size_after": 6
+ },
+ {
+  "menu": "test",
+  "persona": "vegetarian_pair",
+  "disliked": "西红柿蛋饭",
+  "left_plan": true,
+  "plan_size_after": 1
+ },
+ {
+  "menu": "test",
+  "persona": "peanut_allergy",
+  "disliked": "凉瓜鸡蛋饭",
+  "left_plan": true,
+  "plan_size_after": 4
+ },
+ {
+  "menu": "test",
+  "persona": "halal_trio",
+  "disliked": "凉瓜鸡蛋饭",
+  "left_plan": true,
+  "plan_size_after": 5
+ },
+ {
+  "menu": "test2",
+  "persona": "solo_tight",
+  "disliked": "面筋",
+  "left_plan": true,
+  "plan_size_after": 3
+ },
+ {
+  "menu": "test2",
+  "persona": "four_friends_mild",
+  "disliked": "面筋",
+  "left_plan": true,
+  "plan_size_after": 6
+ },
+ {
+  "menu": "test2",
+  "persona": "vegetarian_pair",
+  "disliked": "面筋",
+  "left_plan": true,
+  "plan_size_after": 4
+ },
+ {
+  "menu": "test2",
+  "persona": "peanut_allergy",
+  "disliked": "面筋",
+  "left_plan": true,
+  "plan_size_after": 4
+ },
+ {
+  "menu": "test2",
+  "persona": "halal_trio",
+  "disliked": "面筋",
+  "left_plan": true,
+  "plan_size_after": 5
+ },
+ {
+  "menu": "test3",
+  "persona": "solo_tight",
+  "disliked": "超浓水牛奶双皮奶",
+  "left_plan": true,
+  "plan_size_after": 0
+ },
+ {
+  "menu": "test3",
+  "persona": "four_friends_mild",
+  "disliked": "超浓水牛奶双皮奶",
+  "left_plan": true,
+  "plan_size_after": 0
+ },
+ {
+  "menu": "test3",
+  "persona": "peanut_allergy",
+  "disliked": "超浓水牛奶双皮奶",
+  "left_plan": true,
+  "plan_size_after": 0
+ },
+ {
+  "menu": "test3",
+  "persona": "halal_trio",
+  "disliked": "超浓水牛奶双皮奶",
+  "left_plan": true,
+  "plan_size_after": 0
+ }
+]

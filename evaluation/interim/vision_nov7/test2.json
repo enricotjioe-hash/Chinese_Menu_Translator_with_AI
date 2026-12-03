@@ -1,0 +1,962 @@
+{
+  "source": "test2.jpg",
+  "image_size": [
+    2000,
+    1125
+  ],
+  "extractor": "vision",
+  "ocr_engine": "",
+  "llm_model": "glm-4.5v",
+  "items": [
+    {
+      "id": 1,
+      "cn": "羊肉串",
+      "price_raw": null,
+      "price_value": null,
+      "currency": "CNY",
+      "price_display": "",
+      "section": "Xinjiang Delicious Barbecue",
+      "ocr_confidence": 0.0,
+      "en_printed": "",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "yáng ròu chuàn",
+        "en": "Grilled Lamb Skewers",
+        "description": "Classic Xinjiang street food featuring marinated chunks of lamb grilled over charcoal, seasoned with cumin, chili powder, and salt.",
+        "ingredients": [
+          "lamb",
+          "cumin",
+          "chili powder",
+          "salt",
+          "oil"
+        ],
+        "category": "grilled meat",
+        "spice_level": 1,
+        "vegetarian": false,
+        "allergens": [
+          "sesame"
+        ],
+        "price_comment": "No price printed for this item on the menu.",
+        "confidence": 1.0,
+        "reason": ""
+      }
+    },
+    {
+      "id": 2,
+      "cn": "羊筋",
+      "price_raw": null,
+      "price_value": null,
+      "currency": "CNY",
+      "price_display": "",
+      "section": "Xinjiang Delicious Barbecue",
+      "ocr_confidence": 0.0,
+      "en_printed": "",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "yáng jīn",
+        "en": "Grilled Lamb Tendons",
+        "description": "Chewy lamb tendons grilled until slightly crispy on the outside while remaining gelatinous inside, seasoned with spices.",
+        "ingredients": [
+          "lamb tendons",
+          "cumin",
+          "chili powder",
+          "salt"
+        ],
+        "category": "offal",
+        "spice_level": 1,
+        "vegetarian": false,
+        "allergens": [],
+        "price_comment": "No price printed for this item on the menu.",
+        "confidence": 1.0,
+        "reason": ""
+      }
+    },
+    {
+      "id": 3,
+      "cn": "羊脆骨",
+      "price_raw": null,
+      "price_value": null,
+      "currency": "CNY",
+      "price_display": "",
+      "section": "Xinjiang Delicious Barbecue",
+      "ocr_confidence": 0.0,
+      "en_printed": "",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "yáng cuì gǔ",
+        "en": "Grilled Lamb Cartilage",
+        "description": "Crunchy lamb cartilage with small bits of meat attached, grilled high heat for a crispy texture.",
+        "ingredients": [
+          "lamb cartilage",
+          "cumin",
+          "spices"
+        ],
+        "category": "offal",
+        "spice_level": 1,
+        "vegetarian": false,
+        "allergens": [],
+        "price_comment": "No price printed for this item on the menu.",
+        "confidence": 1.0,
+        "reason": ""
+      }
+    },
+    {
+      "id": 4,
+      "cn": "羊胆",
+      "price_raw": null,
+      "price_value": null,
+      "currency": "CNY",
+      "price_display": "",
+      "section": "Xinjiang Delicious Barbecue",
+      "ocr_confidence": 0.0,
+      "en_printed": "",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "yáng dǎn",
+        "en": "Grilled Lamb Gallbladder",
+        "description": "Unusual barbecue item; likely lamb gallbladder or possibly a regional typo for lamb liver (羊肝) or lamb testicles (羊蛋). Grilled with heavy seasoning.",
+        "ingredients": [
+          "lamb organ meat",
+          "cumin",
+          "chili",
+          "spices"
+        ],
+        "category": "offal",
+        "spice_level": 2,
+        "vegetarian": false,
+        "allergens": [],
+        "price_comment": "No price printed for this item on the menu.",
+        "confidence": 0.7,
+        "reason": ""
+      }
+    },
+    {
+      "id": 5,
+      "cn": "羊排",
+      "price_raw": null,
+      "price_value": null,
+      "currency": "CNY",
+      "price_display": "",
+      "section": "Xinjiang Delicious Barbecue",
+      "ocr_confidence": 0.0,
+      "en_printed": "",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "yáng pái",
+        "en": "Grilled Lamb Chops",
+        "description": "Lamb ribs or chops grilled with bone-in, coated in cumin and chili spice blend, charred for smoky flavor.",
+        "ingredients": [
+          "lamb ribs",
+          "cumin",
+          "chili powder",
+          "garlic"
+        ],
+        "category": "grilled meat",
+        "spice_level": 1,
+        "vegetarian": false,
+        "allergens": [],
+        "price_comment": "No price printed for this item on the menu.",
+        "confidence": 1.0,
+        "reason": ""
+      }
+    },
+    {
+      "id": 6,
+      "cn": "羊腰子",
+      "price_raw": null,
+      "price_value": null,
+      "currency": "CNY",
+      "price_display": "",
+      "section": "Xinjiang Delicious Barbecue",
+      "ocr_confidence": 0.0,
+      "en_printed": "",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "yáng yāo zi",
+        "en": "Grilled Lamb Kidneys",
+        "description": "Lamb kidneys split open and grilled, developing a creamy, rich interior with a crisp exterior, heavily seasoned.",
+        "ingredients": [
+          "lamb kidneys",
+          "cumin",
+          "chili",
+          "pepper"
+        ],
+        "category": "offal",
+        "spice_level": 2,
+        "vegetarian": false,
+        "allergens": [],
+        "price_comment": "No price printed for this item on the menu.",
+        "confidence": 1.0,
+        "reason": ""
+      }
+    },
+    {
+      "id": 7,
+      "cn": "鸡爪",
+      "price_raw": null,
+      "price_value": null,
+      "currency": "CNY",
+      "price_display": "",
+      "section": "Xinjiang Delicious Barbecue",
+      "ocr_confidence": 0.0,
+      "en_printed": "",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "jī zhǎo",
+        "en": "Grilled Chicken Feet",
+        "description": "Chicken feet grilled until tender and slightly charred, often served with spicy dipping sauce or dry spices.",
+        "ingredients": [
+          "chicken feet",
+          "soy sauce",
+          "chili",
+          "garlic"
+        ],
+        "category": "poultry",
+        "spice_level": 2,
+        "vegetarian": false,
+        "allergens": [
+          "soy"
+        ],
+        "price_comment": "No price printed for this item on the menu.",
+        "confidence": 1.0,
+        "reason": ""
+      }
+    },
+    {
+      "id": 8,
+      "cn": "鸡翅",
+      "price_raw": null,
+      "price_value": null,
+      "currency": "CNY",
+      "price_display": "",
+      "section": "Xinjiang Delicious Barbecue",
+      "ocr_confidence": 0.0,
+      "en_printed": "",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "jì chì",
+        "en": "Grilled Chicken Wings",
+        "description": "Whole chicken wings marinated and grilled over charcoal until golden and juicy, seasoned with savory spices.",
+        "ingredients": [
+          "chicken wings",
+          "soy sauce",
+          "garlic",
+          "five-spice powder"
+        ],
+        "category": "poultry",
+        "spice_level": 1,
+        "vegetarian": false,
+        "allergens": [
+          "soy"
+        ],
+        "price_comment": "No price printed for this item on the menu.",
+        "confidence": 1.0,
+        "reason": ""
+      }
+    },
+    {
+      "id": 9,
+      "cn": "鸡菌",
+      "price_raw": null,
+      "price_value": null,
+      "currency": "CNY",
+      "price_display": "",
+      "section": "Xinjiang Delicious Barbecue",
+      "ocr_confidence": 0.0,
+      "en_printed": "",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "jī jūn",
+        "en": "Grilled Chicken Mushroom",
+        "description": "Likely a specific mushroom variety (possibly 'chicken of the woods') or a regional term; may also be a misspelling of chicken gizzard (鸡胗). Grilled with oil and spices.",
+        "ingredients": [
+          "mushrooms or chicken gizzard",
+          "oil",
+          "salt",
+          "pepper"
+        ],
+        "category": "other",
+        "spice_level": 1,
+        "vegetarian": null,
+        "allergens": [],
+        "price_comment": "No price printed for this item on the menu.",
+        "confidence": 0.6,
+        "reason": ""
+      }
+    },
+    {
+      "id": 10,
+      "cn": "鸡腿",
+      "price_raw": null,
+      "price_value": null,
+      "currency": "CNY",
+      "price_display": "",
+      "section": "Xinjiang Delicious Barbecue",
+      "ocr_confidence": 0.0,
+      "en_printed": "",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "jī tuǐ",
+        "en": "Grilled Chicken Drumsticks",
+        "description": "Whole chicken drumsticks grilled slowly until cooked through with crispy skin, basted with savory marinade.",
+        "ingredients": [
+          "chicken drumsticks",
+          "soy sauce",
+          "honey",
+          "garlic"
+        ],
+        "category": "poultry",
+        "spice_level": 1,
+        "vegetarian": false,
+        "allergens": [
+          "soy"
+        ],
+        "price_comment": "No price printed for this item on the menu.",
+        "confidence": 1.0,
+        "reason": ""
+      }
+    },
+    {
+      "id": 11,
+      "cn": "鸡脆骨",
+      "price_raw": null,
+      "price_value": null,
+      "currency": "CNY",
+      "price_display": "",
+      "section": "Xinjiang Delicious Barbecue",
+      "ocr_confidence": 0.0,
+      "en_printed": "",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "jī cuì gǔ",
+        "en": "Grilled Chicken Cartilage",
+        "description": "Crunchy chicken cartilage (from the breastbone area) grilled quickly for a snappy texture, popular for its unique mouthfeel.",
+        "ingredients": [
+          "chicken cartilage",
+          "cumin",
+          "chili powder"
+        ],
+        "category": "poultry",
+        "spice_level": 1,
+        "vegetarian": false,
+        "allergens": [],
+        "price_comment": "No price printed for this item on the menu.",
+        "confidence": 1.0,
+        "reason": ""
+      }
+    },
+    {
+      "id": 12,
+      "cn": "鸡肉",
+      "price_raw": null,
+      "price_value": null,
+      "currency": "CNY",
+      "price_display": "",
+      "section": "Xinjiang Delicious Barbecue",
+      "ocr_confidence": 0.0,
+      "en_printed": "",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "jī ròu",
+        "en": "Grilled Chicken Meat",
+        "description": "Diced or sliced chicken breast/thigh meat threaded on skewers and grilled, lean and tender.",
+        "ingredients": [
+          "chicken meat",
+          "cumin",
+          "salt",
+          "oil"
+        ],
+        "category": "poultry",
+        "spice_level": 1,
+        "vegetarian": false,
+        "allergens": [],
+        "price_comment": "No price printed for this item on the menu.",
+        "confidence": 1.0,
+        "reason": ""
+      }
+    },
+    {
+      "id": 13,
+      "cn": "鲫鱼",
+      "price_raw": null,
+      "price_value": null,
+      "currency": "CNY",
+      "price_display": "",
+      "section": "Xinjiang Delicious Barbecue",
+      "ocr_confidence": 0.0,
+      "en_printed": "",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "jì yú",
+        "en": "Grilled Crucian Carp",
+        "description": "Small freshwater crucian carp grilled whole or in pieces, scaled and gutted, with crispy skin and white flesh.",
+        "ingredients": [
+          "crucian carp",
+          "ginger",
+          "scallions",
+          "soy sauce"
+        ],
+        "category": "seafood",
+        "spice_level": 1,
+        "vegetarian": false,
+        "allergens": [
+          "fish"
+        ],
+        "price_comment": "No price printed for this item on the menu.",
+        "confidence": 1.0,
+        "reason": ""
+      }
+    },
+    {
+      "id": 14,
+      "cn": "鱿鱼须",
+      "price_raw": null,
+      "price_value": null,
+      "currency": "CNY",
+      "price_display": "",
+      "section": "Xinjiang Delicious Barbecue",
+      "ocr_confidence": 0.0,
+      "en_printed": "",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "yóu yú xū",
+        "en": "Grilled Squid Tentacles",
+        "description": "Squid tentacles grilled quickly to maintain chewiness without toughness, brushed with spicy garlic sauce.",
+        "ingredients": [
+          "squid tentacles",
+          "garlic",
+          "chili oil",
+          "soy sauce"
+        ],
+        "category": "seafood",
+        "spice_level": 2,
+        "vegetarian": false,
+        "allergens": [
+          "shellfish"
+        ],
+        "price_comment": "No price printed for this item on the menu.",
+        "confidence": 1.0,
+        "reason": ""
+      }
+    },
+    {
+      "id": 15,
+      "cn": "面筋",
+      "price_raw": null,
+      "price_value": null,
+      "currency": "CNY",
+      "price_display": "",
+      "section": "Xinjiang Delicious Barbecue",
+      "ocr_confidence": 0.0,
+      "en_printed": "",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "miàn jīn",
+        "en": "Grilled Wheat Gluten",
+        "description": "Spongy wheat gluten (seitan) that absorbs marinade well, grilled until golden with a chewy, meat-like texture.",
+        "ingredients": [
+          "wheat gluten",
+          "soy sauce",
+          "chili",
+          "cumin"
+        ],
+        "category": "tofu",
+        "spice_level": 1,
+        "vegetarian": true,
+        "allergens": [
+          "wheat",
+          "gluten",
+          "soy"
+        ],
+        "price_comment": "No price printed for this item on the menu.",
+        "confidence": 1.0,
+        "reason": ""
+      }
+    },
+    {
+      "id": 16,
+      "cn": "笋蒿",
+      "price_raw": null,
+      "price_value": null,
+      "currency": "CNY",
+      "price_display": "",
+      "section": "Xinjiang Delicious Barbecue",
+      "ocr_confidence": 0.0,
+      "en_printed": "",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "sǔn hāo",
+        "en": "Grilled Bamboo Shoot and Mugwort",
+        "description": "Regional vegetable dish likely combining bamboo shoots and mugwort (or garland chrysanthemum), grilled with oil and salt.",
+        "ingredients": [
+          "bamboo shoots",
+          "mugwort/garland chrysanthemum",
+          "oil",
+          "salt"
+        ],
+        "category": "vegetable",
+        "spice_level": 0,
+        "vegetarian": true,
+        "allergens": [],
+        "price_comment": "No price printed for this item on the menu.",
+        "confidence": 0.75,
+        "reason": ""
+      }
+    },
+    {
+      "id": 17,
+      "cn": "韭菜",
+      "price_raw": null,
+      "price_value": null,
+      "currency": "CNY",
+      "price_display": "",
+      "section": "Xinjiang Delicious Barbecue",
+      "ocr_confidence": 0.0,
+      "en_printed": "",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "jiǔ cài",
+        "en": "Grilled Chinese Chives",
+        "description": "Long bundles of Chinese chives (garlic chives) wrapped and grilled until wilted and aromatic, with a pungent onion-garlic flavor.",
+        "ingredients": [
+          "Chinese chives",
+          "oil",
+          "chili powder"
+        ],
+        "category": "vegetable",
+        "spice_level": 1,
+        "vegetarian": true,
+        "allergens": [],
+        "price_comment": "No price printed for this item on the menu.",
+        "confidence": 1.0,
+        "reason": ""
+      }
+    },
+    {
+      "id": 18,
+      "cn": "花菜",
+      "price_raw": null,
+      "price_value": null,
+      "currency": "CNY",
+      "price_display": "",
+      "section": "Xinjiang Delicious Barbecue",
+      "ocr_confidence": 0.0,
+      "en_printed": "",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "huā cài",
+        "en": "Grilled Cauliflower",
+        "description": "Cauliflower florets grilled with a light coating of oil and spices, retaining crunch with smoky flavor.",
+        "ingredients": [
+          "cauliflower",
+          "cumin",
+          "chili powder",
+          "oil"
+        ],
+        "category": "vegetable",
+        "spice_level": 1,
+        "vegetarian": true,
+        "allergens": [],
+        "price_comment": "No price printed for this item on the menu.",
+        "confidence": 1.0,
+        "reason": ""
+      }
+    },
+    {
+      "id": 19,
+      "cn": "金针菇",
+      "price_raw": null,
+      "price_value": null,
+      "currency": "CNY",
+      "price_display": "",
+      "section": "Xinjiang Delicious Barbecue",
+      "ocr_confidence": 0.0,
+      "en_printed": "",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "jīn zhēn gū",
+        "en": "Grilled Enoki Mushrooms",
+        "description": "Long thin enoki mushrooms grilled in bundles, often wrapped in foil or grilled directly until tender and juicy.",
+        "ingredients": [
+          "enoki mushrooms",
+          "butter",
+          "soy sauce",
+          "garlic"
+        ],
+        "category": "vegetable",
+        "spice_level": 0,
+        "vegetarian": true,
+        "allergens": [
+          "soy"
+        ],
+        "price_comment": "No price printed for this item on the menu.",
+        "confidence": 1.0,
+        "reason": ""
+      }
+    },
+    {
+      "id": 20,
+      "cn": "剁椒",
+      "price_raw": null,
+      "price_value": null,
+      "currency": "CNY",
+      "price_display": "",
+      "section": "Xinjiang Delicious Barbecue",
+      "ocr_confidence": 0.0,
+      "en_printed": "",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "duò jiāo",
+        "en": "Grilled Chopped Chili Peppers",
+        "description": "Chili peppers topped with pickled chopped chili sauce (duojiao) and grilled, extremely spicy and sour-savory.",
+        "ingredients": [
+          "chili peppers",
+          "pickled chopped chili",
+          "garlic",
+          "salt"
+        ],
+        "category": "vegetable",
+        "spice_level": 3,
+        "vegetarian": true,
+        "allergens": [],
+        "price_comment": "No price printed for this item on the menu.",
+        "confidence": 1.0,
+        "reason": ""
+      }
+    },
+    {
+      "id": 21,
+      "cn": "香菇",
+      "price_raw": null,
+      "price_value": null,
+      "currency": "CNY",
+      "price_display": "",
+      "section": "Xinjiang Delicious Barbecue",
+      "ocr_confidence": 0.0,
+      "en_printed": "",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "xiāng gū",
+        "en": "Grilled Shiitake Mushrooms",
+        "description": "Meaty shiitake mushrooms grilled stem-side up with garlic and soy sauce in the caps, umami-rich.",
+        "ingredients": [
+          "shiitake mushrooms",
+          "garlic",
+          "soy sauce",
+          "oil"
+        ],
+        "category": "vegetable",
+        "spice_level": 0,
+        "vegetarian": true,
+        "allergens": [
+          "soy"
+        ],
+        "price_comment": "No price printed for this item on the menu.",
+        "confidence": 1.0,
+        "reason": ""
+      }
+    },
+    {
+      "id": 22,
+      "cn": "大蒜",
+      "price_raw": null,
+      "price_value": null,
+      "currency": "CNY",
+      "price_display": "",
+      "section": "Xinjiang Delicious Barbecue",
+      "ocr_confidence": 0.0,
+      "en_printed": "",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "dà suàn",
+        "en": "Grilled Garlic",
+        "description": "Whole garlic bulbs or individual cloves roasted/grilled until soft, sweet, and mellow, squeezed onto other foods or eaten alone.",
+        "ingredients": [
+          "garlic"
+        ],
+        "category": "vegetable",
+        "spice_level": 0,
+        "vegetarian": true,
+        "allergens": [],
+        "price_comment": "No price printed for this item on the menu.",
+        "confidence": 1.0,
+        "reason": ""
+      }
+    },
+    {
+      "id": 23,
+      "cn": "茄子",
+      "price_raw": null,
+      "price_value": null,
+      "currency": "CNY",
+      "price_display": "",
+      "section": "Xinjiang Delicious Barbecue",
+      "ocr_confidence": 0.0,
+      "en_printed": "",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "qié zi",
+        "en": "Grilled Eggplant",
+        "description": "Whole or halved eggplant grilled until completely soft and creamy inside, often topped with minced garlic and soy sauce.",
+        "ingredients": [
+          "eggplant",
+          "garlic",
+          "soy sauce",
+          "vinegar",
+          "chili oil"
+        ],
+        "category": "vegetable",
+        "spice_level": 1,
+        "vegetarian": true,
+        "allergens": [
+          "soy"
+        ],
+        "price_comment": "No price printed for this item on the menu.",
+        "confidence": 1.0,
+        "reason": ""
+      }
+    },
+    {
+      "id": 24,
+      "cn": "玉米",
+      "price_raw": null,
+      "price_value": null,
+      "currency": "CNY",
+      "price_display": "",
+      "section": "Xinjiang Delicious Barbecue",
+      "ocr_confidence": 0.0,
+      "en_printed": "",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "yù mǐ",
+        "en": "Grilled Corn",
+        "description": "Corn on the cob grilled and brushed with butter, chili powder, and sometimes cheese or mayonnaise.",
+        "ingredients": [
+          "corn",
+          "butter",
+          "chili powder",
+          "salt"
+        ],
+        "category": "vegetable",
+        "spice_level": 0,
+        "vegetarian": true,
+        "allergens": [
+          "dairy"
+        ],
+        "price_comment": "No price printed for this item on the menu.",
+        "confidence": 1.0,
+        "reason": ""
+      }
+    },
+    {
+      "id": 25,
+      "cn": "黄瓜",
+      "price_raw": null,
+      "price_value": null,
+      "currency": "CNY",
+      "price_display": "",
+      "section": "Xinjiang Delicious Barbecue",
+      "ocr_confidence": 0.0,
+      "en_printed": "",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "huáng guā",
+        "en": "Grilled Cucumber",
+        "description": "Cucumber halves or thick slices grilled briefly for a smoky flavor while retaining fresh crunch, seasoned lightly.",
+        "ingredients": [
+          "cucumber",
+          "garlic",
+          "vinegar",
+          "chili oil"
+        ],
+        "category": "vegetable",
+        "spice_level": 0,
+        "vegetarian": true,
+        "allergens": [],
+        "price_comment": "No price printed for this item on the menu.",
+        "confidence": 1.0,
+        "reason": ""
+      }
+    },
+    {
+      "id": 26,
+      "cn": "土豆",
+      "price_raw": null,
+      "price_value": null,
+      "currency": "CNY",
+      "price_display": "",
+      "section": "Xinjiang Delicious Barbecue",
+      "ocr_confidence": 0.0,
+      "en_printed": "",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "tǔ dòu",
+        "en": "Grilled Potato",
+        "description": "Potato slices, wedges, or halves grilled until crispy outside and fluffy inside, seasoned with cumin and salt.",
+        "ingredients": [
+          "potato",
+          "cumin",
+          "chili powder",
+          "oil"
+        ],
+        "category": "vegetable",
+        "spice_level": 1,
+        "vegetarian": true,
+        "allergens": [],
+        "price_comment": "No price printed for this item on the menu.",
+        "confidence": 1.0,
+        "reason": ""
+      }
+    },
+    {
+      "id": 27,
+      "cn": "豆腐",
+      "price_raw": null,
+      "price_value": null,
+      "currency": "CNY",
+      "price_display": "",
+      "section": "Xinjiang Delicious Barbecue",
+      "ocr_confidence": 0.0,
+      "en_printed": "",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "dòu fu",
+        "en": "Grilled Tofu",
+        "description": "Firm tofu cubes or slices grilled until golden brown with grid marks, served with spicy dipping sauce or dry spices.",
+        "ingredients": [
+          "tofu",
+          "soy sauce",
+          "chili powder",
+          "cumin"
+        ],
+        "category": "tofu",
+        "spice_level": 1,
+        "vegetarian": true,
+        "allergens": [
+          "soy"
+        ],
+        "price_comment": "No price printed for this item on the menu.",
+        "confidence": 1.0,
+        "reason": ""
+      }
+    },
+    {
+      "id": 28,
+      "cn": "藕片",
+      "price_raw": null,
+      "price_value": null,
+      "currency": "CNY",
+      "price_display": "",
+      "section": "Xinjiang Delicious Barbecue",
+      "ocr_confidence": 0.0,
+      "en_printed": "",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "ǒu piàn",
+        "en": "Grilled Lotus Root Slices",
+        "description": "Thinly sliced lotus root grilled until slightly crispy with a crunchy, starchy texture, often seasoned with sugar and chili.",
+        "ingredients": [
+          "lotus root",
+          "honey",
+          "chili flakes",
+          "sesame seeds"
+        ],
+        "category": "vegetable",
+        "spice_level": 1,
+        "vegetarian": true,
+        "allergens": [
+          "sesame"
+        ],
+        "price_comment": "No price printed for this item on the menu.",
+        "confidence": 1.0,
+        "reason": ""
+      }
+    },
+    {
+      "id": 29,
+      "cn": "火腿肠",
+      "price_raw": null,
+      "price_value": null,
+      "currency": "CNY",
+      "price_display": "",
+      "section": "Xinjiang Delicious Barbecue",
+      "ocr_confidence": 0.0,
+      "en_printed": "",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "huǒ tuí cháng",
+        "en": "Grilled Ham Sausage",
+        "description": "Processed ham sausage (similar to hot dog) grilled until skin blisters and splits, popular casual snack.",
+        "ingredients": [
+          "pork",
+          "chicken",
+          "starch",
+          "soy protein",
+          "preservatives"
+        ],
+        "category": "processed meat",
+        "spice_level": 0,
+        "vegetarian": false,
+        "allergens": [
+          "soy",
+          "wheat"
+        ],
+        "price_comment": "No price printed for this item on the menu.",
+        "confidence": 1.0,
+        "reason": ""
+      }
+    },
+    {
+      "id": 30,
+      "cn": "辣椒",
+      "price_raw": null,
+      "price_value": null,
+      "currency": "CNY",
+      "price_display": "",
+      "section": "Xinjiang Delicious Barbecue",
+      "ocr_confidence": 0.0,
+      "en_printed": "",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "là jiāo",
+        "en": "Grilled Chili Pepper",
+        "description": "Whole fresh chili peppers (often long green or red peppers) grilled until skin blisters, eaten as a spicy side dish.",
+        "ingredients": [
+          "fresh chili peppers",
+          "oil",
+          "salt"
+        ],
+        "category": "vegetable",
+        "spice_level": 3,
+        "vegetarian": true,
+        "allergens": [],
+        "price_comment": "No price printed for this item on the menu.",
+        "confidence": 1.0,
+        "reason": ""
+      }
+    }
+  ],
+  "sections": [
+    "Xinjiang Delicious Barbecue"
+  ],
+  "vector": [],
+  "boxes": [],
+  "dropped": [],
+  "warnings": [],
+  "metrics": {
+    "extractor": "vision",
+    "explain": true,
+    "encode_ms": 19.9,
+    "image_kb": 164.2,
+    "tokens": {
+      "prompt_tokens": 3514,
+      "completion_tokens": 9160,
+      "total_tokens": 12674,
+      "reasoning_tokens": 4241
+    },
+    "vision_ms": 202679.3,
+    "items_returned": 30,
+    "items_dropped": 0,
+    "total_ms": 202699.2
+  }
+}

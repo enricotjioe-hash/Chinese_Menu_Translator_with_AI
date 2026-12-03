@@ -1,0 +1,16 @@
+menu,persona,plan_ids,plan_total,plan_pass,plan_variety,plan_valid dishes,plan_budget,plan_restrictions,plan_typed notes,plan_spice,plan_party size
+test,solo_tight,[1],11.0,True,True,True,True,True,True,True,True
+test,four_friends_mild,"[2, 1, 3, 9, 8, 7]",77.0,True,True,True,True,True,True,True,True
+test,vegetarian_pair,"[3, 1]",23.0,True,True,True,True,True,True,True,True
+test,peanut_allergy,"[2, 1, 3, 9]",49.0,True,True,True,True,True,True,True,True
+test,halal_trio,"[2, 1, 3, 9, 8]",63.0,False,True,True,True,True,False,True,True
+test2,solo_tight,"[14, 18, 28]",,True,True,True,True,True,True,True,True
+test2,four_friends_mild,"[14, 18, 24, 28, 8, 17]",,True,True,True,True,True,True,True,True
+test2,vegetarian_pair,"[14, 18, 24, 17]",,True,True,True,True,True,True,True,True
+test2,peanut_allergy,"[14, 18, 28, 24]",,True,True,True,True,True,True,True,True
+test2,halal_trio,"[14, 18, 5, 28, 24]",,False,True,True,True,True,False,True,True
+test3,solo_tight,[1],7.65,True,True,True,True,True,True,True,True
+test3,four_friends_mild,[1],7.65,False,True,True,True,True,True,True,False
+test3,vegetarian_pair,[],,False,True,False,True,True,True,True,False
+test3,peanut_allergy,[1],7.65,True,True,True,True,True,True,True,True
+test3,halal_trio,[1],7.65,False,True,True,True,True,True,True,False

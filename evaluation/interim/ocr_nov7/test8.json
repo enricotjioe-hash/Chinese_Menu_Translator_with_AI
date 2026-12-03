@@ -1,0 +1,434 @@
+{
+  "source": "test8.jpg",
+  "image_size": [
+    1280,
+    2007
+  ],
+  "extractor": "ocr",
+  "ocr_engine": "easyocr",
+  "llm_model": "glm-5.3-flash",
+  "items": [
+    {
+      "id": 2,
+      "cn": "柳叶蒸饺",
+      "price_raw": null,
+      "price_value": null,
+      "currency": "CNY",
+      "price_display": "",
+      "section": null,
+      "ocr_confidence": 0.934,
+      "en_printed": "Steamed Willow-Leaf Shaped Dumplings Original Flavor Fresh Pork Small Wontons( Soup_",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "Liǔyè zhēngjiǎo",
+        "en": "Steamed Willow-Leaf Dumplings",
+        "description": "Slender dumplings folded into a pointed willow-leaf shape, filled with seasoned fresh pork and steamed until the wrapper is tender and the filling juicy. A classic Cantonese-style dim sum bite.",
+        "ingredients": [
+          "wheat flour",
+          "pork",
+          "scallion",
+          "ginger"
+        ],
+        "category": "dumpling",
+        "spice_level": 0,
+        "vegetarian": false,
+        "allergens": [
+          "wheat"
+        ],
+        "price_comment": "No price printed for this item on the menu.",
+        "confidence": 0.9,
+        "reason": ""
+      }
+    },
+    {
+      "id": 6,
+      "cn": "Corn and Pork Small Wontons( Soup",
+      "price_raw": null,
+      "price_value": null,
+      "currency": "CNY",
+      "price_display": "",
+      "section": null,
+      "ocr_confidence": 0.847,
+      "en_printed": "",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "Yùmǐ zhūròu xiǎo húntún",
+        "en": "Corn and Pork Small Wontons in Soup",
+        "description": "Tiny, delicate wontons filled with a sweet corn and minced pork mixture, served floating in a light clear broth. Comforting and mildly sweet.",
+        "ingredients": [
+          "pork",
+          "corn",
+          "wheat flour wrapper",
+          "clear broth"
+        ],
+        "category": "wonton",
+        "spice_level": 0,
+        "vegetarian": false,
+        "allergens": [
+          "wheat"
+        ],
+        "price_comment": "No price printed for this item on the menu.",
+        "confidence": 0.8,
+        "reason": ""
+      }
+    },
+    {
+      "id": 9,
+      "cn": "Mushroom and Beef Small Wontons( Soup",
+      "price_raw": null,
+      "price_value": null,
+      "currency": "CNY",
+      "price_display": "",
+      "section": null,
+      "ocr_confidence": 0.663,
+      "en_printed": "",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "Xiānggū niúròu xiǎo húntún",
+        "en": "Mushroom and Beef Small Wontons in Soup",
+        "description": "Mini wontons stuffed with minced beef and mushroom, served in a light savory broth. Earthy, meaty and comforting.",
+        "ingredients": [
+          "beef",
+          "mushroom",
+          "wheat flour wrapper",
+          "clear broth"
+        ],
+        "category": "wonton",
+        "spice_level": 0,
+        "vegetarian": false,
+        "allergens": [
+          "wheat"
+        ],
+        "price_comment": "No price printed for this item on the menu.",
+        "confidence": 0.75,
+        "reason": ""
+      }
+    },
+    {
+      "id": 12,
+      "cn": "云吞面",
+      "price_raw": "16元/份",
+      "price_value": 16.0,
+      "currency": "CNY",
+      "price_display": "¥16",
+      "section": null,
+      "ocr_confidence": 0.974,
+      "en_printed": "Wonton Noodles",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "Yúntūn miàn",
+        "en": "Wonton Noodle Soup",
+        "description": "A Cantonese classic: springy thin egg noodles in a light savory broth, topped with plump pork-and-shrimp wontons.",
+        "ingredients": [
+          "wheat noodles",
+          "egg",
+          "pork",
+          "shrimp",
+          "broth"
+        ],
+        "category": "noodle",
+        "spice_level": 0,
+        "vegetarian": false,
+        "allergens": [
+          "wheat",
+          "egg",
+          "shellfish"
+        ],
+        "price_comment": "16 CNY - the most expensive of the 3 noodles here (median 8 CNY).",
+        "confidence": 0.95,
+        "reason": ""
+      }
+    },
+    {
+      "id": 13,
+      "cn": "花生酱拌面",
+      "price_raw": "8元份",
+      "price_value": 8.0,
+      "currency": "CNY",
+      "price_display": "¥8",
+      "section": null,
+      "ocr_confidence": 0.725,
+      "en_printed": "Noodles Mixed with Peanut Butter",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "Huāshēng jiàng bànmiàn",
+        "en": "Noodles with Peanut Sauce",
+        "description": "Plain wheat noodles tossed in a creamy, slightly sweet peanut sauce. Simple, rich and nutty, served warm or at room temperature.",
+        "ingredients": [
+          "wheat noodles",
+          "peanut sauce",
+          "soy sauce"
+        ],
+        "category": "noodle",
+        "spice_level": 0,
+        "vegetarian": true,
+        "allergens": [
+          "peanut",
+          "wheat",
+          "soy"
+        ],
+        "price_comment": "8 CNY - tied for cheapest (2 at this price) of the 3 noodles here (median 8 CNY).",
+        "confidence": 0.95,
+        "reason": ""
+      }
+    },
+    {
+      "id": 14,
+      "cn": "葱油拌面",
+      "price_raw": null,
+      "price_value": null,
+      "currency": "CNY",
+      "price_display": "",
+      "section": null,
+      "ocr_confidence": 0.515,
+      "en_printed": "Noodles Mixed with Scallion Oil",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "Cōngyóu bànmiàn",
+        "en": "Noodles with Scallion Oil",
+        "description": "Noodles tossed with scallions slowly fried in oil until deeply fragrant, lightly seasoned with soy sauce. A humble, aromatic Shanghai-style favorite.",
+        "ingredients": [
+          "wheat noodles",
+          "scallion",
+          "oil",
+          "soy sauce"
+        ],
+        "category": "noodle",
+        "spice_level": 0,
+        "vegetarian": true,
+        "allergens": [
+          "wheat",
+          "soy"
+        ],
+        "price_comment": "No price printed for this item on the menu.",
+        "confidence": 0.9,
+        "reason": ""
+      }
+    },
+    {
+      "id": 15,
+      "cn": "Satay Sauce",
+      "price_raw": "8元1份",
+      "price_value": 8.0,
+      "currency": "CNY",
+      "price_display": "¥8",
+      "section": null,
+      "ocr_confidence": 0.999,
+      "en_printed": "",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "Shāchá jiàng bànmiàn",
+        "en": "Noodles with Satay (Shacha) Sauce",
+        "description": "Noodles mixed with shacha sauce, a savory Taiwanese-style condiment made from dried fish, shrimp, garlic and soybrine. Umami-rich with a gentle seafood depth.",
+        "ingredients": [
+          "wheat noodles",
+          "shacha (satay) sauce",
+          "garlic",
+          "dried shrimp"
+        ],
+        "category": "noodle",
+        "spice_level": 0,
+        "vegetarian": false,
+        "allergens": [
+          "wheat",
+          "fish",
+          "shellfish",
+          "soy"
+        ],
+        "price_comment": "8 CNY - tied for cheapest (2 at this price) of the 3 noodles here (median 8 CNY).",
+        "confidence": 0.6,
+        "reason": ""
+      }
+    },
+    {
+      "id": 17,
+      "cn": "原味老鸭汤",
+      "price_raw": null,
+      "price_value": null,
+      "currency": "CNY",
+      "price_display": "",
+      "section": null,
+      "ocr_confidence": 0.778,
+      "en_printed": "Original Old Duck Soup Rib Soup With Agrocybe Aegerita",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "Yuánwèi lǎoyā tāng",
+        "en": "Old Duck Soup (Original Flavor)",
+        "description": "A clear, slow-simmered soup of mature duck with ginger, prized in Cantonese cooking as nourishing. Rich yet clean-tasting broth with tender duck meat.",
+        "ingredients": [
+          "duck",
+          "ginger",
+          "scallion"
+        ],
+        "category": "soup",
+        "spice_level": 0,
+        "vegetarian": false,
+        "allergens": [],
+        "price_comment": "No price printed for this item on the menu.",
+        "confidence": 0.85,
+        "reason": ""
+      }
+    },
+    {
+      "id": 18,
+      "cn": "虫草花鸟鸡汤 Black-Bone",
+      "price_raw": "12元",
+      "price_value": 12.0,
+      "currency": "CNY",
+      "price_display": "¥12",
+      "section": null,
+      "ocr_confidence": 0.715,
+      "en_printed": "",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "Chóngcǎohuā wūjī tāng",
+        "en": "Black-Bone Chicken Soup with Cordyceps Flowers",
+        "description": "Nourishing clear soup of silkie (black-bone) chicken gently stewed with cordyceps flowers, a golden cultivated fungus. Mildly savory with a delicate, earthy sweetness.",
+        "ingredients": [
+          "black-bone (silkie) chicken",
+          "cordyceps flower mushroom",
+          "ginger"
+        ],
+        "category": "soup",
+        "spice_level": 0,
+        "vegetarian": false,
+        "allergens": [],
+        "price_comment": "12 CNY - 2 CNY above the median of the 4 priced dishes here (10 CNY).",
+        "confidence": 0.85,
+        "reason": ""
+      }
+    },
+    {
+      "id": 19,
+      "cn": "花旗参鸽子汤 Pigeon",
+      "price_raw": null,
+      "price_value": null,
+      "currency": "CNY",
+      "price_display": "",
+      "section": "Chicken Soup with Cordyceps Militarisl2 元/",
+      "ocr_confidence": 0.597,
+      "en_printed": "",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "Huāqíshēn gēzi tāng",
+        "en": "Pigeon Soup with American Ginseng",
+        "description": "A clear slow-stewed soup of whole pigeon simmered with American ginseng root. Light and savory with a faint herbal bitterness, traditionally drunk for energy and cooling.",
+        "ingredients": [
+          "pigeon (squab)",
+          "American ginseng",
+          "ginger"
+        ],
+        "category": "soup",
+        "spice_level": 0,
+        "vegetarian": false,
+        "allergens": [],
+        "price_comment": "No price printed for this item on the menu.",
+        "confidence": 0.85,
+        "reason": ""
+      }
+    }
+  ],
+  "sections": [
+    "Chicken Soup with Cordyceps Militarisl2 元/"
+  ],
+  "vector": [],
+  "boxes": [],
+  "dropped": [
+    {
+      "cn": "WUM",
+      "price": null,
+      "reason": "Unreadable OCR fragment ('WUM') with no food name; likely a torn piece of the wonton section's English column, not an item."
+    },
+    {
+      "cn": "招髀 Signature Dish",
+      "price": "8元笼",
+      "reason": "This is the label '招牌 Signature Dish' marking a highlighted section, not a dish name; '招髀' is an OCR misread of 招牌 and no food item is named."
+    },
+    {
+      "cn": "12元15",
+      "price": null,
+      "reason": "OCR fragment of a price line (likely 12元/笼) with the stray English 'Dry'; no dish name on this row."
+    },
+    {
+      "cn": "12元/15",
+      "price": null,
+      "reason": "Price fragment (12元/笼 or 12元/5只) split from the dish rows above it; not a dish name."
+    },
+    {
+      "cn": "Dry",
+      "price": null,
+      "reason": "Fragment of the printed English '(Soup)/Dry' variant label for the wonton rows, split from its line; not a dish."
+    },
+    {
+      "cn": "16元/15",
+      "price": null,
+      "reason": "Price fragment (likely 16元/笼) belonging to one of the wonton rows; not a dish name."
+    },
+    {
+      "cn": "Dr",
+      "price": null,
+      "reason": "Two-letter OCR fragment (part of 'Dry'), not a dish name."
+    },
+    {
+      "cn": "拌面系列: Mixed Noodles Collection",
+      "price": null,
+      "reason": "Section header for the mixed-noodles part of the menu, not a purchasable dish."
+    },
+    {
+      "cn": "炖汤系列: Stewed Soup Series Collection",
+      "price": "12元/份",
+      "reason": "Section header for the slow-stewed soups, not a dish itself."
+    },
+    {
+      "cn": "Soup with American Ginseng",
+      "price": "15元/份",
+      "reason": "Continuation line of the printed English name '…Pigeon Soup with American Ginseng' for the row above, split by OCR; not a separate dish."
+    },
+    {
+      "cn": "备注;",
+      "price": null,
+      "reason": "The menu's footnote ('备注', Note: the on-site ingredients and the procurement…), not a food item."
+    },
+    {
+      "cn": "will be",
+      "price": null,
+      "reason": "Broken-off word from the footnote sentence at the bottom of the board."
+    },
+    {
+      "cn": "on-site Sales",
+      "price": null,
+      "reason": "Fragment of the footnote about on-site sales/procurement, not a dish."
+    },
+    {
+      "cn": "Suatjon",
+      "price": null,
+      "reason": "Garbled OCR of the word 'Season' inside the bottom footnote sentence."
+    },
+    {
+      "cn": "0f",
+      "price": null,
+      "reason": "OCR fragment of the word 'of' from the footnote; not a dish."
+    }
+  ],
+  "warnings": [
+    "Skipped 4 printed note line(s): “原昧鲜肉小云吞〈疡/千拌 )”, “Style )”, “Style )”",
+    "Folded 12 printed English line(s) into their Chinese dishes."
+  ],
+  "metrics": {
+    "extractor": "ocr",
+    "ocr_boxes": 49,
+    "candidates": 25,
+    "ocr_ms": 15731.4,
+    "layout_ms": 8.8,
+    "upscale": 1.0,
+    "llm_ms": 675162.6,
+    "tokens": {
+      "prompt_tokens": 1618,
+      "completion_tokens": 8952,
+      "total_tokens": 10570
+    },
+    "items_returned": 10,
+    "items_dropped": 15,
+    "total_ms": 690902.8
+  }
+}

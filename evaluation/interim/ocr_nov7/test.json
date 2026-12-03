@@ -1,0 +1,710 @@
+{
+  "source": "test.jpg",
+  "image_size": [
+    1160,
+    653
+  ],
+  "extractor": "ocr",
+  "ocr_engine": "easyocr",
+  "llm_model": "glm-5.3-flash",
+  "items": [
+    {
+      "id": 1,
+      "cn": "酸辣土豆丝",
+      "price_raw": "11元",
+      "price_value": 11.0,
+      "currency": "CNY",
+      "price_display": "¥11",
+      "section": null,
+      "ocr_confidence": 0.926,
+      "en_printed": "",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "suān là tǔ dòu sī",
+        "en": "Hot and Sour Shredded Potato",
+        "description": "Potato cut into fine matchsticks and tossed with vinegar, garlic and dried chili. Served with a lively tangy kick and a satisfying crunch.",
+        "ingredients": [
+          "potato",
+          "vinegar",
+          "dried chili",
+          "garlic",
+          "scallion"
+        ],
+        "category": "vegetable",
+        "spice_level": 2,
+        "vegetarian": true,
+        "allergens": [],
+        "price_comment": "11 CNY - the cheapest of the 21 priced dishes here (median 15 CNY).",
+        "confidence": 0.97,
+        "reason": ""
+      }
+    },
+    {
+      "id": 2,
+      "cn": "香干回锅肉饭",
+      "price_raw": "15元",
+      "price_value": 15.0,
+      "currency": "CNY",
+      "price_display": "¥15",
+      "section": null,
+      "ocr_confidence": 0.782,
+      "en_printed": "",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "xiāng gān huí guō ròu fàn",
+        "en": "Twice-Cooked Pork with Dried Tofu over Rice",
+        "description": "Sliced pork belly is boiled, then stir-fried with chewy pressed dried tofu and chili bean paste for a savory, slightly spicy classic. Served over steamed rice.",
+        "ingredients": [
+          "pork belly",
+          "dried tofu (xiang gan)",
+          "chili bean paste",
+          "leek",
+          "rice"
+        ],
+        "category": "rice bowl",
+        "spice_level": 1,
+        "vegetarian": false,
+        "allergens": [
+          "soy"
+        ],
+        "price_comment": "15 CNY - about the typical price of the 20 rice bowls here (median 15 CNY).",
+        "confidence": 0.96,
+        "reason": ""
+      }
+    },
+    {
+      "id": 3,
+      "cn": "凉瓜鸡蛋饭",
+      "price_raw": "12元",
+      "price_value": 12.0,
+      "currency": "CNY",
+      "price_display": "¥12",
+      "section": null,
+      "ocr_confidence": 0.986,
+      "en_printed": "",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "liáng guā jī dàn fàn",
+        "en": "Bitter Melon and Egg over Rice",
+        "description": "Bitter melon stir-fried with soft scrambled eggs, a Cantonese home-style pairing where the eggs mellow the melon's refreshing bitterness. Served over rice.",
+        "ingredients": [
+          "bitter melon",
+          "egg",
+          "rice"
+        ],
+        "category": "rice bowl",
+        "spice_level": 0,
+        "vegetarian": true,
+        "allergens": [
+          "egg"
+        ],
+        "price_comment": "12 CNY - tied for cheapest (2 at this price) of the 20 rice bowls here (median 15 CNY).",
+        "confidence": 0.95,
+        "reason": ""
+      }
+    },
+    {
+      "id": 4,
+      "cn": "腐竹回锅肉饭",
+      "price_raw": "15元",
+      "price_value": 15.0,
+      "currency": "CNY",
+      "price_display": "¥15",
+      "section": null,
+      "ocr_confidence": 0.982,
+      "en_printed": "",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "fǔ zhú huí guō ròu fàn",
+        "en": "Twice-Cooked Pork with Bean Curd Sticks over Rice",
+        "description": "Sliced pork belly boiled then stir-fried with spongy bean curd sticks and chili bean paste, rich and savory with gentle heat. Served over rice.",
+        "ingredients": [
+          "pork belly",
+          "bean curd sticks (fu zhu)",
+          "chili bean paste",
+          "leek",
+          "rice"
+        ],
+        "category": "rice bowl",
+        "spice_level": 1,
+        "vegetarian": false,
+        "allergens": [
+          "soy"
+        ],
+        "price_comment": "15 CNY - about the typical price of the 20 rice bowls here (median 15 CNY).",
+        "confidence": 0.96,
+        "reason": ""
+      }
+    },
+    {
+      "id": 5,
+      "cn": "西红柿蛋饭",
+      "price_raw": "12元",
+      "price_value": 12.0,
+      "currency": "CNY",
+      "price_display": "¥12",
+      "section": null,
+      "ocr_confidence": 0.972,
+      "en_printed": "",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "xī hóng shì dàn fàn",
+        "en": "Tomato and Egg over Rice",
+        "description": "China's most beloved home dish: juicy tomatoes scrambled with fluffy eggs in a lightly sweet, tangy sauce, ladled over steamed rice.",
+        "ingredients": [
+          "tomato",
+          "egg",
+          "scallion",
+          "rice"
+        ],
+        "category": "rice bowl",
+        "spice_level": 0,
+        "vegetarian": true,
+        "allergens": [
+          "egg"
+        ],
+        "price_comment": "12 CNY - tied for cheapest (2 at this price) of the 20 rice bowls here (median 15 CNY).",
+        "confidence": 0.98,
+        "reason": ""
+      }
+    },
+    {
+      "id": 6,
+      "cn": "青椒回锅肉饭",
+      "price_raw": "15元",
+      "price_value": 15.0,
+      "currency": "CNY",
+      "price_display": "¥15",
+      "section": null,
+      "ocr_confidence": 0.981,
+      "en_printed": "",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "qīng jiāo huí guō ròu fàn",
+        "en": "Twice-Cooked Pork with Green Peppers over Rice",
+        "description": "The classic Sichuan twice-cooked pork: pork belly simmered, sliced, then wok-fried with green peppers and chili bean paste until fragrant. Served over rice.",
+        "ingredients": [
+          "pork belly",
+          "green pepper",
+          "chili bean paste",
+          "rice"
+        ],
+        "category": "rice bowl",
+        "spice_level": 1,
+        "vegetarian": false,
+        "allergens": [
+          "soy"
+        ],
+        "price_comment": "15 CNY - about the typical price of the 20 rice bowls here (median 15 CNY).",
+        "confidence": 0.96,
+        "reason": ""
+      }
+    },
+    {
+      "id": 7,
+      "cn": "木耳肉片饭",
+      "price_raw": "14元",
+      "price_value": 14.0,
+      "currency": "CNY",
+      "price_display": "¥14",
+      "section": null,
+      "ocr_confidence": 0.801,
+      "en_printed": "",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "mù ěr ròu piàn fàn",
+        "en": "Pork Slices with Wood Ear Mushroom over Rice",
+        "description": "Tender pork slices stir-fried with crunchy black wood ear fungus in a light savory sauce. Served over steamed rice.",
+        "ingredients": [
+          "pork",
+          "wood ear mushroom",
+          "garlic",
+          "ginger",
+          "rice"
+        ],
+        "category": "rice bowl",
+        "spice_level": 0,
+        "vegetarian": false,
+        "allergens": [
+          "soy"
+        ],
+        "price_comment": "14 CNY - about the typical price of the 20 rice bowls here (median 15 CNY).",
+        "confidence": 0.95,
+        "reason": ""
+      }
+    },
+    {
+      "id": 8,
+      "cn": "蒜苗回锅肉饭",
+      "price_raw": "15元",
+      "price_value": 15.0,
+      "currency": "CNY",
+      "price_display": "¥15",
+      "section": null,
+      "ocr_confidence": 0.978,
+      "en_printed": "",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "suàn miáo huí guō ròu fàn",
+        "en": "Twice-Cooked Pork with Garlic Sprouts over Rice",
+        "description": "The most traditional version of twice-cooked pork: pork belly wok-fried with sweet garlic sprouts (young leeks) and chili bean paste. Served over rice.",
+        "ingredients": [
+          "pork belly",
+          "garlic sprouts (Chinese leek)",
+          "chili bean paste",
+          "rice"
+        ],
+        "category": "rice bowl",
+        "spice_level": 1,
+        "vegetarian": false,
+        "allergens": [
+          "soy"
+        ],
+        "price_comment": "15 CNY - about the typical price of the 20 rice bowls here (median 15 CNY).",
+        "confidence": 0.96,
+        "reason": ""
+      }
+    },
+    {
+      "id": 9,
+      "cn": "青椒肥肠饭",
+      "price_raw": "15元",
+      "price_value": 15.0,
+      "currency": "CNY",
+      "price_display": "¥15",
+      "section": null,
+      "ocr_confidence": 0.988,
+      "en_printed": "",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "qīng jiāo féi cháng fàn",
+        "en": "Pork Intestines with Green Peppers over Rice",
+        "description": "Braised pork intestines, chewy and rich, stir-fried with crisp green peppers in a savory brown sauce. Served over steamed rice.",
+        "ingredients": [
+          "pork intestines",
+          "green pepper",
+          "garlic",
+          "rice"
+        ],
+        "category": "rice bowl",
+        "spice_level": 1,
+        "vegetarian": false,
+        "allergens": [
+          "soy"
+        ],
+        "price_comment": "15 CNY - about the typical price of the 20 rice bowls here (median 15 CNY).",
+        "confidence": 0.94,
+        "reason": ""
+      }
+    },
+    {
+      "id": 10,
+      "cn": "青椒肉片饭",
+      "price_raw": "14元",
+      "price_value": 14.0,
+      "currency": "CNY",
+      "price_display": "¥14",
+      "section": null,
+      "ocr_confidence": 0.993,
+      "en_printed": "",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "qīng jiāo ròu piàn fàn",
+        "en": "Pork Slices with Green Peppers over Rice",
+        "description": "A simple everyday stir-fry of tender pork slices with crisp green peppers in a light soy-garlic sauce. Served over steamed rice.",
+        "ingredients": [
+          "pork",
+          "green pepper",
+          "garlic",
+          "rice"
+        ],
+        "category": "rice bowl",
+        "spice_level": 1,
+        "vegetarian": false,
+        "allergens": [
+          "soy"
+        ],
+        "price_comment": "14 CNY - about the typical price of the 20 rice bowls here (median 15 CNY).",
+        "confidence": 0.96,
+        "reason": ""
+      }
+    },
+    {
+      "id": 11,
+      "cn": "酸菜肥肠饭",
+      "price_raw": "15元",
+      "price_value": 15.0,
+      "currency": "CNY",
+      "price_display": "¥15",
+      "section": null,
+      "ocr_confidence": 0.855,
+      "en_printed": "",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "suān cài féi cháng fàn",
+        "en": "Pork Intestines with Pickled Cabbage over Rice",
+        "description": "Rich braised pork intestines stir-fried with tangy pickled mustard greens, whose sourness cuts the richness. Served over steamed rice.",
+        "ingredients": [
+          "pork intestines",
+          "pickled mustard greens (suan cai)",
+          "dried chili",
+          "rice"
+        ],
+        "category": "rice bowl",
+        "spice_level": 1,
+        "vegetarian": false,
+        "allergens": [
+          "soy"
+        ],
+        "price_comment": "15 CNY - about the typical price of the 20 rice bowls here (median 15 CNY).",
+        "confidence": 0.94,
+        "reason": ""
+      }
+    },
+    {
+      "id": 12,
+      "cn": "香菇肉片饭",
+      "price_raw": "14元",
+      "price_value": 14.0,
+      "currency": "CNY",
+      "price_display": "¥14",
+      "section": null,
+      "ocr_confidence": 0.964,
+      "en_printed": "",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "xiāng gū ròu piàn fàn",
+        "en": "Pork Slices with Shiitake Mushrooms over Rice",
+        "description": "Tender pork slices stir-fried with meaty shiitake mushrooms in a savory, aromatic sauce. Served over steamed rice.",
+        "ingredients": [
+          "pork",
+          "shiitake mushroom",
+          "garlic",
+          "rice"
+        ],
+        "category": "rice bowl",
+        "spice_level": 0,
+        "vegetarian": false,
+        "allergens": [
+          "soy"
+        ],
+        "price_comment": "14 CNY - about the typical price of the 20 rice bowls here (median 15 CNY).",
+        "confidence": 0.96,
+        "reason": ""
+      }
+    },
+    {
+      "id": 13,
+      "cn": "青椒猪肝饭",
+      "price_raw": "15元",
+      "price_value": 15.0,
+      "currency": "CNY",
+      "price_display": "¥15",
+      "section": null,
+      "ocr_confidence": 0.985,
+      "en_printed": "",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "qīng jiāo zhū gān fàn",
+        "en": "Pork Liver with Green Peppers over Rice",
+        "description": "Quick-fried pork liver, tender and mildly mineral, tossed with crisp green peppers in a savory sauce. Served over steamed rice.",
+        "ingredients": [
+          "pork liver",
+          "green pepper",
+          "garlic",
+          "ginger",
+          "rice"
+        ],
+        "category": "rice bowl",
+        "spice_level": 1,
+        "vegetarian": false,
+        "allergens": [
+          "soy"
+        ],
+        "price_comment": "15 CNY - about the typical price of the 20 rice bowls here (median 15 CNY).",
+        "confidence": 0.95,
+        "reason": ""
+      }
+    },
+    {
+      "id": 14,
+      "cn": "土豆肉丝饭",
+      "price_raw": "14元",
+      "price_value": 14.0,
+      "currency": "CNY",
+      "price_display": "¥14",
+      "section": null,
+      "ocr_confidence": 0.887,
+      "en_printed": "",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "tǔ dòu ròu sī fàn",
+        "en": "Shredded Pork with Potato over Rice",
+        "description": "Julienne potato and shredded pork stir-fried together until the potato is tender with a little bite, in a light savory sauce. Served over rice.",
+        "ingredients": [
+          "potato",
+          "pork",
+          "green pepper",
+          "rice"
+        ],
+        "category": "rice bowl",
+        "spice_level": 0,
+        "vegetarian": false,
+        "allergens": [
+          "soy"
+        ],
+        "price_comment": "14 CNY - about the typical price of the 20 rice bowls here (median 15 CNY).",
+        "confidence": 0.96,
+        "reason": ""
+      }
+    },
+    {
+      "id": 15,
+      "cn": "红烧鱼片饭",
+      "price_raw": "15元",
+      "price_value": 15.0,
+      "currency": "CNY",
+      "price_display": "¥15",
+      "section": null,
+      "ocr_confidence": 0.961,
+      "en_printed": "",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "hóng shāo yú piàn fàn",
+        "en": "Red-Braised Fish Fillet over Rice",
+        "description": "Fish fillets braised in a glossy soy-based sauce with ginger and scallion until tender and deeply savory. Served over steamed rice.",
+        "ingredients": [
+          "fish fillet",
+          "soy sauce",
+          "ginger",
+          "scallion",
+          "rice"
+        ],
+        "category": "rice bowl",
+        "spice_level": 0,
+        "vegetarian": false,
+        "allergens": [
+          "fish",
+          "soy"
+        ],
+        "price_comment": "15 CNY - about the typical price of the 20 rice bowls here (median 15 CNY).",
+        "confidence": 0.95,
+        "reason": ""
+      }
+    },
+    {
+      "id": 16,
+      "cn": "青椒腊肠饭",
+      "price_raw": "14元",
+      "price_value": 14.0,
+      "currency": "CNY",
+      "price_display": "¥14",
+      "section": null,
+      "ocr_confidence": 0.982,
+      "en_printed": "",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "qīng jiāo là cháng fàn",
+        "en": "Chinese Cured Sausage with Green Peppers over Rice",
+        "description": "Sweet-savory Cantonese cured sausage (lap cheong) sliced and stir-fried with crisp green peppers. Served over steamed rice.",
+        "ingredients": [
+          "Chinese cured sausage (la chang)",
+          "green pepper",
+          "rice"
+        ],
+        "category": "rice bowl",
+        "spice_level": 0,
+        "vegetarian": false,
+        "allergens": [
+          "soy"
+        ],
+        "price_comment": "14 CNY - about the typical price of the 20 rice bowls here (median 15 CNY).",
+        "confidence": 0.95,
+        "reason": ""
+      }
+    },
+    {
+      "id": 17,
+      "cn": "腐竹排骨饭",
+      "price_raw": "15元",
+      "price_value": 15.0,
+      "currency": "CNY",
+      "price_display": "¥15",
+      "section": null,
+      "ocr_confidence": 0.978,
+      "en_printed": "",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "fǔ zhú pái gǔ fàn",
+        "en": "Pork Ribs with Bean Curd Sticks over Rice",
+        "description": "Braised pork ribs simmered with spongy bean curd sticks that soak up the savory sauce. Served over steamed rice.",
+        "ingredients": [
+          "pork ribs",
+          "bean curd sticks (fu zhu)",
+          "soy sauce",
+          "rice"
+        ],
+        "category": "rice bowl",
+        "spice_level": 0,
+        "vegetarian": false,
+        "allergens": [
+          "soy"
+        ],
+        "price_comment": "15 CNY - about the typical price of the 20 rice bowls here (median 15 CNY).",
+        "confidence": 0.95,
+        "reason": ""
+      }
+    },
+    {
+      "id": 18,
+      "cn": "花莱肉片饭",
+      "price_raw": "14元",
+      "price_value": 14.0,
+      "currency": "CNY",
+      "price_display": "¥14",
+      "section": null,
+      "ocr_confidence": 0.664,
+      "en_printed": "",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "huā cài ròu piàn fàn",
+        "en": "Pork Slices with Cauliflower over Rice",
+        "description": "Cauliflower florets dry-stir-fried with pork slices until smoky and tender-crisp. Served over steamed rice. (OCR read 花莱, corrected to 花菜, cauliflower.)",
+        "ingredients": [
+          "cauliflower",
+          "pork",
+          "garlic",
+          "dried chili",
+          "rice"
+        ],
+        "category": "rice bowl",
+        "spice_level": 1,
+        "vegetarian": false,
+        "allergens": [
+          "soy"
+        ],
+        "price_comment": "14 CNY - about the typical price of the 20 rice bowls here (median 15 CNY).",
+        "confidence": 0.92,
+        "reason": ""
+      }
+    },
+    {
+      "id": 19,
+      "cn": "凉瓜牛肉饭",
+      "price_raw": "18元",
+      "price_value": 18.0,
+      "currency": "CNY",
+      "price_display": "¥18",
+      "section": null,
+      "ocr_confidence": 0.983,
+      "en_printed": "",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "liáng guā niú ròu fàn",
+        "en": "Bitter Melon with Beef over Rice",
+        "description": "Slices of beef quickly stir-fried with bitter melon, a Cantonese favorite balancing the melon's gentle bitterness with savory beef. Served over rice.",
+        "ingredients": [
+          "beef",
+          "bitter melon",
+          "garlic",
+          "rice"
+        ],
+        "category": "rice bowl",
+        "spice_level": 0,
+        "vegetarian": false,
+        "allergens": [
+          "soy"
+        ],
+        "price_comment": "18 CNY - tied for most expensive (2 at this price) of the 20 rice bowls here (median 15 CNY).",
+        "confidence": 0.95,
+        "reason": ""
+      }
+    },
+    {
+      "id": 20,
+      "cn": "芹菜香干肉丝饭",
+      "price_raw": "14元",
+      "price_value": 14.0,
+      "currency": "CNY",
+      "price_display": "¥14",
+      "section": null,
+      "ocr_confidence": 0.699,
+      "en_printed": "",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "qín cài xiāng gān ròu sī fàn",
+        "en": "Shredded Pork with Celery and Dried Tofu over Rice",
+        "description": "Shredded pork stir-fried with crisp celery and chewy pressed dried tofu for a fresh, savory crunch. Served over steamed rice.",
+        "ingredients": [
+          "pork",
+          "celery",
+          "dried tofu (xiang gan)",
+          "rice"
+        ],
+        "category": "rice bowl",
+        "spice_level": 0,
+        "vegetarian": false,
+        "allergens": [
+          "soy"
+        ],
+        "price_comment": "14 CNY - about the typical price of the 20 rice bowls here (median 15 CNY).",
+        "confidence": 0.96,
+        "reason": ""
+      }
+    },
+    {
+      "id": 21,
+      "cn": "青椒牛肉饭",
+      "price_raw": "18元",
+      "price_value": 18.0,
+      "currency": "CNY",
+      "price_display": "¥18",
+      "section": null,
+      "ocr_confidence": 0.99,
+      "en_printed": "",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "qīng jiāo niú ròu fàn",
+        "en": "Beef with Green Peppers over Rice",
+        "description": "Tender beef slices wok-fried with crisp green peppers in a savory soy-garlic sauce. Served over steamed rice.",
+        "ingredients": [
+          "beef",
+          "green pepper",
+          "garlic",
+          "rice"
+        ],
+        "category": "rice bowl",
+        "spice_level": 1,
+        "vegetarian": false,
+        "allergens": [
+          "soy"
+        ],
+        "price_comment": "18 CNY - tied for most expensive (2 at this price) of the 20 rice bowls here (median 15 CNY).",
+        "confidence": 0.96,
+        "reason": ""
+      }
+    }
+  ],
+  "sections": [],
+  "vector": [],
+  "boxes": [],
+  "dropped": [],
+  "warnings": [],
+  "metrics": {
+    "extractor": "ocr",
+    "ocr_boxes": 42,
+    "candidates": 21,
+    "ocr_ms": 60222.9,
+    "layout_ms": 2.1,
+    "upscale": 1.0,
+    "llm_ms": 116130.2,
+    "tokens": {
+      "prompt_tokens": 1359,
+      "completion_tokens": 6301,
+      "total_tokens": 7660
+    },
+    "items_returned": 21,
+    "items_dropped": 0,
+    "total_ms": 176355.2
+  }
+}

@@ -75,14 +75,21 @@ it is, main ingredients, how it is cooked, how it tastes.
 `spice_level` 0-3, `vegetarian` true/false/null, `allergens` from wheat, soy, egg, \
 dairy, peanut, tree nut, shellfish, fish, sesame, gluten.
 
+3. NOTE any ordering rule printed on the menu - a line that changes how or what \
+you can order, such as "牛肉不支持单点 Beef dishes cannot be ordered individually", \
+"所有菜品均可搭配米粉/粿条 all dishes come with a choice of noodles", "加饭免费". \
+Add one extra object per rule with ONLY the keys `note_cn` (as printed) and \
+`note_en` (a short plain-English version). Do not add notes for shop names, \
+addresses, slogans or decoration.
+
 Hard rules:
 - Never invent an item, a name or a price. If a line is unreadable, skip it.
 - Do not mention price anywhere except the `price` field: comparisons against the \
 rest of the menu are computed separately and anything you write about price is \
 discarded.
 - Answer in {language}.
-- Return STRICT JSON only: an array, one object per item, no markdown fences, no \
-commentary.
+- Return STRICT JSON only: an array, one object per item (plus the note objects), \
+no markdown fences, no commentary.
 
 Keys per object: cn (string), price (string or null), section (string), \
 en_printed (string), pinyin (string), en (string), description (string), \
@@ -184,6 +191,33 @@ def _price_of(raw: Any) -> tuple[str | None, float | None]:
         return None, None
     parsed = parse_price(text)
     return text, (parsed[0] if parsed else None)
+
+
+def split_notes(rows: Any) -> tuple[list[dict[str, str]], Any]:
+    """Separate menu-rule objects ({note_cn, note_en}) from dish rows.
+
+    Notes have no `cn`, so `parse_vision_rows` would otherwise record them as
+    "a price with no readable dish name".
+    """
+    if not isinstance(rows, list):
+        return [], rows
+    notes: list[dict[str, str]] = []
+    dishes: list[Any] = []
+    for row in rows:
+        if (
+            isinstance(row, dict)
+            and not row.get("cn")
+            and (row.get("note_cn") or row.get("note_en"))
+        ):
+            note = {
+                "cn": str(row.get("note_cn") or "").strip(),
+                "en": str(row.get("note_en") or "").strip(),
+            }
+            if note not in notes:
+                notes.append(note)
+        else:
+            dishes.append(row)
+    return notes, dishes
 
 
 def parse_vision_rows(

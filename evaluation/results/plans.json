@@ -1,0 +1,270 @@
+[
+ {
+  "menu": "test",
+  "persona": "solo_tight",
+  "plan_ids": [
+   1
+  ],
+  "plan_total": 11.0,
+  "plan_pass": true,
+  "plan_variety": true,
+  "plan_valid dishes": true,
+  "plan_budget": true,
+  "plan_restrictions": true,
+  "plan_typed notes": true,
+  "plan_spice": true,
+  "plan_party size": true
+ },
+ {
+  "menu": "test",
+  "persona": "four_friends_mild",
+  "plan_ids": [
+   2,
+   1,
+   3,
+   9,
+   8,
+   7
+  ],
+  "plan_total": 77.0,
+  "plan_pass": true,
+  "plan_variety": true,
+  "plan_valid dishes": true,
+  "plan_budget": true,
+  "plan_restrictions": true,
+  "plan_typed notes": true,
+  "plan_spice": true,
+  "plan_party size": true
+ },
+ {
+  "menu": "test",
+  "persona": "vegetarian_pair",
+  "plan_ids": [
+   3,
+   1
+  ],
+  "plan_total": 23.0,
+  "plan_pass": true,
+  "plan_variety": true,
+  "plan_valid dishes": true,
+  "plan_budget": true,
+  "plan_restrictions": true,
+  "plan_typed notes": true,
+  "plan_spice": true,
+  "plan_party size": true
+ },
+ {
+  "menu": "test",
+  "persona": "peanut_allergy",
+  "plan_ids": [
+   2,
+   1,
+   3,
+   9
+  ],
+  "plan_total": 49.0,
+  "plan_pass": true,
+  "plan_variety": true,
+  "plan_valid dishes": true,
+  "plan_budget": true,
+  "plan_restrictions": true,
+  "plan_typed notes": true,
+  "plan_spice": true,
+  "plan_party size": true
+ },
+ {
+  "menu": "test",
+  "persona": "halal_trio",
+  "plan_ids": [
+   2,
+   1,
+   3,
+   9,
+   8
+  ],
+  "plan_total": 63.0,
+  "plan_pass": false,
+  "plan_variety": true,
+  "plan_valid dishes": true,
+  "plan_budget": true,
+  "plan_restrictions": true,
+  "plan_typed notes": false,
+  "plan_spice": true,
+  "plan_party size": true
+ },
+ {
+  "menu": "test2",
+  "persona": "solo_tight",
+  "plan_ids": [
+   14,
+   18,
+   28
+  ],
+  "plan_total": null,
+  "plan_pass": true,
+  "plan_variety": true,
+  "plan_valid dishes": true,
+  "plan_budget": true,
+  "plan_restrictions": true,
+  "plan_typed notes": true,
+  "plan_spice": true,
+  "plan_party size": true
+ },
+ {
+  "menu": "test2",
+  "persona": "four_friends_mild",
+  "plan_ids": [
+   14,
+   18,
+   24,
+   28,
+   8,
+   17
+  ],
+  "plan_total": null,
+  "plan_pass": true,
+  "plan_variety": true,
+  "plan_valid dishes": true,
+  "plan_budget": true,
+  "plan_restrictions": true,
+  "plan_typed notes": true,
+  "plan_spice": true,
+  "plan_party size": true
+ },
+ {
+  "menu": "test2",
+  "persona": "vegetarian_pair",
+  "plan_ids": [
+   14,
+   18,
+   24,
+   17
+  ],
+  "plan_total": null,
+  "plan_pass": true,
+  "plan_variety": true,
+  "plan_valid dishes": true,
+  "plan_budget": true,
+  "plan_restrictions": true,
+  "plan_typed notes": true,
+  "plan_spice": true,
+  "plan_party size": true
+ },
+ {
+  "menu": "test2",
+  "persona": "peanut_allergy",
+  "plan_ids": [
+   14,
+   18,
+   28,
+   24
+  ],
+  "plan_total": null,
+  "plan_pass": true,
+  "plan_variety": true,
+  "plan_valid dishes": true,
+  "plan_budget": true,
+  "plan_restrictions": true,
+  "plan_typed notes": true,
+  "plan_spice": true,
+  "plan_party size": true
+ },
+ {
+  "menu": "test2",
+  "persona": "halal_trio",
+  "plan_ids": [
+   14,
+   18,
+   5,
+   28,
+   24
+  ],
+  "plan_total": null,
+  "plan_pass": false,
+  "plan_variety": true,
+  "plan_valid dishes": true,
+  "plan_budget": true,
+  "plan_restrictions": true,
+  "plan_typed notes": false,
+  "plan_spice": true,
+  "plan_party size": true
+ },
+ {
+  "menu": "test3",
+  "persona": "solo_tight",
+  "plan_ids": [
+   1
+  ],
+  "plan_total": 7.65,
+  "plan_pass": true,
+  "plan_variety": true,
+  "plan_valid dishes": true,
+  "plan_budget": true,
+  "plan_restrictions": true,
+  "plan_typed notes": true,
+  "plan_spice": true,
+  "plan_party size": true
+ },
+ {
+  "menu": "test3",
+  "persona": "four_friends_mild",
+  "plan_ids": [
+   1
+  ],
+  "plan_total": 7.65,
+  "plan_pass": false,
+  "plan_variety": true,
+  "plan_valid dishes": true,
+  "plan_budget": true,
+  "plan_restrictions": true,
+  "plan_typed notes": true,
+  "plan_spice": true,
+  "plan_party size": false
+ },
+ {
+  "menu": "test3",
+  "persona": "vegetarian_pair",
+  "plan_ids": [],
+  "plan_total": null,
+  "plan_pass": false,
+  "plan_variety": true,
+  "plan_valid dishes": false,
+  "plan_budget": true,
+  "plan_restrictions": true,
+  "plan_typed notes": true,
+  "plan_spice": true,
+  "plan_party size": false
+ },
+ {
+  "menu": "test3",
+  "persona": "peanut_allergy",
+  "plan_ids": [
+   1
+  ],
+  "plan_total": 7.65,
+  "plan_pass": true,
+  "plan_variety": true,
+  "plan_valid dishes": true,
+  "plan_budget": true,
+  "plan_restrictions": true,
+  "plan_typed notes": true,
+  "plan_spice": true,
+  "plan_party size": true
+ },
+ {
+  "menu": "test3",
+  "persona": "halal_trio",
+  "plan_ids": [
+   1
+  ],
+  "plan_total": 7.65,
+  "plan_pass": false,
+  "plan_variety": true,
+  "plan_valid dishes": true,
+  "plan_budget": true,
+  "plan_restrictions": true,
+  "plan_typed notes": true,
+  "plan_spice": true,
+  "plan_party size": false
+ }
+]

@@ -1,0 +1,123 @@
+{
+  "source": "test3.jpg",
+  "image_size": [
+    1080,
+    2340
+  ],
+  "extractor": "ocr",
+  "ocr_engine": "easyocr",
+  "llm_model": "glm-5.3-flash",
+  "items": [
+    {
+      "id": 1,
+      "cn": "超浓水牛奶双皮奶",
+      "price_raw": "苹7.65",
+      "price_value": 7.65,
+      "currency": "CNY",
+      "price_display": "¥7.65",
+      "section": null,
+      "ocr_confidence": 0.973,
+      "en_printed": "",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "chāo nóng shuǐ niú nǎi shuāng pí nǎi",
+        "en": "Extra Creamy Buffalo Milk Double-Skin Milk Custard",
+        "description": "A classic Cantonese dessert made by steaming rich water buffalo milk with egg white and sugar until a silky 'double skin' layer forms on top. It is served chilled or warm, with a smooth, pudding-like texture and a mellow, milky sweetness.",
+        "ingredients": [
+          "water buffalo milk",
+          "egg white",
+          "sugar"
+        ],
+        "category": "dessert",
+        "spice_level": 0,
+        "vegetarian": true,
+        "allergens": [
+          "dairy",
+          "egg"
+        ],
+        "price_comment": "7.65 CNY - the only priced item on this menu.",
+        "confidence": 0.95,
+        "reason": ""
+      }
+    }
+  ],
+  "sections": [
+    "推荐"
+  ],
+  "vector": [],
+  "boxes": [],
+  "dropped": [
+    {
+      "cn": "销量96",
+      "price": null,
+      "reason": "App UI element showing the item's sales count (96 sold), not a menu item."
+    },
+    {
+      "cn": "选规格",
+      "price": null,
+      "reason": "Ordering-app button for choosing size/specifications, not a food item."
+    },
+    {
+      "cn": "音乐学院食堂-牛奶巴士 >",
+      "price": null,
+      "reason": "Store/vendor name with a navigation arrow, not a purchasable dish."
+    },
+    {
+      "cn": "详情",
+      "price": null,
+      "reason": "App tab/button label meaning 'details', not a menu item."
+    },
+    {
+      "cn": "评价",
+      "price": null,
+      "reason": "App tab/button label meaning 'reviews', not a menu item."
+    },
+    {
+      "cn": "商品单位",
+      "price": null,
+      "reason": "Product-page label for the unit of sale, not a food item."
+    },
+    {
+      "cn": "份",
+      "price": null,
+      "reason": "Unit word 'portion/serving' attached to the dish above (its printed English 'Extra Creamy Buffalo Milk Double-skin Milk Custard' belongs to that product), not a dish itself."
+    },
+    {
+      "cn": "商品评价",
+      "price": null,
+      "reason": "Section header for customer reviews, not a menu item."
+    },
+    {
+      "cn": "1条评价",
+      "price": null,
+      "reason": "Review-count line from the app UI, not a food item."
+    },
+    {
+      "cn": "当前没有评论",
+      "price": null,
+      "reason": "Empty-state message from the reviews section, not a menu item."
+    }
+  ],
+  "warnings": [
+    "Folded 1 printed English line(s) into their Chinese dishes.",
+    "2 price(s) had no dish name beside them - a column is probably cut off at the edge of the photo.",
+    "Single-character line(s) detected (likely unit words): 份"
+  ],
+  "metrics": {
+    "extractor": "ocr",
+    "ocr_boxes": 18,
+    "candidates": 11,
+    "ocr_ms": 15993.0,
+    "layout_ms": 12.7,
+    "upscale": 1.0,
+    "llm_ms": 42769.9,
+    "tokens": {
+      "prompt_tokens": 1062,
+      "completion_tokens": 2359,
+      "total_tokens": 3421
+    },
+    "items_returned": 1,
+    "items_dropped": 10,
+    "total_ms": 58775.6
+  }
+}

@@ -1,0 +1,41 @@
+[
+ {
+  "photo": "test",
+  "dishes": 21,
+  "found": 21,
+  "priced": 21,
+  "prices_ok": 21,
+  "false_items": 0,
+  "seconds": 289,
+  "menu_notes": 0,
+  "fact_corrections": 1,
+  "fact_confirmed": 26,
+  "ai_guesses": 46
+ },
+ {
+  "photo": "test2",
+  "dishes": 30,
+  "found": 30,
+  "priced": 0,
+  "prices_ok": 0,
+  "false_items": 0,
+  "seconds": 168,
+  "menu_notes": 0,
+  "fact_corrections": 1,
+  "fact_confirmed": 19,
+  "ai_guesses": 84
+ },
+ {
+  "photo": "test3",
+  "dishes": 1,
+  "found": 1,
+  "priced": 1,
+  "prices_ok": 1,
+  "false_items": 0,
+  "seconds": 23,
+  "menu_notes": 0,
+  "fact_corrections": 0,
+  "fact_confirmed": 1,
+  "ai_guesses": 2
+ }
+]

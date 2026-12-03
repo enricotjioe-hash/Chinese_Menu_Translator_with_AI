@@ -1,0 +1,396 @@
+{
+  "source": "test6.jpg",
+  "image_size": [
+    1280,
+    2128
+  ],
+  "extractor": "ocr",
+  "ocr_engine": "easyocr",
+  "llm_model": "glm-5.3-flash",
+  "items": [
+    {
+      "id": 2,
+      "cn": "生烫云南米线(骨汤)",
+      "price_raw": "12元",
+      "price_value": 12.0,
+      "currency": "CNY",
+      "price_display": "¥12",
+      "section": "锅锅灶灶莱谱",
+      "ocr_confidence": 0.851,
+      "en_printed": "Blanched Yunnan Rice Noodles (Bone Broth)",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "shēng tàng yún nán mǐ xiàn (gǔ tāng)",
+        "en": "Blanched Yunnan Rice Noodles (Bone Broth)",
+        "description": "Fresh Yunnan rice noodles are quickly blanched to order and served in a rich, slow-simmered pork or chicken bone broth. Mild and savory with springy noodles.",
+        "ingredients": [
+          "rice noodles",
+          "bone broth",
+          "scallion"
+        ],
+        "category": "noodle",
+        "spice_level": 0,
+        "vegetarian": false,
+        "allergens": [],
+        "price_comment": "12 CNY - tied for cheapest (4 at this price) of the 4 noodles here (median 12 CNY).",
+        "confidence": 0.95,
+        "reason": ""
+      }
+    },
+    {
+      "id": 3,
+      "cn": "生烫云南米线(番茄)",
+      "price_raw": "12元",
+      "price_value": 12.0,
+      "currency": "CNY",
+      "price_display": "¥12",
+      "section": "锅锅灶灶莱谱",
+      "ocr_confidence": 0.435,
+      "en_printed": "Blanched Yunnan Rice Noodles (Tomato)",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "shēng tàng yún nán mǐ xiàn (fān qié)",
+        "en": "Blanched Yunnan Rice Noodles (Tomato)",
+        "description": "Fresh rice noodles blanched to order and served in a tangy, slightly sweet tomato broth. Comforting and gentle, good for those avoiding spice.",
+        "ingredients": [
+          "rice noodles",
+          "tomato",
+          "broth"
+        ],
+        "category": "noodle",
+        "spice_level": 0,
+        "vegetarian": null,
+        "allergens": [],
+        "price_comment": "12 CNY - tied for cheapest (4 at this price) of the 4 noodles here (median 12 CNY).",
+        "confidence": 0.95,
+        "reason": ""
+      }
+    },
+    {
+      "id": 4,
+      "cn": "生烫云南米线(酸汤)",
+      "price_raw": "12元",
+      "price_value": 12.0,
+      "currency": "CNY",
+      "price_display": "¥12",
+      "section": "锅锅灶灶莱谱",
+      "ocr_confidence": 0.928,
+      "en_printed": "Blanched Yunnan Rice Noodles (Sour Soup)",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "shēng tàng yún nán mǐ xiàn (suān tāng)",
+        "en": "Blanched Yunnan Rice Noodles (Sour Soup)",
+        "description": "Fresh rice noodles blanched to order and served in a bright, tangy sour soup, typically made from fermented tomatoes and pickled chili. Sour and lightly spicy.",
+        "ingredients": [
+          "rice noodles",
+          "sour soup broth",
+          "pickled chili"
+        ],
+        "category": "noodle",
+        "spice_level": 1,
+        "vegetarian": null,
+        "allergens": [],
+        "price_comment": "12 CNY - tied for cheapest (4 at this price) of the 4 noodles here (median 12 CNY).",
+        "confidence": 0.95,
+        "reason": ""
+      }
+    },
+    {
+      "id": 5,
+      "cn": "生烫云南米线(麻辣)",
+      "price_raw": "12元",
+      "price_value": 12.0,
+      "currency": "CNY",
+      "price_display": "¥12",
+      "section": "锅锅灶灶莱谱",
+      "ocr_confidence": 0.884,
+      "en_printed": "Blanched Yunnan Rice Noodles (Spicy Mala)",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "shēng tàng yún nán mǐ xiàn (má là)",
+        "en": "Blanched Yunnan Rice Noodles (Spicy Mala)",
+        "description": "Fresh rice noodles blanched to order and served in a fiery mala broth with chili and Sichuan peppercorn. Intensely spicy with a numbing, tingling finish.",
+        "ingredients": [
+          "rice noodles",
+          "mala broth",
+          "chili",
+          "Sichuan peppercorn"
+        ],
+        "category": "noodle",
+        "spice_level": 3,
+        "vegetarian": null,
+        "allergens": [],
+        "price_comment": "12 CNY - tied for cheapest (4 at this price) of the 4 noodles here (median 12 CNY).",
+        "confidence": 0.95,
+        "reason": ""
+      }
+    },
+    {
+      "id": 8,
+      "cn": "鲜切吊龙16元[伢",
+      "price_raw": null,
+      "price_value": null,
+      "currency": "CNY",
+      "price_display": "",
+      "section": "锅锅灶灶莱谱",
+      "ocr_confidence": 0.333,
+      "en_printed": "Freshly Cut Beef Loin (Diaolong)",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "xiān qiē diào lóng",
+        "en": "Freshly Cut Beef Loin (Diaolong)",
+        "description": "Diaolong is the prized lean loin cut in Chaoshan beef hotpot, sliced fresh from the carcass. Briefly swished in hot broth, it is tender and beefy with a slight chew.",
+        "ingredients": [
+          "beef loin"
+        ],
+        "category": "meat",
+        "spice_level": 0,
+        "vegetarian": false,
+        "allergens": [],
+        "price_comment": "No price printed for this item on the menu.",
+        "confidence": 0.9,
+        "reason": ""
+      }
+    },
+    {
+      "id": 9,
+      "cn": "Freshly Cut Tender Beef",
+      "price_raw": null,
+      "price_value": null,
+      "currency": "CNY",
+      "price_display": "",
+      "section": "锅锅灶灶莱谱",
+      "ocr_confidence": 0.686,
+      "en_printed": "",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "",
+        "en": "Freshly Cut Tender Beef",
+        "description": "Thin-sliced fresh tender beef, meant to be swished briefly in hotpot broth. Mild, juicy, and tender, eaten with a dipping sauce.",
+        "ingredients": [
+          "beef"
+        ],
+        "category": "meat",
+        "spice_level": 0,
+        "vegetarian": false,
+        "allergens": [],
+        "price_comment": "No price printed for this item on the menu.",
+        "confidence": 0.6,
+        "reason": ""
+      }
+    },
+    {
+      "id": 10,
+      "cn": "潮汕牛肉丸8元/5-",
+      "price_raw": null,
+      "price_value": null,
+      "currency": "CNY",
+      "price_display": "",
+      "section": "锅锅灶灶莱谱",
+      "ocr_confidence": 0.867,
+      "en_printed": "Fatty Beef Rolls Chaoshan Shyle Beef Meatballs",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "cháo shàn niú ròu wán",
+        "en": "Chaoshan-Style Beef Meatballs",
+        "description": "Signature Chaoshan beef meatballs, hand-pounded from whole beef until springy and bouncy. Boiled or cooked in hotpot, they are juicy with a distinctive firm, elastic bite.",
+        "ingredients": [
+          "beef",
+          "starch"
+        ],
+        "category": "meatball",
+        "spice_level": 0,
+        "vegetarian": false,
+        "allergens": [],
+        "price_comment": "No price printed for this item on the menu.",
+        "confidence": 0.8,
+        "reason": ""
+      }
+    },
+    {
+      "id": 11,
+      "cn": "Chicken Leg",
+      "price_raw": null,
+      "price_value": null,
+      "currency": "CNY",
+      "price_display": "",
+      "section": "锅锅灶灶莱谱",
+      "ocr_confidence": 0.974,
+      "en_printed": "",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "",
+        "en": "Chicken Leg",
+        "description": "Chicken leg pieces served as a hotpot ingredient or grilled item. Cooking in broth keeps the meat juicy and flavorful.",
+        "ingredients": [
+          "chicken"
+        ],
+        "category": "meat",
+        "spice_level": 0,
+        "vegetarian": false,
+        "allergens": [],
+        "price_comment": "No price printed for this item on the menu.",
+        "confidence": 0.55,
+        "reason": ""
+      }
+    },
+    {
+      "id": 13,
+      "cn": "Freshly Cut Pork Shoulder Blade Meat",
+      "price_raw": null,
+      "price_value": null,
+      "currency": "CNY",
+      "price_display": "",
+      "section": "锅锅灶灶莱谱",
+      "ocr_confidence": 0.678,
+      "en_printed": "",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "",
+        "en": "Freshly Cut Pork Shoulder Blade Meat",
+        "description": "Thin-sliced pork shoulder blade (collar) with fine marbling, cut fresh for hotpot. Briefly cooked, it is tender, juicy, and lightly sweet.",
+        "ingredients": [
+          "pork"
+        ],
+        "category": "meat",
+        "spice_level": 0,
+        "vegetarian": false,
+        "allergens": [],
+        "price_comment": "No price printed for this item on the menu.",
+        "confidence": 0.65,
+        "reason": ""
+      }
+    },
+    {
+      "id": 14,
+      "cn": "Fresh Assorted Mushroom Platter",
+      "price_raw": null,
+      "price_value": null,
+      "currency": "CNY",
+      "price_display": "",
+      "section": "锅锅灶灶莱谱",
+      "ocr_confidence": 0.893,
+      "en_printed": "",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "",
+        "en": "Fresh Assorted Mushroom Platter",
+        "description": "A combination platter of assorted fresh mushrooms, such as shiitake, oyster, and enoki, meant for cooking in hotpot broth. Earthy, savory, and meaty in texture.",
+        "ingredients": [
+          "assorted fresh mushrooms"
+        ],
+        "category": "vegetable",
+        "spice_level": 0,
+        "vegetarian": true,
+        "allergens": [],
+        "price_comment": "No price printed for this item on the menu.",
+        "confidence": 0.65,
+        "reason": ""
+      }
+    },
+    {
+      "id": 15,
+      "cn": "Fresh Vegetable Platter",
+      "price_raw": null,
+      "price_value": null,
+      "currency": "CNY",
+      "price_display": "",
+      "section": "锅锅灶灶莱谱",
+      "ocr_confidence": 0.77,
+      "en_printed": "",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "",
+        "en": "Fresh Vegetable Platter",
+        "description": "A mixed platter of seasonal fresh vegetables for cooking in hotpot broth. Light and clean-tasting, balancing richer meats.",
+        "ingredients": [
+          "assorted fresh vegetables"
+        ],
+        "category": "vegetable",
+        "spice_level": 0,
+        "vegetarian": true,
+        "allergens": [],
+        "price_comment": "No price printed for this item on the menu.",
+        "confidence": 0.65,
+        "reason": ""
+      }
+    },
+    {
+      "id": 16,
+      "cn": "油豆腐2元/份",
+      "price_raw": null,
+      "price_value": null,
+      "currency": "CNY",
+      "price_display": "",
+      "section": "锅锅灶灶莱谱",
+      "ocr_confidence": 0.674,
+      "en_printed": "Oil Tofu",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "yóu dòu fu",
+        "en": "Oil Tofu (Fried Tofu Puffs)",
+        "description": "Deep-fried tofu pieces with a golden skin and airy interior that soaks up hotpot broth. Mild in flavor, soft and springy when cooked.",
+        "ingredients": [
+          "tofu",
+          "soybeans"
+        ],
+        "category": "tofu",
+        "spice_level": 0,
+        "vegetarian": true,
+        "allergens": [
+          "soy"
+        ],
+        "price_comment": "No price printed for this item on the menu.",
+        "confidence": 0.95,
+        "reason": ""
+      }
+    }
+  ],
+  "sections": [
+    "锅锅灶灶莱谱"
+  ],
+  "vector": [],
+  "boxes": [],
+  "dropped": [
+    {
+      "cn": "dgxgc-com",
+      "price": null,
+      "reason": "Looks like a watermark or URL fragment, not menu content."
+    },
+    {
+      "cn": "加莱:",
+      "price": null,
+      "reason": "Section header for add-on items, not a purchasable dish itself."
+    },
+    {
+      "cn": "牛肉不支持单点 Beef dishes cannot be ordered individually",
+      "price": null,
+      "reason": "A printed notice stating beef cannot be ordered alone; not a food item."
+    },
+    {
+      "cn": "Slices",
+      "price": null,
+      "reason": "OCR fragment containing only the word 'Slices' with no dish name."
+    }
+  ],
+  "warnings": [
+    "Folded 9 printed English line(s) into their Chinese dishes."
+  ],
+  "metrics": {
+    "extractor": "ocr",
+    "ocr_boxes": 30,
+    "candidates": 16,
+    "ocr_ms": 23004.0,
+    "layout_ms": 13.0,
+    "upscale": 1.0,
+    "llm_ms": 211958.7,
+    "tokens": {
+      "prompt_tokens": 1423,
+      "completion_tokens": 5076,
+      "total_tokens": 6499
+    },
+    "items_returned": 12,
+    "items_dropped": 4,
+    "total_ms": 234975.7
+  }
+}

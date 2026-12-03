@@ -22,6 +22,7 @@ The OCR engine is cached per process, so keep one process warm per worker.
 
 from __future__ import annotations
 
+import dataclasses
 from pathlib import Path
 from time import perf_counter
 from typing import Any, Callable
@@ -46,7 +47,9 @@ from .vision import (
     build_vision_prompt,
     encode_image,
     parse_vision_rows,
+    split_notes,
 )
+from .verify import check_items
 
 _EXTRACTORS = {"vision", "ocr"}
 
@@ -129,16 +132,51 @@ def scan_menu(
             progress=report,
         )
     else:
-        result = _scan_ocr(
-            image,
-            settings=settings,
-            client=client,
-            engine=engine,
-            enrich=enrich,
-            include_vector=include_vector,
-            include_boxes=include_boxes,
-            progress=report,
-        )
+        try:
+            result = _scan_ocr(
+                image,
+                settings=settings,
+                client=client,
+                engine=engine,
+                enrich=enrich,
+                include_vector=include_vector,
+                include_boxes=include_boxes,
+                progress=report,
+            )
+        except ModuleNotFoundError:
+            # easyocr is an optional 2 GB install. A missing module used to
+            # surface as a raw traceback; say what to do instead.
+            result = MenuResult(
+                source="<bytes>" if isinstance(image, (bytes, bytearray)) else str(image),
+                extractor="ocr",
+                warnings=[
+                    "The OCR reader is not installed on this machine. Add an API key "
+                    "(MENU_LLM_API_KEY) to use the Vision reader instead."
+                ],
+                metrics={"needs_key": not settings.llm_api_key},
+            )
+        # The OCR path failed to reach the model (interim test: up to 12 minutes,
+        # then a dropped connection). The Vision reader reads the same photo in
+        # about a minute, so switch instead of showing raw OCR fragments.
+        failed = any("LLM enrichment failed" in w for w in result.warnings)
+        can_switch = bool(settings.llm_api_key) and client is None
+        if enrich and failed and can_switch:
+            report("The OCR reader failed - re-reading the photo with the Vision model")
+            reason = next(w for w in result.warnings if "LLM enrichment failed" in w)
+            result = _scan_vision(
+                image,
+                settings=settings,
+                client=None,
+                explain=enrich,
+                include_vector=include_vector,
+                progress=report,
+            )
+            result.warnings.insert(
+                0,
+                "The OCR + text reader failed, so the photo was re-read with the "
+                f"Vision model. ({reason[:160]})",
+            )
+            result.metrics["fell_back_from"] = "ocr"
     if include_boxes and mode == "vision":
         notes.append(
             "OCR boxes are unavailable with the vision extractor: run it with "
@@ -208,6 +246,8 @@ def _scan_vision(
             for key in ("prompt_tokens", "completion_tokens", "total_tokens", "reasoning_tokens")
         }
 
+    notes, rows = split_notes(rows)
+    result.notes = notes
     items, dropped, sections, warnings = parse_vision_rows(
         rows, currency=settings.currency, explain=explain
     )
@@ -236,6 +276,8 @@ def _scan_vision(
     # only when the model explained the dishes, and it degrades to a flat
     # comparison when it did not.
     annotate_prices(result.items)
+    # Verification step: test the model's guesses against the printed names.
+    result.metrics["fact_check"] = check_items(result.items).as_dict()
 
     result.metrics["vision_ms"] = round(model_ms, 1)
     result.metrics["items_returned"] = len(result.items)
@@ -300,7 +342,14 @@ def _scan_ocr(
     llm_ms = 0.0
     tokens = {"prompt_tokens": 0, "completion_tokens": 0, "total_tokens": 0}
     if enrich:
-        client = client or default_client(settings)
+        # A silent model gets 120 s on this path, not 300 s, and one retry:
+        # the caller switches to the Vision reader when it gives up.
+        ocr_settings = dataclasses.replace(
+            settings,
+            llm_timeout=min(settings.llm_timeout, settings.ocr_llm_timeout),
+            llm_max_retries=min(settings.llm_max_retries, 1),
+        )
+        client = client or default_client(ocr_settings)
         result.llm_model = getattr(client, "model", "unknown")
         if getattr(client, "model", "") == "offline-stub":
             result.warnings.append(
@@ -368,6 +417,7 @@ def _scan_ocr(
     # the sentence can never contradict `price_value`, and the same price always
     # gets the same description.
     annotate_prices(result.items)
+    result.metrics["fact_check"] = check_items(result.items).as_dict()
 
     result.metrics["items_returned"] = len(result.items)
     result.metrics["items_dropped"] = len(result.dropped)

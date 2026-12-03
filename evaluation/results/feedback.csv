@@ -1,0 +1,15 @@
+menu,persona,disliked,left_plan,plan_size_after
+test,solo_tight,酸辣土豆丝,True,1
+test,four_friends_mild,凉瓜鸡蛋饭,True,6
+test,vegetarian_pair,西红柿蛋饭,True,1
+test,peanut_allergy,凉瓜鸡蛋饭,True,4
+test,halal_trio,凉瓜鸡蛋饭,True,5
+test2,solo_tight,面筋,True,3
+test2,four_friends_mild,面筋,True,6
+test2,vegetarian_pair,面筋,True,4
+test2,peanut_allergy,面筋,True,4
+test2,halal_trio,面筋,True,5
+test3,solo_tight,超浓水牛奶双皮奶,True,0
+test3,four_friends_mild,超浓水牛奶双皮奶,True,0
+test3,peanut_allergy,超浓水牛奶双皮奶,True,0
+test3,halal_trio,超浓水牛奶双皮奶,True,0

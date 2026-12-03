@@ -1,0 +1,729 @@
+{
+  "source": "test.jpg",
+  "image_size": [
+    1160,
+    653
+  ],
+  "extractor": "vision",
+  "ocr_engine": "",
+  "llm_model": "glm-4.5v",
+  "items": [
+    {
+      "id": 1,
+      "cn": "酸辣土豆丝",
+      "price_raw": "11元",
+      "price_value": 11.0,
+      "currency": "CNY",
+      "price_display": "¥11",
+      "section": "木桶饭",
+      "ocr_confidence": 0.0,
+      "en_printed": "",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "suān là tǔ dòu sī",
+        "en": "Hot and Sour Shredded Potato",
+        "description": "Thinly sliced potatoes stir-fried with dried chilies and vinegar, offering a crispy texture with a tangy, spicy kick. A classic Northern Chinese appetizer or side dish often served with steamed rice.",
+        "ingredients": [
+          "potato",
+          "dried red chili",
+          "vinegar",
+          "garlic",
+          "soy sauce"
+        ],
+        "category": "rice bowl",
+        "spice_level": 2,
+        "vegetarian": true,
+        "allergens": [],
+        "price_comment": "11 CNY - the cheapest of the 21 rice bowls here (median 15 CNY).",
+        "confidence": 0.96,
+        "reason": ""
+      }
+    },
+    {
+      "id": 2,
+      "cn": "凉瓜鸡蛋饭",
+      "price_raw": "12元",
+      "price_value": 12.0,
+      "currency": "CNY",
+      "price_display": "¥12",
+      "section": "木桶饭",
+      "ocr_confidence": 0.0,
+      "en_printed": "",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "liáng guā jī dàn fàn",
+        "en": "Bitter Melon and Egg Rice Bowl",
+        "description": "Steamed rice topped with stir-fried bitter melon (bitter gourd) and scrambled eggs. The bitterness of the melon is mellowed by the eggs, creating a balanced, healthy flavor profile popular in Southern Chinese cuisine.",
+        "ingredients": [
+          "bitter melon",
+          "egg",
+          "rice",
+          "salt",
+          "oil"
+        ],
+        "category": "rice bowl",
+        "spice_level": 0,
+        "vegetarian": true,
+        "allergens": [
+          "egg"
+        ],
+        "price_comment": "12 CNY - 3 CNY below the median of the 21 rice bowls here (15 CNY).",
+        "confidence": 0.98,
+        "reason": ""
+      }
+    },
+    {
+      "id": 3,
+      "cn": "西红柿蛋饭",
+      "price_raw": "12元",
+      "price_value": 12.0,
+      "currency": "CNY",
+      "price_display": "¥12",
+      "section": "木桶饭",
+      "ocr_confidence": 0.0,
+      "en_printed": "",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "xī hóng shì dàn fàn",
+        "en": "Tomato and Egg Rice Bowl",
+        "description": "China's ultimate comfort food: fluffy rice topped with silky scrambled eggs and tomatoes cooked down into a sweet-savory sauce. Bright red color with a gentle, familiar taste.",
+        "ingredients": [
+          "tomato",
+          "egg",
+          "rice",
+          "sugar",
+          "salt",
+          "scallion"
+        ],
+        "category": "rice bowl",
+        "spice_level": 0,
+        "vegetarian": true,
+        "allergens": [
+          "egg"
+        ],
+        "price_comment": "12 CNY - 3 CNY below the median of the 21 rice bowls here (15 CNY).",
+        "confidence": 0.99,
+        "reason": ""
+      }
+    },
+    {
+      "id": 4,
+      "cn": "木耳肉片饭",
+      "price_raw": "14元",
+      "price_value": 14.0,
+      "currency": "CNY",
+      "price_display": "¥14",
+      "section": "木桶饭",
+      "ocr_confidence": 0.0,
+      "en_printed": "",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "mù ěr ròu piàn fàn",
+        "en": "Wood Ear Mushroom and Pork Slice Rice Bowl",
+        "description": "Rice topped with quick-stir-fried thin pork slices and wood ear mushrooms (black fungus). The mushrooms add a crunchy, earthy texture while the pork remains tender and juicy.",
+        "ingredients": [
+          "pork",
+          "wood ear mushroom",
+          "rice",
+          "soy sauce",
+          "ginger",
+          "garlic"
+        ],
+        "category": "rice bowl",
+        "spice_level": 0,
+        "vegetarian": false,
+        "allergens": [
+          "soy"
+        ],
+        "price_comment": "14 CNY - about the typical price of the 21 rice bowls here (median 15 CNY).",
+        "confidence": 0.98,
+        "reason": ""
+      }
+    },
+    {
+      "id": 5,
+      "cn": "青椒肉片饭",
+      "price_raw": "14元",
+      "price_value": 14.0,
+      "currency": "CNY",
+      "price_display": "¥14",
+      "section": "木桶饭",
+      "ocr_confidence": 0.0,
+      "en_printed": "",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "qīng jiāo ròu piàn fàn",
+        "en": "Green Bell Pepper and Pork Slice Rice Bowl",
+        "description": "Home-style rice bowl featuring stir-fried pork slices with crisp green bell peppers. Mildly aromatic with fresh vegetal notes and a light peppery bite.",
+        "ingredients": [
+          "pork",
+          "green bell pepper",
+          "rice",
+          "soy sauce",
+          "cooking wine"
+        ],
+        "category": "rice bowl",
+        "spice_level": 1,
+        "vegetarian": false,
+        "allergens": [
+          "soy"
+        ],
+        "price_comment": "14 CNY - about the typical price of the 21 rice bowls here (median 15 CNY).",
+        "confidence": 0.98,
+        "reason": ""
+      }
+    },
+    {
+      "id": 6,
+      "cn": "香菇肉片饭",
+      "price_raw": "14元",
+      "price_value": 14.0,
+      "currency": "CNY",
+      "price_display": "¥14",
+      "section": "木桶饭",
+      "ocr_confidence": 0.0,
+      "en_printed": "",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "xiāng gū ròu piàn fàn",
+        "en": "Shiitake Mushroom and Pork Slice Rice Bowl",
+        "description": "Umami-rich rice bowl topped with pork slices and meaty shiitake mushrooms. The mushrooms impart a deep, woody aroma that infuses the pork and rice beneath.",
+        "ingredients": [
+          "pork",
+          "shiitake mushroom",
+          "rice",
+          "soy sauce",
+          "ginger"
+        ],
+        "category": "rice bowl",
+        "spice_level": 0,
+        "vegetarian": false,
+        "allergens": [
+          "soy"
+        ],
+        "price_comment": "14 CNY - about the typical price of the 21 rice bowls here (median 15 CNY).",
+        "confidence": 0.98,
+        "reason": ""
+      }
+    },
+    {
+      "id": 7,
+      "cn": "土豆肉丝饭",
+      "price_raw": "14元",
+      "price_value": 14.0,
+      "currency": "CNY",
+      "price_display": "¥14",
+      "section": "木桶饭",
+      "ocr_confidence": 0.0,
+      "en_printed": "",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "tǔ dòu ròu sī fàn",
+        "en": "Shredded Potato and Pork Rice Bowl",
+        "description": "Comforting peasant-style dish with finely shredded potatoes and pork strips stir-fried together. The potatoes become soft and silky, absorbing the savory meat juices.",
+        "ingredients": [
+          "potato",
+          "pork",
+          "rice",
+          "vinegar",
+          "soy sauce",
+          "chili"
+        ],
+        "category": "rice bowl",
+        "spice_level": 0,
+        "vegetarian": false,
+        "allergens": [
+          "soy"
+        ],
+        "price_comment": "14 CNY - about the typical price of the 21 rice bowls here (median 15 CNY).",
+        "confidence": 0.98,
+        "reason": ""
+      }
+    },
+    {
+      "id": 8,
+      "cn": "青椒腊肠饭",
+      "price_raw": "14元",
+      "price_value": 14.0,
+      "currency": "CNY",
+      "price_display": "¥14",
+      "section": "木桶饭",
+      "ocr_confidence": 0.0,
+      "en_printed": "",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "qīng jiāo là cháng fàn",
+        "en": "Green Pepper and Chinese Sausage Rice Bowl",
+        "description": "Rice topped with sliced Chinese cured sausage (lap cheong) and green peppers. The sausage provides a sweet, savory, slightly smoky flavor with a chewy texture, complemented by crisp peppers.",
+        "ingredients": [
+          "Chinese sausage",
+          "green pepper",
+          "rice",
+          "garlic"
+        ],
+        "category": "rice bowl",
+        "spice_level": 1,
+        "vegetarian": false,
+        "allergens": [
+          "soy"
+        ],
+        "price_comment": "14 CNY - about the typical price of the 21 rice bowls here (median 15 CNY).",
+        "confidence": 0.97,
+        "reason": ""
+      }
+    },
+    {
+      "id": 9,
+      "cn": "花菜肉片饭",
+      "price_raw": "14元",
+      "price_value": 14.0,
+      "currency": "CNY",
+      "price_display": "¥14",
+      "section": "木桶饭",
+      "ocr_confidence": 0.0,
+      "en_printed": "",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "huā cài ròu piàn fàn",
+        "en": "Cauliflower and Pork Slice Rice Bowl",
+        "description": "Light and fresh rice bowl with stir-fried cauliflower florets and tender pork slices. The cauliflower retains a pleasant crunch while absorbing the wok-hei flavor.",
+        "ingredients": [
+          "cauliflower",
+          "pork",
+          "rice",
+          "soy sauce",
+          "ginger"
+        ],
+        "category": "rice bowl",
+        "spice_level": 0,
+        "vegetarian": false,
+        "allergens": [
+          "soy"
+        ],
+        "price_comment": "14 CNY - about the typical price of the 21 rice bowls here (median 15 CNY).",
+        "confidence": 0.98,
+        "reason": ""
+      }
+    },
+    {
+      "id": 10,
+      "cn": "芹菜香干肉丝饭",
+      "price_raw": "14元",
+      "price_value": 14.0,
+      "currency": "CNY",
+      "price_display": "¥14",
+      "section": "木桶饭",
+      "ocr_confidence": 0.0,
+      "en_printed": "",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "qín cài xiāng gān ròu sī fàn",
+        "en": "Celery and Dried Tofu with Shredded Pork Rice Bowl",
+        "description": "Textural delight featuring crunchy celery stalks, firm dried tofu (xianggan), and shredded pork. The tofu has a nutty, concentrated soy flavor that pairs well with the fresh celery.",
+        "ingredients": [
+          "celery",
+          "dried tofu",
+          "pork",
+          "rice",
+          "soy sauce",
+          "garlic"
+        ],
+        "category": "rice bowl",
+        "spice_level": 0,
+        "vegetarian": false,
+        "allergens": [
+          "soy"
+        ],
+        "price_comment": "14 CNY - about the typical price of the 21 rice bowls here (median 15 CNY).",
+        "confidence": 0.96,
+        "reason": ""
+      }
+    },
+    {
+      "id": 11,
+      "cn": "香干回锅肉饭",
+      "price_raw": "15元",
+      "price_value": 15.0,
+      "currency": "CNY",
+      "price_display": "¥15",
+      "section": "木桶饭",
+      "ocr_confidence": 0.0,
+      "en_printed": "",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "xiāng gān huí guō ròu fàn",
+        "en": "Twice-Cooked Pork with Dried Tofu Rice Bowl",
+        "description": "Sichuan classic featuring pork belly that is boiled, sliced, then stir-fried with dried tofu, garlic sprouts, and fermented bean paste. Rich, oily, salty, and deeply aromatic with a spicy kick.",
+        "ingredients": [
+          "pork belly",
+          "dried tofu",
+          "garlic sprouts",
+          "fermented bean paste",
+          "chili"
+        ],
+        "category": "rice bowl",
+        "spice_level": 2,
+        "vegetarian": false,
+        "allergens": [
+          "soy",
+          "wheat"
+        ],
+        "price_comment": "15 CNY - about the typical price of the 21 rice bowls here (median 15 CNY).",
+        "confidence": 0.97,
+        "reason": ""
+      }
+    },
+    {
+      "id": 12,
+      "cn": "腐竹回锅肉饭",
+      "price_raw": "15元",
+      "price_value": 15.0,
+      "currency": "CNY",
+      "price_display": "¥15",
+      "section": "木桶饭",
+      "ocr_confidence": 0.0,
+      "en_printed": "",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "fǔ zhú huí guō ròu fàn",
+        "en": "Twice-Cooked Pork with Yuba (Tofu Sticks) Rice Bowl",
+        "description": "Hearty variation of twice-cooked pork where chewy, protein-rich yuba (dried tofu skin sticks) replace or accompany the usual vegetables. The yuba soaks up the pork fat and spicy sauces beautifully.",
+        "ingredients": [
+          "pork belly",
+          "yuba (tofu sticks)",
+          "fermented bean paste",
+          "chili",
+          "garlic"
+        ],
+        "category": "rice bowl",
+        "spice_level": 2,
+        "vegetarian": false,
+        "allergens": [
+          "soy"
+        ],
+        "price_comment": "15 CNY - about the typical price of the 21 rice bowls here (median 15 CNY).",
+        "confidence": 0.97,
+        "reason": ""
+      }
+    },
+    {
+      "id": 13,
+      "cn": "青椒回锅肉饭",
+      "price_raw": "15元",
+      "price_value": 15.0,
+      "currency": "CNY",
+      "price_display": "¥15",
+      "section": "木桶饭",
+      "ocr_confidence": 0.0,
+      "en_printed": "",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "qīng jiāo huí guō ròu fàn",
+        "en": "Twice-Cooked Pork with Green Pepper Rice Bowl",
+        "description": "The most common restaurant version of twice-cooked pork: succulent pork belly slices flash-fried with bright green peppers and broad bean paste. Spicy, fragrant, and perfect for soaking up with rice.",
+        "ingredients": [
+          "pork belly",
+          "green pepper",
+          "fermented broad bean paste",
+          "ginger",
+          "garlic"
+        ],
+        "category": "rice bowl",
+        "spice_level": 2,
+        "vegetarian": false,
+        "allergens": [
+          "soy",
+          "wheat"
+        ],
+        "price_comment": "15 CNY - about the typical price of the 21 rice bowls here (median 15 CNY).",
+        "confidence": 0.97,
+        "reason": ""
+      }
+    },
+    {
+      "id": 14,
+      "cn": "蒜苗回锅肉饭",
+      "price_raw": "15元",
+      "price_value": 15.0,
+      "currency": "CNY",
+      "price_display": "¥15",
+      "section": "木桶饭",
+      "ocr_confidence": 0.0,
+      "en_printed": "",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "suàn miáo huí guō ròu fàn",
+        "en": "Twice-Cooked Pork with Garlic Sprouts Rice Bowl",
+        "description": "Traditional Sichuan preparation using garlic sprouts (green garlic stalks) instead of bell peppers. The garlicky stems add a pungent, aromatic sharpness that cuts through the rich pork fat.",
+        "ingredients": [
+          "pork belly",
+          "garlic sprouts",
+          "fermented bean paste",
+          "chili"
+        ],
+        "category": "rice bowl",
+        "spice_level": 2,
+        "vegetarian": false,
+        "allergens": [
+          "soy",
+          "wheat"
+        ],
+        "price_comment": "15 CNY - about the typical price of the 21 rice bowls here (median 15 CNY).",
+        "confidence": 0.97,
+        "reason": ""
+      }
+    },
+    {
+      "id": 15,
+      "cn": "青椒肥肠饭",
+      "price_raw": "15元",
+      "price_value": 15.0,
+      "currency": "CNY",
+      "price_display": "¥15",
+      "section": "木桶饭",
+      "ocr_confidence": 0.0,
+      "en_printed": "",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "qīng jiāo féi cháng fàn",
+        "en": "Green Pepper and Pork Intestine Rice Bowl",
+        "description": "For adventurous eaters: thoroughly cleaned pork intestines stir-fried with green peppers until tender. The intestines have a unique bouncy, chewy texture and absorb the spicy, savory flavors well.",
+        "ingredients": [
+          "pork intestine",
+          "green pepper",
+          "ginger",
+          "garlic",
+          "soy sauce"
+        ],
+        "category": "rice bowl",
+        "spice_level": 2,
+        "vegetarian": false,
+        "allergens": [],
+        "price_comment": "15 CNY - about the typical price of the 21 rice bowls here (median 15 CNY).",
+        "confidence": 0.96,
+        "reason": ""
+      }
+    },
+    {
+      "id": 16,
+      "cn": "酸菜肥肠饭",
+      "price_raw": "15元",
+      "price_value": 15.0,
+      "currency": "CNY",
+      "price_display": "¥15",
+      "section": "木桶饭",
+      "ocr_confidence": 0.0,
+      "en_printed": "",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "suān cài féi cháng fàn",
+        "en": "Pickled Cabbage and Pork Intestine Rice Bowl",
+        "description": "Pork intestines paired with sour, crunchy pickled mustard greens (suancai). The acidity cuts through the richness of the offal, creating a tangy, appetizing balance.",
+        "ingredients": [
+          "pork intestine",
+          "pickled mustard greens",
+          "ginger",
+          "dried chili"
+        ],
+        "category": "rice bowl",
+        "spice_level": 1,
+        "vegetarian": false,
+        "allergens": [],
+        "price_comment": "15 CNY - about the typical price of the 21 rice bowls here (median 15 CNY).",
+        "confidence": 0.96,
+        "reason": ""
+      }
+    },
+    {
+      "id": 17,
+      "cn": "青椒猪肝饭",
+      "price_raw": "15元",
+      "price_value": 15.0,
+      "currency": "CNY",
+      "price_display": "¥15",
+      "section": "木桶饭",
+      "ocr_confidence": 0.0,
+      "en_printed": "",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "qīng jiāo zhū gān fàn",
+        "en": "Green Pepper and Pork Liver Rice Bowl",
+        "description": "Quick-stir-fried thin pork liver slices with green peppers, cooked rapidly to maintain a smooth, creamy texture without toughness. Iron-rich and savory with a slight metallic sweetness.",
+        "ingredients": [
+          "pork liver",
+          "green pepper",
+          "ginger",
+          "cooking wine",
+          "soy sauce"
+        ],
+        "category": "rice bowl",
+        "spice_level": 1,
+        "vegetarian": false,
+        "allergens": [],
+        "price_comment": "15 CNY - about the typical price of the 21 rice bowls here (median 15 CNY).",
+        "confidence": 0.96,
+        "reason": ""
+      }
+    },
+    {
+      "id": 18,
+      "cn": "红烧鱼片饭",
+      "price_raw": "15元",
+      "price_value": 15.0,
+      "currency": "CNY",
+      "price_display": "¥15",
+      "section": "木桶饭",
+      "ocr_confidence": 0.0,
+      "en_printed": "",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "hóng shāo yú piàn fàn",
+        "en": "Braised Fish Slice Rice Bowl",
+        "description": "Delicate fish fillets (usually carp or grass carp) braised in a dark soy-based sauce with sugar, ginger, and scallions. The fish is tender and flaky, coated in a glossy, savory-sweet glaze.",
+        "ingredients": [
+          "fish fillet",
+          "soy sauce",
+          "sugar",
+          "ginger",
+          "scallion",
+          "cornstarch"
+        ],
+        "category": "rice bowl",
+        "spice_level": 0,
+        "vegetarian": false,
+        "allergens": [
+          "fish",
+          "soy"
+        ],
+        "price_comment": "15 CNY - about the typical price of the 21 rice bowls here (median 15 CNY).",
+        "confidence": 0.97,
+        "reason": ""
+      }
+    },
+    {
+      "id": 19,
+      "cn": "腐竹排骨饭",
+      "price_raw": "15元",
+      "price_value": 15.0,
+      "currency": "CNY",
+      "price_display": "¥15",
+      "section": "木桶饭",
+      "ocr_confidence": 0.0,
+      "en_printed": "",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "fǔ zhú pái gǔ fàn",
+        "en": "Pork Ribs with Yuba (Tofu Sticks) Rice Bowl",
+        "description": "Slow-braised pork ribs falling off the bone, served with rehydrated yuba (tofu sticks) that have absorbed the meaty broth. Rich, collagen-heavy, and deeply satisfying.",
+        "ingredients": [
+          "pork ribs",
+          "yuba (tofu sticks)",
+          "soy sauce",
+          "sugar",
+          "star anise",
+          "ginger"
+        ],
+        "category": "rice bowl",
+        "spice_level": 0,
+        "vegetarian": false,
+        "allergens": [
+          "soy"
+        ],
+        "price_comment": "15 CNY - about the typical price of the 21 rice bowls here (median 15 CNY).",
+        "confidence": 0.97,
+        "reason": ""
+      }
+    },
+    {
+      "id": 20,
+      "cn": "凉瓜牛肉饭",
+      "price_raw": "18元",
+      "price_value": 18.0,
+      "currency": "CNY",
+      "price_display": "¥18",
+      "section": "木桶饭",
+      "ocr_confidence": 0.0,
+      "en_printed": "",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "liáng guā niú ròu fàn",
+        "en": "Bitter Melon and Beef Rice Bowl",
+        "description": "Premium rice bowl with tender beef slices (likely flank or sirloin) stir-fried with bitter melon in black bean sauce. The beef's richness contrasts beautifully with the melon's cleansing bitterness.",
+        "ingredients": [
+          "beef",
+          "bitter melon",
+          "black bean sauce",
+          "ginger",
+          "garlic"
+        ],
+        "category": "rice bowl",
+        "spice_level": 1,
+        "vegetarian": false,
+        "allergens": [
+          "soy"
+        ],
+        "price_comment": "18 CNY - tied for most expensive (2 at this price) of the 21 rice bowls here (median 15 CNY).",
+        "confidence": 0.96,
+        "reason": ""
+      }
+    },
+    {
+      "id": 21,
+      "cn": "青椒牛肉饭",
+      "price_raw": "18元",
+      "price_value": 18.0,
+      "currency": "CNY",
+      "price_display": "¥18",
+      "section": "木桶饭",
+      "ocr_confidence": 0.0,
+      "en_printed": "",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "qīng jiāo niú ròu fàn",
+        "en": "Green Pepper and Beef Rice Bowl",
+        "description": "Classic Cantonese-style beef and green pepper stir-fry served over rice. The beef is velveted (coated in cornstarch) for silkiness, then flash-fried with crisp peppers in a savory oyster sauce base.",
+        "ingredients": [
+          "beef",
+          "green bell pepper",
+          "oyster sauce",
+          "soy sauce",
+          "garlic",
+          "cornstarch"
+        ],
+        "category": "rice bowl",
+        "spice_level": 1,
+        "vegetarian": false,
+        "allergens": [
+          "soy",
+          "shellfish"
+        ],
+        "price_comment": "18 CNY - tied for most expensive (2 at this price) of the 21 rice bowls here (median 15 CNY).",
+        "confidence": 0.97,
+        "reason": ""
+      }
+    }
+  ],
+  "sections": [
+    "木桶饭"
+  ],
+  "vector": [],
+  "boxes": [],
+  "dropped": [],
+  "warnings": [],
+  "metrics": {
+    "extractor": "vision",
+    "explain": true,
+    "encode_ms": 11.8,
+    "image_kb": 104.4,
+    "tokens": {
+      "prompt_tokens": 1594,
+      "completion_tokens": 8031,
+      "total_tokens": 9625,
+      "reasoning_tokens": 3864
+    },
+    "vision_ms": 96002.7,
+    "items_returned": 21,
+    "items_dropped": 0,
+    "total_ms": 96014.5
+  }
+}

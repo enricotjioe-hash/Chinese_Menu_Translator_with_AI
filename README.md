@@ -35,9 +35,35 @@ $ python -m menu_vision.cli test.jpg
 | **Price** | Prices are parsed, formatted and compared against the rest of the menu by arithmetic — cheapest dish, median, "above average for this section". |
 | **Recommend** | A meal plan built against a stated party size, budget and hard restrictions, plus a ranked shortlist scored on eight weighted components. |
 | **Remember** | Likes and dislikes are logged and folded into a soft taste profile. Inferred preferences only ever *nudge the ranking* — they never hide a dish. Only restrictions the user typed act as filters. |
-| **Answer** | "How hot is this?" / "Does it have pork?" / "Is this enough for four?" are answered from the scan itself, for free. The model is called only for questions the data cannot answer. |
+| **Answer** | "How hot is this?" / "Does it have pork?" / "Is this enough for four?" are answered from the scan itself, for free. The model is called only for questions the data cannot answer. Every phrase for the staff is complete Chinese with the real dish and ingredient filled in. |
+| **Fact-check** | After reading, code tests the model's guesses against the characters in each dish name (辣 = spicy, 肉 = not vegetarian, 花生 = peanut), corrects any that disagree, and labels the rest *AI guess*. Corrections only ever move towards caution. (`verify.py`) |
+| **Save** | Every scan is stored in a local SQLite library under its restaurant. Re-opening it is instant and needs no API call; the eight sample menus ship pre-scanned in `library_seed/`. (`library.py`) |
+| **Review** | An AI review reads the rule-based meal, the typed notes ("halal") and the menu's own rules ("beef cannot be ordered alone"), and may propose a better meal from the same menu. Code re-checks budget, restrictions, notes, spice and portion count; a failing proposal is sent back once, then rejected. (`review.py`) |
+| **Show staff** | One tap shows the Chinese dish name large, with a complete question for the waiter. |
 
 ---
+
+## Quick start (macOS / Linux)
+
+```bash
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env          # then put your key in MENU_LLM_API_KEY
+python -m streamlit run streamlit_app.py
+```
+
+No key yet? The app still opens: it shows a setup box and you can browse the saved
+sample menus. A free key comes from [bigmodel.cn](https://bigmodel.cn/console/overview).
+
+## Deploy (Streamlit Community Cloud)
+
+1. Push this repo to GitHub.
+2. On [share.streamlit.io](https://share.streamlit.io): *Create app*, pick the repo and
+   branch, main file `streamlit_app.py`.
+3. *Advanced settings → Secrets*: `MENU_LLM_API_KEY = "your key"`. Streamlit exposes
+   top-level secrets as environment variables, which is what `config.py` reads.
+4. Note: Cloud resets its disk on restart, so menus scanned there are lost then; the
+   sample library reloads from `library_seed/` every time.
 
 ## Quick start (Windows)
 
@@ -244,6 +270,19 @@ MENU_E2E=1 python -m unittest discover -s tests -t tests -p "test_streamlit_app.
 
 ---
 
+## Evaluation
+
+```bash
+python evaluation/evaluate.py reading          # dishes / prices / false items vs the answer key
+python evaluation/evaluate.py plans            # 8 menus x 5 diners, rule-based plans
+python evaluation/evaluate.py plans --review   # same, with the AI review (uses the API)
+python evaluation/evaluate.py feedback         # does "Not again" remove the dish next time?
+```
+
+`evaluation/answer_key.json` was written by reading every sample photo by hand.
+`evaluation/interim/` keeps the 7 Nov interim run (Vision vs OCR) for comparison.
+Results land in `evaluation/results/`.
+
 ## Layout
 
 ```
@@ -251,12 +290,15 @@ menu_vision/           the package — pipeline, extractors, models, logic
 streamlit_app.py       the demo page (widgets only)
 run_app.bat            Windows launcher: venv bootstrap + free-port detection
 requirements.txt       core deps (easyocr deliberately left out)
-tests/                 197 unit tests
+tests/                 unit + AppTest page tests (no network)
+library_seed/          pre-scanned sample menus for the saved-menu library
+evaluation/            answer key, evaluation harness, interim and final results
+scripts/make_seeds.py  rescans the sample photos into library_seed/
 .env.example           every setting, documented, key left blank
 OCR_test.ipynb         the original OCR experiments and overlay debugging
 test*.jpg              sample menus (also selectable in the app)
 out/                   generated JSON, overlays, logs — git-ignored
-data/                  taste profile + event log — git-ignored, user data
+data/                  taste profile, event log, menus.db — git-ignored, user data
 ```
 
 ---

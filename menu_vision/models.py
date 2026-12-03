@@ -94,6 +94,11 @@ class DishInfo(BaseModel):
     confidence: float = 1.0
     # Filled when is_dish is False: why this line was discarded.
     reason: str = ""
+    # Fact check (verify.py). `checks` are sentences about what the code
+    # confirmed or corrected against the characters in the printed name;
+    # `ai_guess` names the fields nothing on the menu backs up.
+    checks: list[str] = Field(default_factory=list)
+    ai_guess: list[str] = Field(default_factory=list)
 
 
 class EnrichedItem(BaseModel):
@@ -131,6 +136,9 @@ class MenuResult(BaseModel):
     boxes: list[dict[str, Any]] = Field(default_factory=list)
     # Lines the model rejected (app buttons, watermarks, store names...).
     dropped: list[dict[str, Any]] = Field(default_factory=list)
+    # Ordering rules printed on the menu ("beef dishes cannot be ordered
+    # individually"), as {"cn": ..., "en": ...}. They are not dishes.
+    notes: list[dict[str, str]] = Field(default_factory=list)
     warnings: list[str] = Field(default_factory=list)
     metrics: dict[str, Any] = Field(default_factory=dict)
 

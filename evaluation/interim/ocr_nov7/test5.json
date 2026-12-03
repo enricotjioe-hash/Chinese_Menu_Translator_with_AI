@@ -1,0 +1,518 @@
+{
+  "source": "test5.jpg",
+  "image_size": [
+    1280,
+    1922
+  ],
+  "extractor": "ocr",
+  "ocr_engine": "easyocr",
+  "llm_model": "glm-5.3-flash",
+  "items": [
+    {
+      "id": 2,
+      "cn": "特色酱汁拌面",
+      "price_raw": "8元",
+      "price_value": 8.0,
+      "currency": "CNY",
+      "price_display": "¥8",
+      "section": null,
+      "ocr_confidence": 0.758,
+      "en_printed": "Noodles With Special Sauce",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "tè sè jiàng zhī bàn miàn",
+        "en": "Noodles with Special Sauce",
+        "description": "Wheat noodles tossed in the restaurant's signature savory sauce and eaten warm or at room temperature, like a sauced pasta rather than a soup.",
+        "ingredients": [
+          "wheat noodles",
+          "signature savory sauce (soy-based)"
+        ],
+        "category": "noodle",
+        "spice_level": 0,
+        "vegetarian": null,
+        "allergens": [
+          "wheat",
+          "soy"
+        ],
+        "price_comment": "8 CNY - tied for cheapest (4 at this price) of the 7 noodles here (median 8 CNY).",
+        "confidence": 0.95,
+        "reason": ""
+      }
+    },
+    {
+      "id": 3,
+      "cn": "椒麻酱汁拌面",
+      "price_raw": "8元",
+      "price_value": 8.0,
+      "currency": "CNY",
+      "price_display": "¥8",
+      "section": null,
+      "ocr_confidence": 0.457,
+      "en_printed": "Noodles with Pepper Mala Sauce",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "jiāo má jiàng zhī bàn miàn",
+        "en": "Noodles with Pepper Mala Sauce",
+        "description": "Wheat noodles tossed in a Sichuan-style sauce of numbing peppercorn, chili and sesame oil, giving a spicy, tingling flavor.",
+        "ingredients": [
+          "wheat noodles",
+          "Sichuan peppercorn",
+          "chili",
+          "sesame oil",
+          "soy-based sauce"
+        ],
+        "category": "noodle",
+        "spice_level": 2,
+        "vegetarian": null,
+        "allergens": [
+          "wheat",
+          "soy",
+          "sesame"
+        ],
+        "price_comment": "8 CNY - tied for cheapest (4 at this price) of the 7 noodles here (median 8 CNY).",
+        "confidence": 0.95,
+        "reason": ""
+      }
+    },
+    {
+      "id": 4,
+      "cn": "黑胡椒酱汁拌面",
+      "price_raw": "8元",
+      "price_value": 8.0,
+      "currency": "CNY",
+      "price_display": "¥8",
+      "section": null,
+      "ocr_confidence": 0.583,
+      "en_printed": "Noodles with Black Pepper Sauce",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "hēi hú jiāo jiàng zhī bàn miàn",
+        "en": "Noodles with Black Pepper Sauce",
+        "description": "Wheat noodles coated in a savory black pepper sauce with a gentle, warming heat and aromatic peppery aroma.",
+        "ingredients": [
+          "wheat noodles",
+          "black pepper sauce"
+        ],
+        "category": "noodle",
+        "spice_level": 1,
+        "vegetarian": null,
+        "allergens": [
+          "wheat",
+          "soy"
+        ],
+        "price_comment": "8 CNY - tied for cheapest (4 at this price) of the 7 noodles here (median 8 CNY).",
+        "confidence": 0.95,
+        "reason": ""
+      }
+    },
+    {
+      "id": 5,
+      "cn": "剁椒番茄酱汁拌面 Noodles with Chopped Chili with Tomato Sauce",
+      "price_raw": "8元",
+      "price_value": 8.0,
+      "currency": "CNY",
+      "price_display": "¥8",
+      "section": null,
+      "ocr_confidence": 0.592,
+      "en_printed": "",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "duò jiāo fān qié jiàng zhī bàn miàn",
+        "en": "Noodles with Chopped Chili and Tomato Sauce",
+        "description": "Wheat noodles tossed with chopped pickled chilies and tomato sauce for a tangy, moderately spicy, slightly sweet flavor.",
+        "ingredients": [
+          "wheat noodles",
+          "chopped pickled chili",
+          "tomato sauce"
+        ],
+        "category": "noodle",
+        "spice_level": 2,
+        "vegetarian": true,
+        "allergens": [
+          "wheat",
+          "soy"
+        ],
+        "price_comment": "8 CNY - tied for cheapest (4 at this price) of the 7 noodles here (median 8 CNY).",
+        "confidence": 0.95,
+        "reason": ""
+      }
+    },
+    {
+      "id": 6,
+      "cn": "红油麻辣抄手",
+      "price_raw": null,
+      "price_value": null,
+      "currency": "CNY",
+      "price_display": "",
+      "section": null,
+      "ocr_confidence": 0.867,
+      "en_printed": "Spicy Red Oil Wontons",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "hóng yóu má là chāo shǒu",
+        "en": "Spicy Red Oil Wontons",
+        "description": "Boiled wontons (thin wrappers around a juicy pork filling) drenched in fragrant red chili oil; slippery, savory and boldly spicy.",
+        "ingredients": [
+          "wonton wrappers",
+          "pork filling",
+          "chili oil",
+          "Sichuan pepper",
+          "garlic",
+          "scallion"
+        ],
+        "category": "wonton",
+        "spice_level": 2,
+        "vegetarian": false,
+        "allergens": [
+          "wheat",
+          "egg",
+          "soy"
+        ],
+        "price_comment": "No price printed for this item on the menu.",
+        "confidence": 0.95,
+        "reason": ""
+      }
+    },
+    {
+      "id": 7,
+      "cn": "原味抄手",
+      "price_raw": null,
+      "price_value": null,
+      "currency": "CNY",
+      "price_display": "",
+      "section": null,
+      "ocr_confidence": 0.962,
+      "en_printed": "Original Flavor Wontons",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "yuán wèi chāo shǒu",
+        "en": "Original Flavor Wontons",
+        "description": "Boiled pork wontons served in a light, clear broth with no chili; mild, comforting and savory.",
+        "ingredients": [
+          "wonton wrappers",
+          "pork filling",
+          "clear broth",
+          "scallion"
+        ],
+        "category": "wonton",
+        "spice_level": 0,
+        "vegetarian": false,
+        "allergens": [
+          "wheat",
+          "egg",
+          "soy"
+        ],
+        "price_comment": "No price printed for this item on the menu.",
+        "confidence": 0.95,
+        "reason": ""
+      }
+    },
+    {
+      "id": 13,
+      "cn": "拌面拼抄手 lixed Noodles with Wontons",
+      "price_raw": "16元",
+      "price_value": 16.0,
+      "currency": "CNY",
+      "price_display": "¥16",
+      "section": null,
+      "ocr_confidence": 0.412,
+      "en_printed": "",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "bàn miàn pīn chāo shǒu",
+        "en": "Mixed Noodles with Wontons",
+        "description": "A combo pairing sauced tossed noodles with a portion of boiled pork wontons, so you get both a noodle dish and dumplings in one order.",
+        "ingredients": [
+          "wheat noodles",
+          "wonton wrappers",
+          "pork filling",
+          "savory sauce"
+        ],
+        "category": "noodle",
+        "spice_level": 1,
+        "vegetarian": false,
+        "allergens": [
+          "wheat",
+          "egg",
+          "soy"
+        ],
+        "price_comment": "16 CNY - 8 CNY above the median of the 7 noodles here (8 CNY).",
+        "confidence": 0.93,
+        "reason": ""
+      }
+    },
+    {
+      "id": 14,
+      "cn": "红油抄手拼原味抄手",
+      "price_raw": "16元",
+      "price_value": 16.0,
+      "currency": "CNY",
+      "price_display": "¥16",
+      "section": null,
+      "ocr_confidence": 0.704,
+      "en_printed": "Spicy Red Oil Wontons with Original Flavor Wontons",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "hóng yóu chāo shǒu pīn yuán wèi chāo shǒu",
+        "en": "Spicy Red Oil Wontons with Original Flavor Wontons",
+        "description": "Wontons served two ways in one order: half bathed in spicy red chili oil, half in a mild clear broth.",
+        "ingredients": [
+          "wonton wrappers",
+          "pork filling",
+          "chili oil",
+          "clear broth"
+        ],
+        "category": "wonton",
+        "spice_level": 2,
+        "vegetarian": false,
+        "allergens": [
+          "wheat",
+          "egg",
+          "soy"
+        ],
+        "price_comment": "16 CNY - 4 CNY above the median of the 8 priced dishes here (12 CNY).",
+        "confidence": 0.95,
+        "reason": ""
+      }
+    },
+    {
+      "id": 15,
+      "cn": "Tomato & Egg Noodle Soup with Wontons",
+      "price_raw": null,
+      "price_value": null,
+      "currency": "CNY",
+      "price_display": "",
+      "section": null,
+      "ocr_confidence": 0.871,
+      "en_printed": "",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "fān qié jī dàn miàn pīn chāo shǒu",
+        "en": "Tomato & Egg Noodle Soup with Wontons",
+        "description": "A noodle soup with soft stewed tomato and ribbons of cooked egg, served with a side of boiled pork wontons; gentle, slightly sweet and tangy.",
+        "ingredients": [
+          "wheat noodles",
+          "tomato",
+          "egg",
+          "wonton wrappers",
+          "pork filling",
+          "broth"
+        ],
+        "category": "noodle",
+        "spice_level": 0,
+        "vegetarian": false,
+        "allergens": [
+          "wheat",
+          "egg",
+          "soy"
+        ],
+        "price_comment": "No price printed for this item on the menu.",
+        "confidence": 0.7,
+        "reason": ""
+      }
+    },
+    {
+      "id": 16,
+      "cn": "香菇炖鸡面拼抄手",
+      "price_raw": "16.5元",
+      "price_value": 16.5,
+      "currency": "CNY",
+      "price_display": "¥16.5",
+      "section": null,
+      "ocr_confidence": 0.795,
+      "en_printed": "with Wontons Mushroom & Stewed Chicken Noodle",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "xiāng gū dùn jī miàn pīn chāo shǒu",
+        "en": "Mushroom & Stewed Chicken Noodle Soup with Wontons",
+        "description": "Wheat noodle soup with shiitake mushrooms and slow-stewed chicken in a savory broth, served with a side of wontons; earthy and comforting.",
+        "ingredients": [
+          "wheat noodles",
+          "shiitake mushrooms",
+          "chicken",
+          "wonton wrappers",
+          "pork filling",
+          "broth"
+        ],
+        "category": "noodle",
+        "spice_level": 0,
+        "vegetarian": false,
+        "allergens": [
+          "wheat",
+          "egg",
+          "soy"
+        ],
+        "price_comment": "16.5 CNY - 8.5 CNY above the median of the 7 noodles here (8 CNY).",
+        "confidence": 0.95,
+        "reason": ""
+      }
+    },
+    {
+      "id": 18,
+      "cn": "Noodle Soup with Minced Pork Sauce & Peas with Wontons",
+      "price_raw": null,
+      "price_value": null,
+      "currency": "CNY",
+      "price_display": "",
+      "section": null,
+      "ocr_confidence": 0.65,
+      "en_printed": "",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "wān zá miàn pīn chāo shǒu",
+        "en": "Noodle Soup with Minced Pork Sauce & Peas with Wontons",
+        "description": "Noodles topped with savory minced-pork sauce (zajiang) and soft stewed yellow peas, served with wontons; rich, hearty and mildly sweet.",
+        "ingredients": [
+          "wheat noodles",
+          "minced pork sauce",
+          "stewed peas",
+          "wonton wrappers",
+          "pork filling",
+          "broth"
+        ],
+        "category": "noodle",
+        "spice_level": 0,
+        "vegetarian": false,
+        "allergens": [
+          "wheat",
+          "soy",
+          "egg"
+        ],
+        "price_comment": "No price printed for this item on the menu.",
+        "confidence": 0.7,
+        "reason": ""
+      }
+    },
+    {
+      "id": 19,
+      "cn": "Braised Beef Brisket Noodle Soup with Wontons",
+      "price_raw": null,
+      "price_value": null,
+      "currency": "CNY",
+      "price_display": "",
+      "section": null,
+      "ocr_confidence": 0.804,
+      "en_printed": "",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "hóng shāo niú nǎn miàn pīn chāo shǒu",
+        "en": "Braised Beef Brisket Noodle Soup with Wontons",
+        "description": "Wheat noodle soup with slow-braised beef brisket in a rich soy-anise broth, served with a side of wontons; deep, savory and tender.",
+        "ingredients": [
+          "wheat noodles",
+          "braised beef brisket",
+          "broth",
+          "wonton wrappers",
+          "pork filling"
+        ],
+        "category": "noodle",
+        "spice_level": 0,
+        "vegetarian": false,
+        "allergens": [
+          "wheat",
+          "soy",
+          "egg"
+        ],
+        "price_comment": "No price printed for this item on the menu.",
+        "confidence": 0.7,
+        "reason": ""
+      }
+    },
+    {
+      "id": 20,
+      "cn": "红烧排骨面拼抄手",
+      "price_raw": "185元",
+      "price_value": 185.0,
+      "currency": "CNY",
+      "price_display": "¥185",
+      "section": null,
+      "ocr_confidence": 0.662,
+      "en_printed": "Braised Beef Brisket Noodle Soup with Wontons",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "hóng shāo pái gǔ miàn pīn chāo shǒu",
+        "en": "Braised Pork Rib Noodle Soup with Wontons",
+        "description": "Wheat noodle soup with soy-braised pork ribs, served with a side of wontons; savory, slightly sweet and deeply flavored.",
+        "ingredients": [
+          "wheat noodles",
+          "braised pork ribs",
+          "broth",
+          "wonton wrappers",
+          "pork filling"
+        ],
+        "category": "noodle",
+        "spice_level": 0,
+        "vegetarian": false,
+        "allergens": [
+          "wheat",
+          "soy",
+          "egg"
+        ],
+        "price_comment": "185 CNY - the most expensive of the 7 noodles here (median 8 CNY).",
+        "confidence": 0.82,
+        "reason": ""
+      }
+    }
+  ],
+  "sections": [],
+  "vector": [],
+  "boxes": [],
+  "dropped": [
+    {
+      "cn": "dgxgc. com",
+      "price": null,
+      "reason": "A website URL / photo watermark, not a menu item."
+    },
+    {
+      "cn": "犬份 Larg",
+      "price": null,
+      "reason": "A portion-size label, OCR garbling of 大份 'Large portion', not a dish."
+    },
+    {
+      "cn": "16元14",
+      "price": null,
+      "reason": "A price fragment with stray digits, not a dish name."
+    },
+    {
+      "cn": "份 Small",
+      "price": "8元7个",
+      "reason": "A portion-size label ('Small portion'), not a dish name."
+    },
+    {
+      "cn": "TWO",
+      "price": null,
+      "reason": "A stray word fragment from a wrapped line or UI text, not a dish."
+    },
+    {
+      "cn": "small- portlon Combo",
+      "price": null,
+      "reason": "OCR-garbled option label, likely 'small portion combo', not a dish."
+    },
+    {
+      "cn": "SOUP",
+      "price": null,
+      "reason": "A leftover word from a wrapped multi-line dish name, not a menu item of its own."
+    }
+  ],
+  "warnings": [
+    "Folded 11 printed English line(s) into their Chinese dishes.",
+    "3 price(s) had no dish name beside them - a column is probably cut off at the edge of the photo."
+  ],
+  "metrics": {
+    "extractor": "ocr",
+    "ocr_boxes": 44,
+    "candidates": 20,
+    "ocr_ms": 14238.1,
+    "layout_ms": 8.9,
+    "upscale": 1.0,
+    "llm_ms": 273609.2,
+    "tokens": {
+      "prompt_tokens": 1467,
+      "completion_tokens": 8035,
+      "total_tokens": 9502
+    },
+    "items_returned": 13,
+    "items_dropped": 7,
+    "total_ms": 287856.2
+  }
+}

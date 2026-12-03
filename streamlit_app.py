@@ -1,20 +1,32 @@
-"""Streamlit demo: upload a Chinese menu photo, get it classified and translated.
+"""Menu Vision: photograph a Chinese menu, understand it, and order well.
 
-Run it with the interpreter that has easyocr installed:
+Run it with:
 
-    C:/Python314/python.exe -m streamlit run streamlit_app.py
+    python -m streamlit run streamlit_app.py
 
-The page is deliberately thin: all OCR/LLM work happens in `menu_vision`, and
-all drawing/table building happens in `menu_vision.report`. This file only
-arranges widgets, so the same pipeline keeps serving the CLI and the future API.
+Page structure, top to bottom (one column, so it works on a phone at the
+counter, where the old sidebar settings were hidden behind a menu button):
+
+    1  Your menu    take a photo / upload / saved menus / samples
+    2  Your table   party, budget, spice, restrictions (collapsed summary)
+    result          meal plan · all dishes · price table · how it was read
+
+The sidebar keeps only the advanced options (reader choice, translation toggle,
+model details) and the taste memory.
+
+The page is deliberately thin: reading, checking, planning and reviewing all
+live in `menu_vision`, so the CLI, the tests and the evaluation harness run the
+exact same code as the app.
 """
 
 from __future__ import annotations
 
+import dataclasses
 import hashlib
 import io
 import json
 import sys
+from datetime import datetime
 from pathlib import Path
 
 import pandas as pd
@@ -22,20 +34,22 @@ import streamlit as st
 from PIL import Image, ImageOps
 
 PROJECT_DIR = Path(__file__).resolve().parent
-# `streamlit run some/other/dir/app.py` does not guarantee this folder is
-# importable, so make the local package resolvable from any working directory.
 if str(PROJECT_DIR) not in sys.path:
     sys.path.insert(0, str(PROJECT_DIR))
 
-from menu_vision.config import Settings  # noqa: E402  (after sys.path setup)
-from menu_vision.models import EnrichedItem, MenuResult, has_dish_facts  # noqa: E402
-from menu_vision.pipeline import scan_menu  # noqa: E402
 from menu_vision.advisor import (  # noqa: E402
     Answer,
+    allergen_in_question,
     ask_about_dish,
     ask_about_menu,
+    staff_phrase,
     text_client,
 )
+from menu_vision.config import Settings  # noqa: E402
+from menu_vision.library import SAMPLE_RESTAURANTS, MenuLibrary, clean_name  # noqa: E402
+from menu_vision.llm import OpenAICompatibleClient  # noqa: E402
+from menu_vision.models import EnrichedItem, MenuResult, has_dish_facts  # noqa: E402
+from menu_vision.pipeline import scan_menu  # noqa: E402
 from menu_vision.preferences import (  # noqa: E402
     TasteProfile,
     append_event,
@@ -47,6 +61,7 @@ from menu_vision.preferences import (  # noqa: E402
     save_profile,
     venue_key,
 )
+from menu_vision.pricing import portion_label  # noqa: E402
 from menu_vision.recommend import (  # noqa: E402
     Recommendation,
     ScoredDish,
@@ -61,37 +76,66 @@ from menu_vision.report import (  # noqa: E402
     thumbnail,
     to_csv_bytes,
 )
+from menu_vision.review import MealCheck, ReviewOutcome, check_meal, review_plan  # noqa: E402
 
+# What makes each bundled sample photo hard to read (shown on the gallery card).
 SAMPLES: dict[str, str] = {
-    "test7.jpg": "Bilingual, soft focus — OCR reads no Chinese",
-    "test4.jpg": "Four columns, left one cropped",
-    "test.jpg": "Printed canteen menu, 21 prices",
-    "test2.jpg": "Skewers, no prices printed",
+    "test7.jpg": "Blurry photo, bilingual",
+    "test4.jpg": "Left column cut off",
+    "test.jpg": "Clean printed menu",
+    "test2.jpg": "No prices printed",
+    "test5.jpg": "Prices with units",
+    "test6.jpg": "Two columns, a menu rule",
+    "test3.jpg": "Delivery-app screenshot",
+    "test8.jpg": "Sticker over a dish",
 }
 
-def _page_setup() -> None:
-    """Page config and the one layout rule that has no config token.
+SPICE_LABELS = {0: "None", 1: "A little", 2: "Medium", 3: "Very spicy"}
+# `spice_level == 0` is the model's default, not a claim of mildness, so the chip
+# is only drawn when the dish was actually described (see has_dish_facts).
+SPICE_CHIPS = {0: "Not spicy", 1: "Mild", 2: "Medium spicy", 3: "Very spicy"}
+SPICE_COLOURS = {0: "gray", 1: "green", 2: "orange", 3: "red"}
+COMMON_ALLERGENS = [
+    "peanut", "tree nut", "sesame", "soy", "wheat", "gluten", "egg", "milk",
+    "dairy", "fish", "shellfish", "msg",
+]
+CHECK_LABELS = {
+    "valid dishes": "Dishes on menu",
+    "budget": "Budget",
+    "restrictions": "Allergens / vegetarian",
+    "typed notes": "Your notes",
+    "spice": "Spice",
+    "party size": "Enough food",
+}
 
-    A function rather than two bare calls because Streamlit caches imported
-    modules between reruns: `out/preview_ui.py` imports this file once, so
-    module-level commands only ever run for the first session. It calls this
-    again on every run to get the same frame as production.
-    """
+
+def _page_setup() -> None:
+    """Page config plus the few layout rules that have no theme token."""
     st.set_page_config(
         page_title="Menu Vision",
         page_icon=":material/restaurant_menu:",
         layout="wide",
     )
-    # Colour, type and radius live in .streamlit/config.toml, where Streamlit
-    # keeps them consistent across every element and across versions. Width is
-    # the exception: there is no token for it, and layout="wide" stretches a
-    # four-up gallery across a whole monitor.
+    # padding-top is larger than Streamlit's toolbar: at 2.2rem the scan status
+    # box slid under the toolbar and its first line was hidden (interim P1).
     st.html(
         """
         <style>
           .block-container, [data-testid="stMainBlockContainer"] {
-            padding-top: 2.2rem !important; padding-bottom: 3rem !important;
-            max-width: 1180px !important;
+            padding-top: 4rem !important; padding-bottom: 3rem !important;
+            max-width: 1100px !important;
+          }
+          .staff-card {
+            border: 2px solid var(--st-primary-color, #A6402D); border-radius: 10px;
+            padding: 0.9rem 1rem; text-align: center; margin: 0.25rem 0 0.5rem;
+          }
+          .staff-card .big { font-size: 2.1rem; font-weight: 700; line-height: 1.25; }
+          .staff-card .ask { font-size: 1.25rem; margin-top: 0.4rem; }
+          .staff-card .en { font-size: 0.85rem; opacity: 0.75; margin-top: 0.3rem; }
+          @media (max-width: 640px) {
+            .block-container, [data-testid="stMainBlockContainer"] {
+              padding-left: 0.8rem !important; padding-right: 0.8rem !important;
+            }
           }
         </style>
         """
@@ -101,23 +145,15 @@ def _page_setup() -> None:
 _page_setup()
 
 
+# --------------------------------------------------------------------------- #
+# Small helpers
+# --------------------------------------------------------------------------- #
 def _mat() -> tuple[int, int, int]:
-    """Mat colour behind a thumbnail.
-
-    Menus are printed on light paper, so a mat reads as a photo border. It uses
-    the theme's secondary surface, one step off the page: a mat in the page
-    colour disappears and leaves a portrait photo looking like a narrow strip.
-    """
+    """Mat colour behind a thumbnail: one step off the page in either theme."""
     return (36, 30, 25) if st.context.theme.get("type") == "dark" else (244, 239, 230)
 
 
 def _fit(size: tuple[int, int], max_width: int, max_height: int) -> tuple[int, int]:
-    """Largest box with `size`'s aspect ratio that fits the given bounds.
-
-    `thumbnail()` pads to a fixed canvas, which is right for a row of equal
-    gallery tiles and wrong for a single preview: padding a portrait menu into a
-    4:3 canvas turns it into a small strip floating in a mat.
-    """
     width, height = size
     if width <= 0 or height <= 0:
         return (max_width, max_height)
@@ -126,12 +162,6 @@ def _fit(size: tuple[int, int], max_width: int, max_height: int) -> tuple[int, i
 
 
 def _display_size(image_bytes: bytes) -> tuple[int, int]:
-    """The photo's size as it will actually be shown, EXIF rotation applied.
-
-    `result.image_size` is measured before the orientation tag is honoured, so a
-    phone photo that is stored landscape but displayed portrait would be padded
-    into a landscape box - the exact strip-in-a-frame this avoids.
-    """
     try:
         with Image.open(io.BytesIO(image_bytes)) as opened:
             return ImageOps.exif_transpose(opened).size
@@ -139,89 +169,52 @@ def _display_size(image_bytes: bytes) -> tuple[int, int]:
         return (0, 0)
 
 
-# --------------------------------------------------------------------------- #
-# Data acquisition
-# --------------------------------------------------------------------------- #
-def _image_choice() -> tuple[bytes | None, str, str]:
-    """Sidebar image picker. Returns (bytes, filename, source note)."""
-    with st.sidebar:
-        st.subheader("Choose a photo", icon=":material/photo_camera:", divider=False)
-        upload = st.file_uploader(
-            "Upload a photo",
-            type=["jpg", "jpeg", "png", "webp", "bmp"],
-            help="A straight-on photo works best; the model can cope with a "
-                 "hand-held one at an angle.",
-        )
-        available = ["(none)"] + [name for name in SAMPLES if (PROJECT_DIR / name).exists()]
-        if st.session_state.get("sample_choice") not in available:
-            st.session_state.sample_choice = "(none)"
-        sample = st.selectbox("or use a sample image", available, key="sample_choice")
-        # Only the selected sample needs a note here; the landing cards already
-        # describe all four, and repeating them made the sidebar the densest
-        # part of the page.
-        if sample != "(none)":
-            st.caption(SAMPLES[sample])
-
-    if upload is not None and upload.size:
-        return upload.getvalue(), upload.name, "uploaded"
-    if sample != "(none)":
-        path = PROJECT_DIR / sample
-        if path.exists():
-            return path.read_bytes(), sample, "sample"
-    return None, "", ""
+def _plural(count: int, singular: str, plural: str | None = None) -> str:
+    return f"{count} {singular if count == 1 else (plural or singular + 's')}"
 
 
-# --------------------------------------------------------------------------- #
-# Running the pipeline (cached for the session)
-# --------------------------------------------------------------------------- #
-def _run_scan(image_bytes: bytes, enrich: bool, extractor: str) -> MenuResult:
-    with st.status("Scanning the image", expanded=True) as status:
-        try:
-            result = scan_menu(
-                image_bytes,
-                extractor=extractor,
-                enrich=enrich,
-                # Boxes only exist on the OCR path; asking for them on the
-                # vision path would just add a warning nobody can act on.
-                include_boxes=extractor == "ocr",
-                progress=lambda message: status.write(message),
-            )
-        except Exception as exc:  # a demo should explain, not dump a traceback
-            status.update(label="Scan failed", state="error", expanded=True)
-            st.error(f"{type(exc).__name__}: {exc}")
-            st.stop()
-        seconds = (result.metrics.get("total_ms") or 0) / 1000
-        status.update(
-            label=f"Scan finished in {seconds:.1f}s", state="complete", expanded=False
-        )
-    return result
+def _cap(text: str) -> str:
+    text = text.strip()
+    return text[:1].upper() + text[1:] if text else text
 
 
-def _cached_scan(image_bytes: bytes, enrich: bool, extractor: str) -> MenuResult:
-    """Re-run only when the image or the actual options change.
+def _when(stamp: str) -> str:
+    try:
+        return datetime.fromisoformat(stamp).astimezone().strftime("%d %b %Y, %H:%M")
+    except ValueError:
+        return stamp
 
-    Display options (tabs, overlay toggle) then cost nothing on re-render. The
-    extractor is part of the key because it changes how the photo is read, not
-    just how it is displayed.
-    """
-    key = f"{hashlib.sha256(image_bytes).hexdigest()}:{enrich}:{extractor}"
-    cached = st.session_state.get("scan")
-    if cached and cached["key"] == key:
-        return cached["result"]
-    result = _run_scan(image_bytes, enrich, extractor)
-    st.session_state["scan"] = {"key": key, "result": result}
-    return result
+
+def _settings() -> Settings:
+    return Settings.from_env()
+
+
+def _data_dir() -> Path:
+    return _settings().data_dir
+
+
+@st.cache_resource
+def _library(data_dir: str) -> MenuLibrary:
+    """One library per process. Seed scans of the samples are imported once."""
+    library = MenuLibrary(Path(data_dir))
+    library.load_seeds(photo_dir=PROJECT_DIR)
+    return library
+
+
+def library() -> MenuLibrary:
+    return _library(str(_data_dir()))
+
+
+def _review_client(settings: Settings) -> OpenAICompatibleClient | None:
+    if not settings.llm_api_key:
+        return None
+    return OpenAICompatibleClient(dataclasses.replace(settings, llm_json_mode=False))
 
 
 # --------------------------------------------------------------------------- #
 # Taste memory
 # --------------------------------------------------------------------------- #
-def _data_dir() -> Path:
-    return Settings.from_env().data_dir
-
-
 def _stated_profile() -> tuple[TasteProfile, list[str]]:
-    """The profile as the sidebar has it, loaded from disk on first run."""
     if "stated" not in st.session_state:
         stored, warnings = load_profile(_data_dir())
         st.session_state["stated"] = stored
@@ -238,234 +231,410 @@ def _events() -> list:
 
 
 def _menu_key() -> str:
-    """Identifies the current scan for caching answers and events."""
     return (st.session_state.get("scan") or {}).get("key", "")
 
 
 def _record_feedback(item: EnrichedItem, kind: str, venue: str, source: str) -> None:
-    """Log a like or dislike.
-
-    Runs as a widget *callback*, i.e. before the page body - the same rule as
-    `_pick_sample`: it may write session state, but never a key a widget owns.
-    The write is immediate rather than buffered to the end of the run, because a
-    tap on a phone that then gets locked has to survive.
-    """
+    """Log a like or dislike (widget callback: runs before the page body)."""
     known = {event.name_key for event in _events()}
     event = event_from_item(item, kind, venue=venue, menu_source=source, known=known)
     warning = append_event(event, _data_dir())
     _events().append(event)
+    st.session_state["last_feedback"] = (
+        f"Saved: you {'liked' if kind == 'like' else 'did not like'} {item.cn}. "
+        "Your next plans take this into account."
+    )
     if warning:
         st.session_state.setdefault("data_warnings", []).append(warning)
 
 
 # --------------------------------------------------------------------------- #
-# Rendering
+# Choosing a menu (all of these run as widget callbacks)
 # --------------------------------------------------------------------------- #
+def _set_current(image_bytes: bytes | None, name: str, source: str,
+                 menu_id: int | None = None, restaurant: str = "") -> None:
+    st.session_state["current"] = {
+        "bytes": image_bytes, "name": name, "source": source,
+        "menu_id": menu_id, "restaurant": restaurant,
+    }
+    st.session_state.pop("scan", None)
+    st.session_state.pop("force_rescan", None)
+
+
+def _on_camera() -> None:
+    photo = st.session_state.get("camera_photo")
+    if photo is not None:
+        _set_current(photo.getvalue(), "camera photo", "camera")
+
+
+def _on_upload() -> None:
+    upload = st.session_state.get("upload_photo")
+    if upload is not None and upload.size:
+        _set_current(upload.getvalue(), upload.name, "upload")
+
+
 def _pick_sample(name: str) -> None:
-    """Select a sample image from the landing gallery.
-
-    This runs as a widget *callback*, i.e. before the script body is re-run, so
-    the sidebar selectbox that owns `sample_choice` has not been instantiated
-    yet. Assigning the key from the page body instead raises
-    StreamlitAPIException: "cannot be modified after the widget with key
-    `sample_choice` is instantiated".
-    """
-    st.session_state.sample_choice = name
+    path = PROJECT_DIR / name
+    if path.exists():
+        _set_current(path.read_bytes(), name, "sample",
+                     restaurant=SAMPLE_RESTAURANTS.get(name, ""))
 
 
-def _landing() -> None:
+def _open_saved(menu_id: int) -> None:
+    _set_current(None, "", "saved", menu_id=menu_id)
+
+
+def _close_menu() -> None:
+    st.session_state.pop("current", None)
+    st.session_state.pop("scan", None)
+
+
+def _rescan() -> None:
+    st.session_state["force_rescan"] = True
+    st.session_state.pop("scan", None)
+
+
+# --------------------------------------------------------------------------- #
+# Page sections
+# --------------------------------------------------------------------------- #
+def _brand() -> None:
     st.markdown("# Menu Vision")
     st.caption(
-        "A photo of a Chinese menu goes in; every line is classified as a dish or as "
-        "decoration, then translated with its price, spice and allergens."
+        "Photograph a Chinese menu. Every dish is translated and explained, the AI's "
+        "guesses are checked, and a meal is picked for your table and budget."
     )
-    st.space("medium")
-    st.subheader("Start from a sample", divider=False)
-    st.caption("Or upload your own photo in the sidebar.")
-
-    # Equal-height cards with the button pinned to the floor: the notes run one
-    # to three lines, so without the stretch every "Scan this" sat at a
-    # different height.
-    columns = st.columns(len(SAMPLES), gap="medium")
-    for column, (name, note) in zip(columns, SAMPLES.items()):
-        path = PROJECT_DIR / name
-        with column:
-            with st.container(border=True, height="stretch", gap="xsmall"):
-                if path.exists():
-                    st.image(
-                        thumbnail(path, background=_mat()),
-                        width="stretch",
-                        alt=f"Sample menu photo: {name}",
-                    )
-                st.markdown(f"**{name}**")
-                st.caption(note)
-                st.space("stretch")
-                if path.exists():
-                    st.button(
-                        "Scan this",
-                        key=f"pick_{name}",
-                        icon=":material/photo_camera:",
-                        width="stretch",
-                        on_click=_pick_sample,
-                        args=(name,),
-                    )
 
 
-def _plural(count: int, singular: str, plural: str | None = None) -> str:
-    return f"{count} {singular if count == 1 else (plural or singular + 's')}"
+def _setup_notice() -> None:
+    """Replaces the old ModuleNotFoundError crash when no key is configured."""
+    with st.container(border=True):
+        st.markdown("**One-time setup: this app needs a free API key to read new photos.**")
+        st.markdown(
+            "1. Create a free account at [bigmodel.cn](https://bigmodel.cn/console/overview) "
+            "(new accounts get free tokens).\n"
+            "2. Copy your API key.\n"
+            "3. Running locally: put `MENU_LLM_API_KEY=your_key` in the `.env` file and "
+            "restart. On Streamlit Cloud: add `MENU_LLM_API_KEY` under *Settings → Secrets*."
+        )
+        st.caption("Until then you can still open the saved menus and the samples below.")
 
 
-def _cap(text: str) -> str:
-    """Sentence case for a chip label.
+def _saved_menus_panel() -> None:
+    lib = library()
+    restaurants = lib.restaurants()
+    if not restaurants:
+        st.caption("No saved menus yet. Every menu you scan is saved here under its restaurant.")
+        return
+    st.caption(
+        "Every scan is saved under its restaurant, so the next visit opens instantly "
+        "with no new scan."
+    )
+    names = [name for name, _ in restaurants]
+    counts = dict(restaurants)
+    choice = st.selectbox(
+        "Restaurant", names, key="saved_restaurant",
+        format_func=lambda name: f"{name} ({_plural(counts[name], 'menu')})",
+    )
+    for menu in lib.menus(choice):
+        with st.container(border=True, horizontal=True, vertical_alignment="center"):
+            st.markdown(
+                f"**{_plural(menu.dishes, 'dish', 'dishes')}** · {menu.filename or 'photo'}  \n"
+                f":gray[saved {_when(menu.scanned_at)}{' · sample' if menu.seeded else ''}]",
+                width="stretch",
+            )
+            st.button("Open", key=f"open_{menu.id}", icon=":material/menu_book:",
+                      on_click=_open_saved, args=(menu.id,))
 
-    The model returns categories and allergens lower-case ("rice bowl", "soy");
-    chips read as labels rather than as prose, so the first letter is raised to
-    match the hand-written chips next to them.
-    """
-    text = text.strip()
-    return text[:1].upper() + text[1:] if text else text
+
+def _sample_gallery() -> None:
+    st.caption("Eight real menus, each hard in a different way. They open instantly.")
+    names = [name for name in SAMPLES if (PROJECT_DIR / name).exists()]
+    for start in range(0, len(names), 4):
+        columns = st.columns(4, gap="small")
+        for column, name in zip(columns, names[start:start + 4]):
+            with column:
+                with st.container(border=True, height="stretch", gap="xsmall"):
+                    st.image(thumbnail(PROJECT_DIR / name, background=_mat()),
+                             width="stretch", alt=f"Sample menu photo: {name}")
+                    st.caption(f"**{name}** · {SAMPLES[name]}")
+                    st.space("stretch")
+                    st.button("Open", key=f"pick_{name}", icon=":material/photo_camera:",
+                              width="stretch", on_click=_pick_sample, args=(name,))
 
 
-def _price_caption(stats: dict) -> str:
-    if not stats["priced"]:
-        return "No prices printed on this menu"
-    median = f"median ¥{stats['price_median']:g}"
-    if stats["priced"] == 1:
-        return f"Only one priced dish · ¥{stats['price_min']:g}"
-    if stats["priced"] == stats["items"]:
-        return f"All {_plural(stats['items'], 'dish', 'dishes')} are priced · {median}"
-    return f"{stats['priced']} of {stats['items']} dishes are priced · {median}"
+def _menu_chosen(current: dict) -> None:
+    """Once a menu is open, the picker folds to one line so the result is on screen."""
+    st.markdown("### 1 · Your menu")
+    source = {"sample": "sample photo", "upload": "your photo", "camera": "camera photo",
+              "saved": "saved menu"}.get(current.get("source", ""), "menu")
+    label = f"{current.get('name') or 'Saved menu'} · {source}"
+    with st.container(border=True, horizontal=True, vertical_alignment="center"):
+        st.markdown(f":material/menu_book: {label}", width="stretch")
+        st.button("Choose another menu", icon=":material/swap_horiz:", key="change_menu",
+                  on_click=_close_menu, type="tertiary")
 
 
-def _header(result: MenuResult, filename: str, source: str, image_bytes: bytes) -> None:
+def _menu_input(has_key: bool) -> None:
+    st.markdown("### 1 · Your menu")
+    st.text_input(
+        "Where are you eating?",
+        key="venue_label",
+        placeholder="e.g. Canteen 2 · noodle stall",
+        help="New scans are saved under this name, so the next visit is instant "
+             "and your price memory stays with the right place.",
+    )
+    tabs = st.tabs(["Photo", "Saved menus", "Samples"])
+    with tabs[0]:
+        if not has_key:
+            st.caption("Add an API key (see above) to read new photos.")
+        st.file_uploader(
+            "Take or upload a photo of the menu",
+            type=["jpg", "jpeg", "png", "webp", "bmp"],
+            key="upload_photo",
+            on_change=_on_upload,
+            disabled=not has_key,
+            help="On a phone this opens the camera. A straight-on photo works best; "
+                 "a hand-held one at an angle is fine.",
+        )
+        # Opt-in: st.camera_input asks for camera permission as soon as it is
+        # drawn, which on a laptop is a pop-up nobody asked for.
+        if has_key and st.toggle("Use the live camera instead", key="live_camera"):
+            st.camera_input("Point the camera at the menu", key="camera_photo",
+                            on_change=_on_camera)
+    with tabs[1]:
+        _saved_menus_panel()
+    with tabs[2]:
+        _sample_gallery()
+
+
+def _table_summary() -> str:
+    state = st.session_state
+    parts = [_plural(int(state.get("party_size", 2)), "person", "people")]
+    budget = int(state.get("budget_total", 0) or 0)
+    parts.append(f"¥{budget}" if budget else "no budget")
+    parts.append(f"spice {int(state.get('spice_tolerance', 1))}/3")
+    if state.get("veg_only"):
+        parts.append("vegetarian")
+    if state.get("avoid"):
+        parts.append("avoid " + ", ".join(state["avoid"]))
+    if str(state.get("diet_notes", "")).strip():
+        parts.append(f"“{str(state['diet_notes']).strip()[:24]}”")
+    return " · ".join(parts)
+
+
+def _table_settings() -> TasteProfile:
+    """Party, budget, taste and restrictions: the things only the diner knows."""
+    stored, _warnings = _stated_profile()
+
+    def seed(key: str, value: object) -> None:
+        if key not in st.session_state:
+            st.session_state[key] = value
+
+    seed("party_size", stored.party_size)
+    seed("budget_total", int(stored.budget_total or 0))
+    seed("spice_tolerance", stored.spice_tolerance)
+    seed("spice_learn", stored.spice_tolerance_source == "inferred")
+    seed("veg_only", stored.vegetarian_only)
+    seed("avoid", list(stored.avoid_allergens))
+    seed("adventure", float(stored.adventurousness))
+    seed("diet_notes", stored.dietary_notes)
+
+    st.markdown("### 2 · Your table")
+    with st.expander(_table_summary(), icon=":material/groups:"):
+        left, right = st.columns(2, gap="medium")
+        with left:
+            st.number_input("How many people?", 1, 12, key="party_size")
+            st.number_input("Total budget in ¥ (0 = no limit)", 0, 5000, step=10,
+                            key="budget_total", help="For the whole table, not per person.")
+            st.select_slider("Spice tolerance", options=[0, 1, 2, 3], key="spice_tolerance",
+                             format_func=lambda v: f"{SPICE_LABELS[v]} ({v}/3)")
+            st.checkbox("Learn my spice level from what I like", key="spice_learn")
+        with right:
+            st.checkbox("Vegetarian only", key="veg_only")
+            st.multiselect(
+                "Allergies / avoid", sorted(set(COMMON_ALLERGENS)), key="avoid",
+                help="A dish is hidden only when its allergen list names one of these. "
+                     "An unlisted allergen means unknown, not safe.",
+            )
+            st.text_area(
+                "Anything else? (e.g. no pork, halal)", key="diet_notes", height=68,
+                help="The AI review reads this, and the code then checks its "
+                     "suggestion against it.",
+            )
+            st.slider("Adventurousness", 0.0, 1.0, key="adventure", step=0.1,
+                      help="0 sticks to what you liked before; 1 pushes new dishes up.")
+
+    stated = TasteProfile(
+        party_size=int(st.session_state["party_size"]),
+        budget_total=float(st.session_state["budget_total"]) or None,
+        spice_tolerance=int(st.session_state["spice_tolerance"]),
+        spice_tolerance_source="inferred" if st.session_state["spice_learn"] else "stated",
+        vegetarian_only=bool(st.session_state["veg_only"]),
+        avoid_allergens=tuple(st.session_state["avoid"]),
+        adventurousness=float(st.session_state["adventure"]),
+        dietary_notes=str(st.session_state["diet_notes"]).strip(),
+    )
+    if stated.model_dump(exclude={"updated_at"}) != stored.model_dump(exclude={"updated_at"}):
+        warning = save_profile(stated, _data_dir())
+        st.session_state["stated"] = stated
+        if warning:
+            st.session_state.setdefault("data_warnings", []).append(warning)
+    return stated
+
+
+# --------------------------------------------------------------------------- #
+# Getting a result: saved, or scanned now
+# --------------------------------------------------------------------------- #
+def _run_scan(image_bytes: bytes, enrich: bool, extractor: str) -> MenuResult:
+    with st.status("Reading the menu - about a minute", expanded=True) as status:
+        try:
+            result = scan_menu(
+                image_bytes,
+                extractor=extractor,
+                enrich=enrich,
+                include_boxes=extractor == "ocr",
+                progress=lambda message: status.write(message),
+            )
+        except Exception as exc:  # a demo should explain, not dump a traceback
+            status.update(label="Could not read the menu", state="error", expanded=True)
+            st.error(f"{type(exc).__name__}: {exc}")
+            st.stop()
+        seconds = (result.metrics.get("total_ms") or 0) / 1000
+        status.update(label=f"Read in {seconds:.0f}s", state="complete", expanded=False)
+    return result
+
+
+def _result_for(current: dict, translate: bool, extractor: str, has_key: bool) -> tuple[MenuResult, dict]:
+    """The result for the chosen menu, plus where it came from."""
+    lib = library()
+    if current.get("menu_id") is not None:
+        cached = st.session_state.get("scan")
+        key = f"saved:{current['menu_id']}"
+        if cached and cached["key"] == key:
+            return cached["result"], cached["meta"]
+        result = lib.load(current["menu_id"])
+        if result is None:
+            st.error("That saved menu no longer exists.")
+            st.stop()
+        menu = next(m for m in lib.menus() if m.id == current["menu_id"])
+        meta = {"origin": "saved", "restaurant": menu.restaurant, "when": menu.scanned_at,
+                "image": lib.image(menu.id), "name": menu.filename}
+        st.session_state["scan"] = {"key": key, "result": result, "meta": meta}
+        return result, meta
+
+    image_bytes = current["bytes"]
+    key = f"{hashlib.sha256(image_bytes).hexdigest()}:{translate}:{extractor}"
+    cached = st.session_state.get("scan")
+    if cached and cached["key"] == key:
+        return cached["result"], cached["meta"]
+
+    found = None if st.session_state.get("force_rescan") else lib.find_photo(image_bytes)
+    if found is not None and translate:
+        menu, result = found
+        meta = {"origin": "saved", "restaurant": menu.restaurant, "when": menu.scanned_at,
+                "image": image_bytes, "name": current["name"]}
+    else:
+        if not has_key:
+            st.warning("This photo has not been read before, and reading it needs an API key.")
+            st.stop()
+        result = _run_scan(image_bytes, translate, extractor)
+        restaurant = clean_name(
+            st.session_state.get("venue_label", "") or current.get("restaurant", "")
+        )
+        if result.items and translate and not any("failed" in w.lower() for w in result.warnings):
+            lib.save(restaurant, image_bytes, result, filename=current["name"])
+        meta = {"origin": "new", "restaurant": restaurant, "when": "",
+                "image": image_bytes, "name": current["name"]}
+        st.session_state.pop("force_rescan", None)
+    st.session_state["scan"] = {"key": key, "result": result, "meta": meta}
+    return result, meta
+
+
+# --------------------------------------------------------------------------- #
+# Result header
+# --------------------------------------------------------------------------- #
+def _header(result: MenuResult, meta: dict, has_key: bool) -> None:
     stats = summary(result)
-
+    image_bytes = meta.get("image")
     left, right = st.columns([0.27, 0.73], gap="medium", vertical_alignment="top")
     with left:
-        # A fixed-size preview keeps the header height the same whether the
-        # input is a landscape menu or a tall phone screenshot. The full-size
-        # image is in "Behind the scenes".
-        st.image(
-            thumbnail(
-                image_bytes,
-                _fit(_display_size(image_bytes) or result.image_size, 700, 420),
-                background=_mat(),
-            ),
-            width="stretch",
-            alt=f"The scanned photo, {filename}",
-        )
+        if image_bytes:
+            st.image(
+                thumbnail(image_bytes, _fit(_display_size(image_bytes) or result.image_size, 700, 420),
+                          background=_mat()),
+                width="stretch", alt="The menu photo",
+            )
     with right:
-        st.markdown("## Menu Vision")
-        # Say which layer read the photo: it explains both the timings and why
-        # "Behind the scenes" may or may not have boxes to draw.
-        if result.extractor == "vision":
-            reader = f"vision model {result.llm_model or 'not called'}"
-            reader_badge = "Vision model"
-        else:
-            reader = (
-                f"OCR {result.ocr_engine or 'none'} + "
-                f"{result.llm_model or 'no model'}"
-            )
-            reader_badge = "OCR + text model"
+        st.markdown(f"## {meta.get('restaurant') or 'This menu'}")
         with st.container(horizontal=True, gap="xsmall", wrap=True):
-            st.badge(
-                _plural(stats["items"], "dish", "dishes"),
-                color="primary",
-                icon=":material/restaurant:",
-            )
+            st.badge(_plural(stats["items"], "dish", "dishes"), color="primary",
+                     icon=":material/restaurant:")
             if stats["priced"]:
-                span = (
-                    f"¥{stats['price_min']:g}–{stats['price_max']:g}"
-                    if stats["priced"] > 1
-                    else f"¥{stats['price_min']:g}"
-                )
+                span = (f"¥{stats['price_min']:g}–{stats['price_max']:g}"
+                        if stats["priced"] > 1 else f"¥{stats['price_min']:g}")
+                st.badge(span, color="orange")
             else:
-                span = "no prices printed"
-            st.badge(span, color="orange" if stats["priced"] else "gray")
-            st.badge(reader_badge, color="gray", icon=":material/visibility:")
-        st.caption(
-            f"{filename} · {source} · {result.image_size[0]}×{result.image_size[1]}px · "
-            f"{reader}"
-        )
-        st.caption(_price_caption(stats))
-        # All warnings, not just failures: "a column is cut off at the edge" is
-        # exactly what the reader needs to know before trusting these numbers.
-        # The parser only emits a warning when data was actually dropped. One
-        # callout instead of up to four stacked ones - the same sentences.
+                st.badge("no prices printed", color="gray")
+            if meta.get("origin") == "saved":
+                st.badge(f"Saved menu · {_when(meta.get('when', ''))}", color="gray",
+                         icon=":material/bookmark:")
+            else:
+                seconds = (stats["total_ms"] or 0) / 1000
+                st.badge(f"Read just now in {seconds:.0f}s", color="gray", icon=":material/timer:")
+            fact = result.metrics.get("fact_check") or {}
+            if fact.get("dishes_checked"):
+                st.badge(
+                    f"Fact-checked · {_plural(fact.get('corrections', 0), 'correction')}",
+                    color="green", icon=":material/fact_check:",
+                    help="The code compared the AI's guesses with the characters in each "
+                         "dish name (辣 = spicy, 肉 = not vegetarian, 花生 = peanut) and "
+                         "corrected any that disagreed.",
+                )
+            if result.extractor == "ocr":
+                st.badge("OCR reader", color="orange")
+        for note in result.notes:
+            st.info(f"**Menu rule:** {note.get('cn', '')}  \n{note.get('en', '')}",
+                    icon=":material/info:")
         if result.warnings:
-            st.warning("\n\n".join(result.warnings[:4]), icon=":material/warning:")
-        if st.button("Re-scan this image", icon=":material/refresh:", key="rescan"):
-            st.session_state.pop("scan", None)
-            st.rerun()
+            st.warning("\n\n".join(result.warnings[:3]), icon=":material/warning:")
+        if has_key and meta.get("image"):
+            st.button("Read this photo again", icon=":material/refresh:", key="rescan",
+                      on_click=_rescan, type="tertiary",
+                      help="Ignore the saved copy and scan the photo again.")
 
-    # Metrics get their own full-width row: four of them squeezed into a split
-    # column truncate to "Lines rej…" and "¥1…" on a 1400px screen.
-    price_label, price_help = "no prices", "No price was printed on this menu."
-    if stats["priced"]:
-        price_label = (
-            f"¥{stats['price_min']:g}–{stats['price_max']:g}"
-            if stats["priced"] > 1
-            else f"¥{stats['price_min']:g}"
-        )
-        price_help = (
-            f"{stats['priced']} of {stats['items']} items carry a price; "
-            f"median ¥{stats['price_median']:g}."
-        )
-    seconds = (stats["total_ms"] or 0) / 1000
-    if stats["extractor"] == "vision":
-        timing_help = (
-            f"Image prep {result.metrics.get('encode_ms', 0):.0f} ms · vision call "
-            f"{stats['vision_ms'] or 0:.0f} ms · one call reads and explains the board"
-        )
-    else:
-        timing_help = (
-            f"OCR {stats['ocr_ms'] or 0:.0f} ms · layout "
-            f"{result.metrics.get('layout_ms', 0):.0f} ms · LLM "
-            f"{stats['llm_ms'] or 0:.0f} ms"
-        )
-    a, b, c, d = st.columns(4)
-    a.metric("Dishes", stats["items"], border=True, icon=":material/restaurant:")
-    b.metric("Rejected", stats["rejected"], border=True, icon=":material/block:")
-    c.metric("Prices", price_label, help=price_help, border=True, icon=":material/payments:")
-    d.metric(
-        "Scan time",
-        f"{seconds:.0f}s" if seconds >= 10 else f"{seconds:.1f}s",
-        help=timing_help,
-        border=True,
-        icon=":material/timer:",
+
+# --------------------------------------------------------------------------- #
+# Dishes
+# --------------------------------------------------------------------------- #
+def _staff_card(item: EnrichedItem, profile: TasteProfile, question: str = "") -> None:
+    """Big Chinese text a student can turn the phone around and show."""
+    allergen = allergen_in_question(question, profile)
+    ask_cn, ask_en = staff_phrase(item, allergen)
+    st.html(
+        f"""
+        <div class="staff-card">
+          <div class="big">我要这个：{item.cn}</div>
+          <div class="ask">{ask_cn}</div>
+          <div class="en">I would like this: {item.dish.en or item.cn}. {ask_en}</div>
+        </div>
+        """
     )
 
 
-def _answer_body(
-    item: EnrichedItem,
-    profile: TasteProfile,
-    reasons: tuple,
-    scope: str,
-    client: object | None,
-) -> None:
-    """Per-dish Q&A, cached so a rerun never re-asks the model.
-
-    Called from inside the card's expander, so the keys are unchanged from when
-    this was its own expander - moving it must not invalidate a cached answer.
-    """
+def _answer_body(item: EnrichedItem, profile: TasteProfile, reasons: tuple,
+                 scope: str, client: object | None) -> None:
     key = f"q_{scope}_{item.id}"
     answer_key = (_menu_key(), item.id, scope)
-    question = st.text_input(
-        "Your question",
-        key=key,
-        placeholder="Is it spicy? Does it have pork? How big is it?",
-        label_visibility="collapsed",
-    )
+    question = st.text_input("Ask about this dish", key=key,
+                             placeholder="Is it spicy? Does it have pork? Is it enough for two?")
     if st.button("Ask", key=f"ask_{scope}_{item.id}", icon=":material/send:"):
         if not question.strip():
             st.caption("Type a question first.")
         else:
             with st.spinner("Thinking"):
                 st.session_state.setdefault("answers", {})[answer_key] = ask_about_dish(
-                    item, question, profile,
-                    client=client,
-                    reasons=reasons,
-                    language=Settings.from_env().target_language,
+                    item, question, profile, client=client, reasons=reasons,
+                    language=_settings().target_language,
                 )
     answer: Answer | None = st.session_state.get("answers", {}).get(answer_key)
     if answer is not None:
@@ -474,335 +643,263 @@ def _answer_body(
             st.caption(note)
 
 
-def _details_expander(
-    item: EnrichedItem,
-    profile: TasteProfile | None,
-    reasons: tuple,
-    scope: str,
-    client: object | None,
-) -> None:
-    """Everything that is reference rather than decision, behind one disclosure.
-
-    Ingredients, the price sentence and the Q&A used to be three captions plus a
-    second expander on every card. That is what made the grid read as a wall of
-    text; nothing is dropped, it just stops competing with the name and price.
-    """
+def _fact_line(item: EnrichedItem) -> None:
     dish = item.dish
-    if not (dish.ingredients or dish.allergens or dish.price_comment) and profile is None:
-        return
-    with st.expander("Details and questions", icon=":material/more_horiz:"):
-        if dish.ingredients:
-            st.caption("**Ingredients:** " + ", ".join(dish.ingredients))
-        if dish.allergens:
-            st.caption("**Allergens:** " + ", ".join(dish.allergens))
-        if dish.price_comment:
-            st.caption("**Price:** " + dish.price_comment)
-        if profile is not None:
-            _answer_body(item, profile, reasons, scope, client)
-
-
-def _top_reason(reasons: tuple) -> object | None:
-    """The most informative reason, for a one-line row.
-
-    The budget line is the first reason for almost every dish, so quoting it here
-    would put the same sentence under every row. Prefer something that actually
-    distinguishes this dish.
-    """
-    if not reasons:
-        return None
-    distinguishing = [
-        reason
-        for reason in reasons
-        if reason.polarity == "pro" and reason.component != "budget"
-    ]
-    return (distinguishing or list(reasons))[0]
+    if dish.checks:
+        st.caption(":green[**Checked:**] " + " ".join(dish.checks))
+    if dish.ai_guess:
+        st.caption(
+            ":orange[**AI guess:**] " + ", ".join(dish.ai_guess)
+            + " (not printed on the menu; ask the staff if it matters to you)"
+        )
 
 
 def _feedback_buttons(item: EnrichedItem, scope: str, source: str) -> None:
-    """Two small buttons wired to the event log.
-
-    `on_click` keeps the write out of the page body: Streamlit forbids assigning
-    a widget-owned key there, and this way the tap lands before the rerun. The
-    keys are unchanged from the emoji-button version, so nothing already logged
-    is lost.
-    """
     venue = st.session_state.get("venue", "")
-    st.button(
-        "Liked it",
-        key=f"like_{scope}_{item.id}",
-        icon=":material/thumb_up:",
-        type="tertiary",
-        help="Remember that I liked this",
-        on_click=_record_feedback, args=(item, "like", venue, source),
-    )
-    st.button(
-        "Not again",
-        key=f"dislike_{scope}_{item.id}",
-        icon=":material/thumb_down:",
-        type="tertiary",
-        help="Remember that I did not",
-        on_click=_record_feedback, args=(item, "dislike", venue, source),
-    )
+    st.button("Liked it", key=f"like_{scope}_{item.id}", icon=":material/thumb_up:",
+              type="tertiary", help="Remember that I liked this",
+              on_click=_record_feedback, args=(item, "like", venue, source))
+    st.button("Not again", key=f"dislike_{scope}_{item.id}", icon=":material/thumb_down:",
+              type="tertiary", help="Remember that I did not",
+              on_click=_record_feedback, args=(item, "dislike", venue, source))
 
 
-def _dish_card(
-    item: EnrichedItem,
-    profile: TasteProfile | None = None,
-    reasons: tuple = (),
-    *,
-    scope: str = "all",
-    source: str = "",
-    client: object | None = None,
-) -> None:
+def _price_text(item: EnrichedItem) -> str:
+    if not item.price_display:
+        return ""
+    unit = portion_label(item.price_raw)
+    return f"{item.price_display} · {unit}" if unit else item.price_display
+
+
+def _dish_card(item: EnrichedItem, profile: TasteProfile, reasons: tuple = (), *,
+               scope: str = "all", source: str = "", client: object | None = None) -> None:
     dish = item.dish
-    avoid = set(profile.avoid_allergens) if profile is not None else set()
-
+    avoid = set(profile.avoid_allergens)
     with st.container(border=True, height="stretch", gap="small"):
-        head_left, head_right = st.columns([0.66, 0.34], vertical_alignment="top")
+        head_left, head_right = st.columns([0.64, 0.36], vertical_alignment="top")
         with head_left:
             st.markdown(f"#### {item.cn}", anchors=False)
         with head_right:
             if item.price_display:
-                st.markdown(
-                    f"**{item.price_display}**",
-                    text_alignment="right",
-                    width="stretch",
-                )
+                st.markdown(f"**{_price_text(item)}**", text_alignment="right", width="stretch")
             else:
                 with st.container(horizontal_alignment="right"):
                     st.badge("no price", color="gray")
-
         if dish.en:
-            st.caption(dish.en)
+            st.markdown(f"**{dish.en}**")
         if dish.pinyin:
-            # Plain caption rather than inline code: the code chip reads as
-            # another badge and fights the allergen chips two lines below.
             st.caption(dish.pinyin)
         if dish.description:
             st.write(dish.description)
 
-        # Gated on the package's own definition of "somebody described this
-        # dish": a line the model never explained must not sprout a "spice 0/3"
-        # chip, which would read as a claim about the food.
         if has_dish_facts(item):
             with st.container(horizontal=True, gap="xsmall", wrap=True):
-                if item.section:
-                    st.badge(_cap(item.section), color="gray")
                 if dish.category:
-                    # Blue rather than the accent: the brick red is reserved for
-                    # counts, plan slots and the one actionable thing in a card.
-                    # In dark mode brick and the allergen red are close enough
-                    # that two `primary` chips read as two warnings.
                     st.badge(_cap(dish.category), color="blue")
-                st.badge(
-                    SPICE_CHIPS[dish.spice_level],
-                    color=SPICE_COLOURS[dish.spice_level],
-                    icon=":material/local_fire_department:",
-                )
+                st.badge(SPICE_CHIPS[dish.spice_level], color=SPICE_COLOURS[dish.spice_level],
+                         icon=":material/local_fire_department:")
                 if dish.vegetarian is True:
                     st.badge("Vegetarian", color="green", icon=":material/eco:")
                 elif dish.vegetarian is False:
                     st.badge("Meat / fish", color="orange")
                 for allergen in dish.allergens[:4]:
-                    st.badge(
-                        _cap(allergen),
-                        # Grey unless it is on the diner's own avoid list: three
-                        # orange chips in a row (spice, meat, allergen) read as
-                        # one long warning and bury the one that matters.
-                        color="red" if allergen in avoid else "gray",
-                        icon=":material/warning:",
-                        help=(
-                            "On your avoid list"
-                            if allergen in avoid
-                            else "Contains this allergen"
-                        ),
-                    )
+                    st.badge(_cap(allergen), color="red" if allergen in avoid else "gray",
+                             icon=":material/warning:",
+                             help="On your avoid list" if allergen in avoid else "Contains this allergen")
                 if len(dish.allergens) > 4:
                     st.badge(f"+{len(dish.allergens) - 4} more", color="gray")
+            _fact_line(item)
 
         st.space("stretch")
+        with st.container(horizontal=True, gap="xsmall", wrap=True):
+            _feedback_buttons(item, scope, source)
+            with st.popover("Show staff", icon=":material/record_voice_over:"):
+                _staff_card(item, profile)
+        with st.expander("Details and questions", icon=":material/more_horiz:"):
+            if dish.ingredients:
+                st.caption("**Likely ingredients (AI):** " + ", ".join(dish.ingredients))
+            if dish.price_comment:
+                st.caption("**Price:** " + dish.price_comment)
+            _answer_body(item, profile, reasons, scope, client)
 
-        if profile is not None:
-            with st.container(horizontal=True, gap="xsmall", wrap=True):
-                _feedback_buttons(item, scope, source)
-        _details_expander(item, profile, reasons, scope, client)
 
-
-def _tab_dishes(
-    result: MenuResult,
-    translate: bool,
-    profile: TasteProfile,
-    recs: Recommendation,
-    client: object | None,
-) -> None:
+def _tab_dishes(result: MenuResult, profile: TasteProfile, recs: Recommendation,
+                client: object | None) -> None:
     if not result.items:
-        st.info(
-            "No menu lines were kept. If the photo is rotated, blurry or very small, "
-            "try a straighter shot."
-        )
+        st.info("No dishes were found. If the photo is rotated, blurry or very small, "
+                "try a straighter shot.")
         return
-    if not translate:
-        st.caption("Translation is off, so only the recognised text and price are shown.")
-
-    # Reasons live on the ranked list; look them up by id so a card can explain
-    # itself without re-scoring.
+    query = st.text_input("Find a dish", key="dish_filter", placeholder="noodle, beef, 面…",
+                          label_visibility="collapsed")
+    items = result.items
+    if query.strip():
+        needle = query.strip().lower()
+        items = [item for item in items if needle in item.cn.lower()
+                 or needle in item.dish.en.lower() or needle in (item.dish.category or "").lower()]
+        st.caption(f"{_plural(len(items), 'dish', 'dishes')} match “{query.strip()}”.")
     by_id: dict[int, ScoredDish] = {dish.item_id: dish for dish in recs.shortlist}
-    # Pairs per row, not one two-column flow: with a single column pair the two
-    # stacks run independently and neighbouring cards end at different heights.
-    for start in range(0, len(result.items), 2):
+    for start in range(0, len(items), 2):
         row = st.columns(2, gap="medium")
-        for column, item in zip(row, result.items[start:start + 2]):
+        for column, item in zip(row, items[start:start + 2]):
             scored = by_id.get(item.id)
             with column:
-                _dish_card(
-                    item,
-                    profile,
-                    scored.reasons if scored else (),
-                    scope="all",
-                    source=result.source,
-                    client=client,
-                )
+                _dish_card(item, profile, scored.reasons if scored else (), scope="all",
+                           source=result.source, client=client)
 
 
-def _plan_card(slot, dish: ScoredDish | None = None) -> None:
+# --------------------------------------------------------------------------- #
+# Meal plan
+# --------------------------------------------------------------------------- #
+def _checklist(check: MealCheck) -> None:
+    """The code's verdict on a meal, one chip per rule."""
+    with st.container(horizontal=True, gap="xsmall", wrap=True):
+        for item in check.checks:
+            label = CHECK_LABELS.get(item.name, item.name)
+            st.badge(label, color="green" if item.passed else "red",
+                     icon=":material/check:" if item.passed else ":material/close:",
+                     help=item.detail)
+    for item in check.failures():
+        st.caption(f":red[**{CHECK_LABELS.get(item.name, item.name)}:**] {item.detail}")
+
+
+def _meal_rows(ids: tuple[int, ...], items_by_id: dict[int, EnrichedItem]) -> None:
+    for item_id in ids:
+        item = items_by_id.get(item_id)
+        if item is None:
+            continue
+        with st.container(border=True, horizontal=True, vertical_alignment="center"):
+            st.markdown(f"**{item.cn}** · {item.dish.en}", width="stretch")
+            st.markdown(f"**{_price_text(item) or 'no price'}**")
+
+
+def _plan_card(slot, dish: ScoredDish | None, item: EnrichedItem | None) -> None:
     with st.container(border=True, gap="xsmall"):
-        left, right = st.columns([0.7, 0.3], vertical_alignment="top")
+        left, right = st.columns([0.68, 0.32], vertical_alignment="top")
         with left:
             st.badge(slot.slot.upper(), color="primary")
             st.markdown(f"#### {slot.cn}", anchors=False)
             if slot.en:
                 st.caption(slot.en)
         with right:
-            if slot.price_display:
-                st.markdown(
-                    f"**{slot.price_display}**", text_alignment="right", width="stretch"
-                )
+            price = _price_text(item) if item is not None else slot.price_display
+            if price:
+                st.markdown(f"**{price}**", text_alignment="right", width="stretch")
             else:
                 with st.container(horizontal_alignment="right"):
                     st.badge("no price", color="gray")
-        # The budget sentence is identical in every slot ("¥12 against your ¥220
-        # for 4 - about ¥55 each") and the plan total is already in the caption
-        # above, so it is dropped here. What is left distinguishes this dish from
-        # the five beside it.
-        why = (
-            tuple(reason.text for reason in dish.reasons if reason.component != "budget")[:2]
-            if dish is not None
-            else slot.why[:1]
-        )
+        why = (tuple(r.text for r in dish.reasons if r.component != "budget")[:2]
+               if dish is not None else slot.why[:1])
         if why:
             st.caption(" · ".join(why))
 
-def _shortlist_row(dish: ScoredDish, item: EnrichedItem, source: str) -> None:
-    with st.container(border=True):
-        left, middle, right = st.columns([0.46, 0.16, 0.38], vertical_alignment="center")
-        with left:
-            label = f"**{dish.cn}**"
-            if dish.en:
-                label += f" — {dish.en}"
-            st.markdown(label)
-            reason = _top_reason(dish.reasons)
-            if reason is not None:
-                st.caption(reason.text)
-        with middle:
-            if dish.price_display:
-                st.markdown(
-                    f"**{dish.price_display}**", text_alignment="right", width="stretch"
-                )
-            else:
-                with st.container(horizontal_alignment="right"):
-                    st.badge("no price", color="gray")
-        with right:
-            with st.container(horizontal=True, gap="xsmall", wrap=True):
-                _feedback_buttons(item, "short", source)
+
+def _review_section(result: MenuResult, profile: TasteProfile, recs: Recommendation,
+                    items_by_id: dict[int, EnrichedItem], has_key: bool) -> None:
+    st.subheader("AI review", icon=":material/rate_review:", divider=False)
+    st.caption(
+        "The plan above is built by rules. The AI can read your notes and the menu's "
+        "own rules, and suggest a better combination from this menu. Its suggestion is "
+        "shown only if the code confirms it keeps your budget and restrictions."
+    )
+    review_key = ("review", _menu_key(), profile.model_dump_json(exclude={"updated_at"}),
+                  tuple(slot.item_id for slot in recs.plan.slots))
+    if st.button("Ask the AI to review this meal", icon=":material/auto_awesome:",
+                 key="review_btn", disabled=not has_key or not recs.plan.slots):
+        with st.spinner("The AI is reviewing the meal, then the code re-checks it (up to a minute)"):
+            st.session_state.setdefault("answers", {})[review_key] = review_plan(
+                recs.plan, result.items, profile, _review_client(_settings()),
+                menu_notes=result.notes,
+            )
+    outcome: ReviewOutcome | None = st.session_state.get("answers", {}).get(review_key)
+    if outcome is None:
+        return
+    if outcome.verdict == "keep":
+        st.success(f"**The AI would keep this meal.** {outcome.reason}", icon=":material/thumb_up:")
+    elif outcome.verdict == "change" and outcome.accepted and outcome.check is not None:
+        with st.container(border=True):
+            st.markdown("**The AI suggests this instead**")
+            st.write(outcome.reason)
+            _meal_rows(outcome.proposed_ids, items_by_id)
+            total = f"¥{outcome.check.total:g}" if outcome.check.total is not None else "unknown"
+            st.caption(f"Total {total} · checked by the code:")
+            _checklist(outcome.check)
+            if outcome.attempts > 1:
+                st.caption("The code rejected the AI's first try and sent it back with the "
+                           "reasons; this is its corrected suggestion.")
+    elif outcome.verdict == "rejected":
+        st.warning(
+            "The AI suggested a different meal, but the code rejected it twice, so the "
+            "plan above stands.", icon=":material/gpp_bad:",
+        )
+        if outcome.check is not None:
+            _checklist(outcome.check)
+    else:
+        st.info(outcome.reason or "The AI review is unavailable right now.")
+    st.caption(f"Review took {outcome.ms / 1000:.0f}s.")
 
 
-def _tab_plan(
-    result: MenuResult,
-    profile: TasteProfile,
-    recs: Recommendation,
-    client: object | None,
-) -> None:
+def _tab_plan(result: MenuResult, profile: TasteProfile, recs: Recommendation,
+              client: object | None, has_key: bool) -> None:
     if not result.items:
         st.info("No dishes were read from this photo, so there is nothing to plan.")
         return
-
     plan = recs.plan
-    st.subheader(
-        f"Dinner for {profile.party_size}",
-        icon=":material/groups:",
-        divider=False,
-    )
+    st.subheader(f"A meal for {_plural(profile.party_size, 'person', 'people')}",
+                 icon=":material/groups:", divider=False)
     if plan.slots:
         st.caption(budget_line(plan))
-
     total_label = f"¥{plan.total_known:g}" if plan.total_known is not None else "unknown"
     per_head = f"¥{plan.per_head:g}" if plan.per_head is not None else "—"
-    a, b, c, d = st.columns(4)
-    a.metric("To order", len(plan.slots), border=True, icon=":material/receipt_long:")
+    a, b, c = st.columns(3)
+    a.metric("Dishes", len(plan.slots), border=True, icon=":material/receipt_long:")
     b.metric("Total", total_label, border=True, icon=":material/payments:")
     c.metric("Per person", per_head, border=True, icon=":material/person:")
-    d.metric(
-        "Basis",
-        "full" if recs.evidence >= 0.5 else "price only",
-        border=True,
-        icon=":material/fact_check:",
-        help=(
-            "How much of the ranking came from the menu's own descriptions. "
-            "'Price only' means the dishes were never analysed, so nothing about "
-            "ingredients, spice or allergens is known."
-        ),
-    )
 
     if recs.unknown_allergen_ids and profile.avoid_allergens:
-        st.warning(
-            "Some dishes in this plan list no allergens. That means unknown, not "
-            "safe - ask the staff before ordering."
-        )
+        st.warning("Some dishes in this plan list no allergens. That means unknown, not "
+                   "safe: ask the staff before ordering (each dish has a *Show staff* card).")
     for note in plan.notes:
         st.caption(note)
-
     if not plan.slots:
-        st.info(
-            "Nothing could be planned from this menu. Loosen a restriction in the "
-            "sidebar to see the dishes."
-        )
+        st.info("Nothing could be planned from this menu. Loosen a restriction in "
+                "*Your table* to see the dishes.")
         return
+
+    items_by_id = {item.id: item for item in result.items}
+    plan_check = check_meal([slot.item_id for slot in plan.slots], result.items, profile)
+    st.caption("Checked by the code:")
+    _checklist(plan_check)
 
     scored_by_id = {dish.item_id: dish for dish in recs.shortlist}
     for slot in plan.slots:
-        _plan_card(slot, scored_by_id.get(slot.item_id))
+        _plan_card(slot, scored_by_id.get(slot.item_id), items_by_id.get(slot.item_id))
 
-    by_id = {item.id: item for item in result.items}
+    _review_section(result, profile, recs, items_by_id, has_key)
+
     planned = {slot.item_id for slot in plan.slots}
     others = [dish for dish in recs.shortlist if dish.item_id not in planned]
     if others:
-        st.subheader("If you want something else", divider=False)
-        for dish in others[:6]:
-            item = by_id.get(dish.item_id)
-            if item is not None:
-                _shortlist_row(dish, item, result.source)
+        with st.expander("Other good options", icon=":material/list:"):
+            for dish in others[:6]:
+                item = items_by_id.get(dish.item_id)
+                if item is None:
+                    continue
+                with st.container(border=True, horizontal=True, vertical_alignment="center"):
+                    reason = next((r.text for r in dish.reasons
+                                   if r.polarity == "pro" and r.component != "budget"), "")
+                    st.markdown(f"**{dish.cn}** · {dish.en}  \n:gray[{reason}]", width="stretch")
+                    st.markdown(f"**{_price_text(item) or 'no price'}**")
 
-    # Menu-wide questions. A text area rather than `st.chat_input`, which is
-    # pinned to the bottom of the page and implies a conversation history this
-    # app deliberately does not keep.
     st.subheader("Ask about this menu", icon=":material/forum:", divider=False)
-    with st.container(horizontal=True, vertical_alignment="bottom", gap="small"):
-        question = st.text_area(
-            "Your question",
-            key="menu_q",
-            height=70,
-            label_visibility="collapsed",
-            placeholder="Which dish is the mildest? What would you skip for four people?",
-        )
-        ask = st.button("Ask", key="menu_ask", icon=":material/send:")
+    question = st.text_input("Your question", key="menu_q", label_visibility="collapsed",
+                             placeholder="Which dish is the mildest? What is good for four people?")
     menu_answer_key = ("menu", _menu_key())
-    if ask:
+    if st.button("Ask", key="menu_ask", icon=":material/send:"):
         if question.strip():
             with st.spinner("Thinking"):
                 st.session_state.setdefault("answers", {})[menu_answer_key] = ask_about_menu(
-                    question, result, profile, recs,
-                    client=client,
-                    language=Settings.from_env().target_language,
+                    question, result, profile, recs, client=client,
+                    language=_settings().target_language,
                 )
         else:
             st.caption("Type a question first.")
@@ -811,6 +908,9 @@ def _tab_plan(
         st.write(menu_answer.text)
 
 
+# --------------------------------------------------------------------------- #
+# Table and "how it was read"
+# --------------------------------------------------------------------------- #
 def _tab_table(result: MenuResult) -> None:
     frame = items_dataframe(result)
     if frame.empty:
@@ -821,397 +921,177 @@ def _tab_table(result: MenuResult) -> None:
         config["#"] = st.column_config.NumberColumn(width="small")
     if "Price (CNY)" in frame.columns:
         config["Price (CNY)"] = st.column_config.NumberColumn(format="¥%.2f", width="small")
-    if "Pinyin" in frame.columns:
-        config["Pinyin"] = st.column_config.TextColumn(width="medium")
-    # Descriptions stay in the CSV export but not on screen: nine columns do not
-    # fit without horizontal scrolling, and the cards already show the prose.
-    on_screen = [
-        column
-        for column in ("#", "Chinese", "Pinyin", "English", "Price (CNY)",
-                       "Category", "Spice", "Vegetarian")
-        if column in frame.columns
-    ]
-    st.dataframe(
-        frame, hide_index=True, width="stretch",
-        column_config=config, column_order=on_screen or None,
-    )
-    download_left, download_right = st.columns(2)
-    download_left.download_button(
-        "Download CSV",
-        to_csv_bytes(result),
-        file_name=f"{Path(result.source).stem or 'menu'}.csv",
-        mime="text/csv",
-        width="stretch",
-        icon=":material/table_view:",
-    )
-    download_right.download_button(
+    on_screen = [c for c in ("#", "Chinese", "English", "Price (CNY)", "Category", "Spice",
+                             "Vegetarian") if c in frame.columns]
+    st.dataframe(frame, hide_index=True, width="stretch", column_config=config,
+                 column_order=on_screen or None)
+    left, right = st.columns(2)
+    stem = Path(result.source).stem or "menu"
+    left.download_button("Download CSV", to_csv_bytes(result), file_name=f"{stem}.csv",
+                         mime="text/csv", width="stretch", icon=":material/table_view:")
+    right.download_button(
         "Download JSON",
         json.dumps(result.model_dump(), ensure_ascii=False, indent=2).encode("utf-8"),
-        file_name=f"{Path(result.source).stem or 'menu'}.json",
-        mime="application/json",
-        width="stretch",
+        file_name=f"{stem}.json", mime="application/json", width="stretch",
         icon=":material/data_object:",
     )
 
 
-def _tab_classification(result: MenuResult) -> None:
+def _tab_how(result: MenuResult, image_bytes: bytes | None) -> None:
     stats = summary(result)
-    total = stats["items"] + stats["rejected"]
-    if stats["extractor"] == "vision":
-        st.caption(
-            f"The vision model read {_plural(stats['items'], 'dish', 'dishes')} off the "
-            f"board and discarded {_plural(stats['rejected'], 'line')} it judged not to "
-            "be food (headings, shop name, watermarks, app chrome)."
-        )
-    else:
-        st.caption(
-            f"OCR produced {_plural(total, 'candidate line')}. The classifier kept "
-            f"{_plural(stats['items'], 'dish', 'dishes')} and rejected "
-            f"{_plural(stats['rejected'], 'line')} as decoration, app chrome or watermarks."
-        )
-    if not result.llm_model or result.llm_model == "offline-stub":
-        st.info(
-            "No language model was used, so nothing was filtered: every line is listed "
-            "as a dish. Enable translation in the sidebar to see the classifier at work."
-        )
-
-    # Rejected gets the wider half: its "reason" sentences are the long text here.
-    kept_column, rejected_column = st.columns([0.4, 0.6], gap="medium")
-    with kept_column:
-        st.markdown(f"**Kept — {_plural(stats['items'], 'dish', 'dishes')}**")
-        if result.items:
-            # A bullet list rather than a table: three table columns in half a
-            # page clipped the price, and a list never needs horizontal scroll.
-            lines = []
-            for item in result.items:
-                right_side = item.dish.en or ""
-                if item.price_display:
-                    right_side = f"{right_side} · {item.price_display}" if right_side else item.price_display
-                lines.append(f"- **{item.cn}** — {right_side}" if right_side else f"- **{item.cn}**")
-            st.markdown("\n".join(lines))
-        else:
-            st.caption("Nothing kept.")
-    with rejected_column:
-        st.markdown(f"**Rejected — {_plural(stats['rejected'], 'line')}**")
-        frame = rejected_dataframe(result)
-        if frame.empty:
-            st.caption("No line was rejected.")
-        else:
-            st.dataframe(
-                frame,
-                hide_index=True,
-                width="stretch",
-                column_config={
-                    "Line": st.column_config.TextColumn(width="medium"),
-                    "Reason": st.column_config.TextColumn(width="large"),
-                },
-            )
-
-    categories = pd.Series(
-        [item.dish.category.strip().lower() for item in result.items if item.dish.category.strip()]
+    fact = result.metrics.get("fact_check") or {}
+    st.markdown("**1. Reading.** "
+                + (f"The vision model ({result.llm_model}) read the photo in one call."
+                   if result.extractor == "vision"
+                   else f"OCR found the text, then {result.llm_model or 'no model'} translated it."))
+    st.markdown(
+        f"**2. Filtering.** Kept {_plural(stats['items'], 'dish', 'dishes')}, set aside "
+        f"{_plural(stats['rejected'], 'line')} that are not food (headings, shop name, "
+        "watermarks, app buttons)."
     )
-    counts = categories.value_counts()
-    # One category is not a distribution - a single bar filling the chart says
-    # nothing, so only draw this when there is something to compare.
-    if len(counts) >= 2:
-        st.markdown("**What kind of menu is this?**")
-        st.bar_chart(counts, horizontal=True, height=min(60 + 28 * len(counts), 260))
-
-
-def _tab_debug(result: MenuResult, image_bytes: bytes) -> None:
-    stats = summary(result)
-    if stats["tokens"]:
-        st.caption(
-            f"{stats['tokens']} tokens for {stats['items']} dishes · model {result.llm_model}"
+    if fact.get("dishes_checked"):
+        st.markdown(
+            f"**3. Fact check.** {fact['dishes_checked']} dishes checked against the "
+            f"characters in their names: {fact.get('confirmed', 0)} AI claims confirmed, "
+            f"{fact.get('corrections', 0)} corrected, {fact.get('guesses', 0)} left marked "
+            "as *AI guess* because nothing on the menu backs them up."
         )
+    st.markdown("**4. Prices and plan.** Prices are parsed and compared by code, not by "
+                "the AI, and the meal plan is built and checked by rules.")
 
-    if stats["extractor"] == "vision":
-        st.caption(
-            "The vision extractor returns text and prices, not coordinates, so there "
-            "are no boxes to draw. Switch the reader to “OCR + text model” in the "
-            "sidebar to see the overlay."
-        )
-    elif st.toggle("Show the OCR boxes", value=False, key="show_overlay"):
-        legend_left, legend_right = st.columns([0.6, 0.4])
-        with legend_left:
+    frame = rejected_dataframe(result)
+    if not frame.empty:
+        with st.expander(f"Lines set aside ({len(frame)})"):
+            st.dataframe(frame, hide_index=True, width="stretch")
+    categories = pd.Series([i.dish.category.strip().lower() for i in result.items
+                            if i.dish.category.strip()]).value_counts()
+    if len(categories) >= 2:
+        with st.expander("What kind of menu is this?"):
+            st.bar_chart(categories, horizontal=True, height=min(60 + 28 * len(categories), 260))
+    if result.extractor == "ocr" and image_bytes and result.boxes:
+        with st.expander("OCR boxes"):
             st.image(draw_overlay(image_bytes, result), width="stretch")
-        with legend_right:
-            st.markdown(
-                "Green boxes are lines kept as dishes, red boxes are lines the "
-                "classifier rejected, and grey boxes never became a menu line "
-                "(part of a longer name, or noise)."
-            )
-            st.caption(f"{len(result.boxes)} boxes passed the OCR confidence filter.")
-
-    if stats["extractor"] == "vision":
-        with st.expander("What the model transcribed"):
-            st.caption(
-                "The photo went to the model; this is the Chinese text and printed "
-                "price it sent back. Prices were parsed here, not by the model."
-            )
-            st.json(result.vector or _rebuild_vector(result))
-    else:
-        with st.expander("Chinese vector sent to the model"):
-            st.caption(
-                "The model never sees the photo. It receives only this list of "
-                "{id, Chinese name, price} and returns the translations."
-            )
-            st.json(result.vector or _rebuild_vector(result))
-
     with st.expander("Timings, tokens and warnings"):
         st.json(result.metrics)
-        if result.warnings:
-            for warning in result.warnings:
-                st.warning(warning)
-
-    with st.expander("Full JSON response"):
+        for warning in result.warnings:
+            st.warning(warning)
+    with st.expander("Full JSON"):
         st.json(result.model_dump())
 
 
-def _rebuild_vector(result: MenuResult) -> list[dict[str, object]]:
-    """The vector is only filled when requested; rebuild it for display."""
-    return [
-        {"id": item.id, "cn": item.cn, "price": item.price_raw,
-         "price_value": item.price_value, "section": item.section}
-        for item in result.items
-    ]
+# --------------------------------------------------------------------------- #
+# Sidebar: advanced options and memory
+# --------------------------------------------------------------------------- #
+EXTRACTORS: dict[str, str] = {"vision": "Vision (recommended)", "ocr": "OCR + text"}
+
+
+def _advanced_sidebar(settings: Settings) -> tuple[bool, str]:
+    with st.sidebar:
+        st.subheader("Advanced", icon=":material/tune:", divider=False)
+        choice = st.segmented_control(
+            "Reader", options=list(EXTRACTORS), default="vision", required=True,
+            format_func=lambda key: EXTRACTORS[key], width="stretch", key="reader",
+        ) or "vision"
+        if choice == "ocr":
+            st.warning(
+                "In our tests OCR + text found 80% of dishes (Vision: 100%), was about 4x "
+                "slower, and failed on 3 of 8 menus. If it fails, the app switches to "
+                "Vision automatically. Use it only for debugging.",
+                icon=":material/science:",
+            )
+        translate = st.toggle(
+            "Translate and explain dishes", value=True,
+            help="Off: names and prices only, and faster. Off scans are not saved.",
+        )
+        with st.expander("Model details", icon=":material/memory:"):
+            if settings.llm_api_key:
+                model = settings.vision_model if choice == "vision" else settings.llm_model
+                st.caption(f"Reader `{model}` · text `{settings.llm_model}` at `{settings.llm_base_url}`")
+            else:
+                st.caption("No API key set: saved menus and samples only.")
+    return translate, choice
+
+
+def _memory_sidebar(stated: TasteProfile) -> None:
+    events = _events()
+    derived = derive_profile(events, stated)
+    with st.sidebar:
+        st.subheader("What I have learned", icon=":material/history:", divider=False)
+        if st.session_state.get("last_feedback"):
+            st.success(st.session_state["last_feedback"], icon=":material/check:")
+        if not events:
+            st.caption("Nothing yet. Tap *Liked it* or *Not again* on a dish; future meal "
+                       "plans at every restaurant use it.")
+            return
+        st.caption(f"{_plural(len(events), 'reaction')} remembered, across every restaurant.")
+        if derived.liked_ingredients:
+            with st.container(horizontal=True, gap="xsmall", wrap=True):
+                st.badge("likes", color="green", icon=":material/thumb_up:")
+                for ingredient in derived.liked_ingredients[:5]:
+                    st.badge(ingredient, color="green")
+        if derived.disliked_ingredients:
+            with st.container(horizontal=True, gap="xsmall", wrap=True):
+                st.badge("avoids", color="red", icon=":material/thumb_down:")
+                for ingredient in derived.disliked_ingredients[:5]:
+                    st.badge(ingredient, color="red")
+        if derived.inferred_spice is not None and stated.spice_tolerance_source == "stated":
+            st.caption(f"Your taps suggest spice {derived.inferred_spice}/3.")
+        if st.button("Forget what I liked", key="forget", icon=":material/delete:"):
+            warning = clear_history(_data_dir())
+            st.session_state["events"] = []
+            st.session_state["answers"] = {}
+            st.session_state.pop("last_feedback", None)
+            if warning:
+                st.session_state.setdefault("data_warnings", []).append(warning)
+            st.rerun()
 
 
 # --------------------------------------------------------------------------- #
 # Page
 # --------------------------------------------------------------------------- #
-EXTRACTORS: dict[str, str] = {
-    "vision": "Vision",
-    "ocr": "OCR + text",
-}
-
-
-def _settings_sidebar() -> tuple[bool, str]:
-    settings = Settings.from_env()
-    with st.sidebar:
-        st.subheader("Reading options", icon=":material/tune:", divider=False)
-        # A segmented control rather than a radio: two mutually exclusive
-        # options belong side by side, and the long labels now live in the help.
-        choice = st.segmented_control(
-            "Reader",
-            options=list(EXTRACTORS),
-            default=settings.extractor if settings.extractor in EXTRACTORS else "vision",
-            required=True,
-            format_func=lambda key: EXTRACTORS[key],
-            width="stretch",
-            key="reader",
-            label_visibility="collapsed",
-            help=(
-                "The vision model reads the board and explains it in one call. "
-                "The OCR path runs easyocr first, which is slower and weaker on "
-                "phone photos, but it keeps per-word boxes you can inspect."
-            ),
-        ) or settings.extractor
-        translate = st.toggle(
-            "Translate and explain dishes",
-            value=True,
-            help=(
-                "Turns the explanations off: names and prices only, and much faster "
-                "(with the vision reader the model just transcribes)."
-            ),
-        )
-        with st.expander("Model and timings", icon=":material/memory:"):
-            if settings.llm_api_key:
-                model = settings.vision_model if choice == "vision" else settings.llm_model
-                st.caption(f"`{model}` at `{settings.llm_base_url}`")
-                st.caption(
-                    f"Key configured ({settings.llm_api_key[-4:]}…), reasoning "
-                    f"{settings.vision_thinking if choice == 'vision' else settings.llm_thinking}"
-                    ", JSON mode "
-                    f"{'on' if settings.llm_json_mode else 'off'}."
-                )
-            else:
-                st.caption(
-                    "No API key set — the vision reader needs one, so the scan falls "
-                    "back to OCR with empty translations."
-                )
-            st.caption(
-                "A vision scan takes about 20-70 s and is one call. The OCR path takes "
-                "40-120 s of OCR plus 60-140 s of model time. Results are cached until "
-                "you change the image or options."
-            )
-    return translate, choice
-
-
-SPICE_LABELS = {0: "None", 1: "A little", 2: "Medium", 3: "Very spicy"}
-
-# Card chips. `spice_level == 0` is the model's default, not a claim of
-# mildness, so the chip stays grey and is only drawn when the dish was
-# actually described (see has_dish_facts).
-SPICE_CHIPS = {0: "Not spicy", 1: "Mild", 2: "Medium spicy", 3: "Very spicy"}
-SPICE_COLOURS = {0: "gray", 1: "green", 2: "orange", 3: "red"}
-
-COMMON_ALLERGENS = [
-    "peanut", "tree nut", "sesame", "soy", "wheat", "gluten", "egg", "milk",
-    "dairy", "fish", "shellfish", "msg",
-]
-
-
-def _table_sidebar() -> TasteProfile:
-    """Party, budget, taste and restrictions - the four things only the user knows.
-
-    Placed after the reader settings on purpose: the tests index toggles and
-    selectboxes by position, and a new toggle above them would shift those.
-
-    Values are seeded into session state before the widgets are created, which is
-    how a saved profile pre-fills the form without assigning a widget-owned key
-    from the page body.
-    """
-    stored, _warnings = _stated_profile()
-
-    def seed(key: str, value: object) -> None:
-        if key not in st.session_state:
-            st.session_state[key] = value
-
-    with st.sidebar:
-        st.subheader("Your table", icon=":material/groups:", divider=False)
-        seed("party_size", stored.party_size)
-        # Integers, because number_input infers its type from min/max and a
-        # seeded float against int bounds is a type clash.
-        seed("budget_total", int(stored.budget_total or 0))
-        seed("spice_tolerance", stored.spice_tolerance)
-        seed("spice_learn", stored.spice_tolerance_source == "inferred")
-        seed("veg_only", stored.vegetarian_only)
-        seed("avoid", list(stored.avoid_allergens))
-        seed("adventure", float(stored.adventurousness))
-        seed("diet_notes", stored.dietary_notes)
-        seed("venue_label", "")
-
-        st.number_input("How many people?", 1, 12, key="party_size")
-        st.number_input(
-            "Total budget (CNY, 0 = no limit)", 0, 5000, step=10, key="budget_total",
-            help="The whole table, not per person.",
-        )
-        st.select_slider(
-            "Spice tolerance", options=[0, 1, 2, 3], key="spice_tolerance",
-            format_func=lambda value: f"{SPICE_LABELS[value]} ({value}/3)",
-        )
-        st.checkbox(
-            "Learn my spice level from what I like", key="spice_learn",
-            help="Slowly adjusts the slider above from the dishes you react to.",
-        )
-        st.checkbox("Vegetarian only", key="veg_only")
-        st.multiselect(
-            "Avoid", sorted(set(COMMON_ALLERGENS)), key="avoid",
-            help="Only the allergens the menu actually lists will hide a dish. "
-                 "An unlisted allergen is treated as unknown, not safe.",
-        )
-        st.slider(
-            "Adventurousness", 0.0, 1.0, key="adventure", step=0.1,
-            help="0 keeps to dishes you have liked before; 1 pushes new ones up.",
-        )
-        st.text_area(
-            "Anything else? (e.g. no pork, halal)", key="diet_notes", height=68,
-            help="Passed to the assistant as context. Not turned into filters: a "
-                 "wrong guess here is how someone gets served pork.",
-        )
-        st.text_input(
-            "Restaurant name (optional)", key="venue_label",
-            help="Keeps price memory attached to the right restaurant.",
-        )
-
-        stated = TasteProfile(
-            party_size=int(st.session_state["party_size"]),
-            budget_total=float(st.session_state["budget_total"]) or None,
-            spice_tolerance=int(st.session_state["spice_tolerance"]),
-            spice_tolerance_source="inferred" if st.session_state["spice_learn"] else "stated",
-            vegetarian_only=bool(st.session_state["veg_only"]),
-            avoid_allergens=tuple(st.session_state["avoid"]),
-            adventurousness=float(st.session_state["adventure"]),
-            dietary_notes=str(st.session_state["diet_notes"]).strip(),
-        )
-        if stated.model_dump(exclude={"updated_at"}) != stored.model_dump(
-            exclude={"updated_at"}
-        ):
-            warning = save_profile(stated, _data_dir())
-            st.session_state["stated"] = stated
-            if warning:
-                st.session_state.setdefault("data_warnings", []).append(warning)
-
-        _memory_footer(stated)
-    return stated
-
-
-def _memory_footer(stated: TasteProfile) -> None:
-    """What the app has learned, and a way to make it forget."""
-    events = _events()
-    derived = derive_profile(events, stated)
-    st.subheader("Memory", icon=":material/history:", divider=False)
-    if not events:
-        st.caption(
-            "Nothing learned yet. Tap the like or dislike buttons on a dish and "
-            "this fills in."
-        )
-        return
-    st.caption(f"{len(events)} reaction(s) remembered, across every menu you scan.")
-    if derived.liked_ingredients:
-        with st.container(horizontal=True, gap="xsmall", wrap=True):
-            st.badge("likes", color="green", icon=":material/thumb_up:")
-            for ingredient in derived.liked_ingredients[:5]:
-                st.badge(ingredient, color="green")
-    if derived.disliked_ingredients:
-        with st.container(horizontal=True, gap="xsmall", wrap=True):
-            st.badge("avoids", color="red", icon=":material/thumb_down:")
-            for ingredient in derived.disliked_ingredients[:5]:
-                st.badge(ingredient, color="red")
-    if derived.inferred_spice is not None and stated.spice_tolerance_source == "stated":
-        st.caption(f"Your taps suggest spice {derived.inferred_spice}/3.")
-    if st.button("Forget what I liked", key="forget", icon=":material/delete:"):
-        warning = clear_history(_data_dir())
-        st.session_state["events"] = []
-        st.session_state["answers"] = {}
-        if warning:
-            st.session_state.setdefault("data_warnings", []).append(warning)
-        st.rerun()
-
-
 def main() -> None:
-    image_bytes, filename, source = _image_choice()
-    translate, extractor = _settings_sidebar()
-    stated = _table_sidebar()
+    settings = _settings()
+    has_key = bool(settings.llm_api_key)
+
+    _brand()
+    translate, extractor = _advanced_sidebar(settings)
+    if not has_key:
+        _setup_notice()
+    current = st.session_state.get("current")
+    if current:
+        _menu_chosen(current)
+    else:
+        _menu_input(has_key)
+    stated = _table_settings()
+    _memory_sidebar(stated)
     for warning in st.session_state.get("data_warnings", []):
         st.sidebar.warning(warning)
 
-    if image_bytes is None:
-        _landing()
+    if not current:
+        st.caption("Choose a menu above to begin: take a photo, upload one, or open a "
+                   "saved menu or a sample.")
         return
 
-    result = _cached_scan(image_bytes, translate, extractor)
-
-    # The venue tag is what keeps price memory attached to the right restaurant.
-    st.session_state["venue"] = venue_key(result, st.session_state.get("venue_label", ""))
+    st.space("small")
+    result, meta = _result_for(current, translate, extractor, has_key)
+    st.session_state["venue"] = venue_key(result, meta.get("restaurant", ""))
 
     events = _events()
     profile = derive_profile(events, stated)
-    settings = Settings.from_env()
-    recs = build_plan(
-        result.items, profile, events,
-        shortlist_size=settings.recommend_shortlist,
-    )
+    recs = build_plan(result.items, profile, events, shortlist_size=settings.recommend_shortlist)
     client = text_client(settings)
 
-    _header(result, filename, source, image_bytes)
-    st.space("medium")
-
-    tabs = st.tabs(["Plan", "Dishes", "Price table", "Classification", "Behind the scenes"])
+    _header(result, meta, has_key)
+    tabs = st.tabs(["Meal plan", "All dishes", "Price table", "How it was read"])
     with tabs[0]:
-        _tab_plan(result, profile, recs, client)
+        _tab_plan(result, profile, recs, client, has_key)
     with tabs[1]:
-        _tab_dishes(result, translate, profile, recs, client)
+        _tab_dishes(result, profile, recs, client)
     with tabs[2]:
         _tab_table(result)
     with tabs[3]:
-        _tab_classification(result)
-    with tabs[4]:
-        _tab_debug(result, image_bytes)
+        _tab_how(result, meta.get("image"))
 
 
-# Streamlit runs this file as __main__; the guard lets tests import the render
-# helpers (and lets a checker reuse them) without executing the page.
 if __name__ == "__main__":
     main()

@@ -1,0 +1,931 @@
+{
+  "source": "test2.jpg",
+  "image_size": [
+    2000,
+    1125
+  ],
+  "extractor": "ocr",
+  "ocr_engine": "easyocr",
+  "llm_model": "glm-5.3-flash",
+  "items": [
+    {
+      "id": 1,
+      "cn": "羊肉串",
+      "price_raw": null,
+      "price_value": null,
+      "currency": "CNY",
+      "price_display": "",
+      "section": "新疆美味烧烤",
+      "ocr_confidence": 0.993,
+      "en_printed": "",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "yáng ròu chuàn",
+        "en": "Lamb Skewers (Xinjiang Kawap)",
+        "description": "Xinjiang's signature street food: cubes of fatty lamb threaded on skewers and grilled over charcoal, rubbed with cumin, chili flakes and salt. Smoky outside, juicy inside, with a warm aromatic spice kick.",
+        "ingredients": [
+          "lamb",
+          "cumin",
+          "chili flakes",
+          "salt"
+        ],
+        "category": "skewer",
+        "spice_level": 1,
+        "vegetarian": false,
+        "allergens": [],
+        "price_comment": "No price printed for this item on the menu.",
+        "confidence": 0.97,
+        "reason": ""
+      }
+    },
+    {
+      "id": 2,
+      "cn": "鸡菌",
+      "price_raw": null,
+      "price_value": null,
+      "currency": "CNY",
+      "price_display": "",
+      "section": "新疆美味烧烤",
+      "ocr_confidence": 0.99,
+      "en_printed": "",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "jī zhēn",
+        "en": "Grilled Chicken Gizzards",
+        "description": "Chicken gizzards scored and grilled over charcoal with a cumin-salt rub. They have a pleasantly chewy, springy bite and a mild, savory poultry flavor. (OCR read 鸡菌, a common slip for 鸡胗.)",
+        "ingredients": [
+          "chicken gizzards",
+          "cumin",
+          "chili",
+          "salt"
+        ],
+        "category": "skewer",
+        "spice_level": 1,
+        "vegetarian": false,
+        "allergens": [],
+        "price_comment": "No price printed for this item on the menu.",
+        "confidence": 0.6,
+        "reason": ""
+      }
+    },
+    {
+      "id": 3,
+      "cn": "韭菜",
+      "price_raw": null,
+      "price_value": null,
+      "currency": "CNY",
+      "price_display": "",
+      "section": "新疆美味烧烤",
+      "ocr_confidence": 0.981,
+      "en_printed": "",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "jiǔ cài",
+        "en": "Grilled Chinese Chives",
+        "description": "Whole stalks of Chinese chives brushed with oil and quickly grilled until slightly wilted and charred at the tips. They taste like a garlicky, sweeter cousin of green onions.",
+        "ingredients": [
+          "chinese chives",
+          "oil",
+          "salt"
+        ],
+        "category": "skewer",
+        "spice_level": 0,
+        "vegetarian": true,
+        "allergens": [],
+        "price_comment": "No price printed for this item on the menu.",
+        "confidence": 0.95,
+        "reason": ""
+      }
+    },
+    {
+      "id": 4,
+      "cn": "玉米",
+      "price_raw": null,
+      "price_value": null,
+      "currency": "CNY",
+      "price_display": "",
+      "section": "新疆美味烧烤",
+      "ocr_confidence": 0.979,
+      "en_printed": "",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "yù mǐ",
+        "en": "Grilled Corn on the Cob",
+        "description": "A whole cob of sweet corn roasted over coals until the kernels turn golden and lightly charred. Smoky on the surface, juicy and sweet inside.",
+        "ingredients": [
+          "corn"
+        ],
+        "category": "skewer",
+        "spice_level": 0,
+        "vegetarian": true,
+        "allergens": [],
+        "price_comment": "No price printed for this item on the menu.",
+        "confidence": 0.95,
+        "reason": ""
+      }
+    },
+    {
+      "id": 5,
+      "cn": "羊筋",
+      "price_raw": null,
+      "price_value": null,
+      "currency": "CNY",
+      "price_display": "",
+      "section": "新疆美味烧烤",
+      "ocr_confidence": 0.993,
+      "en_printed": "",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "yáng jīn",
+        "en": "Grilled Lamb Tendon",
+        "description": "Strips of lamb tendon grilled until glossy and soft-edged. Rich in collagen, it is chewy and springy rather than meaty, with a savory, slightly fatty taste.",
+        "ingredients": [
+          "lamb tendon",
+          "cumin",
+          "salt"
+        ],
+        "category": "skewer",
+        "spice_level": 1,
+        "vegetarian": false,
+        "allergens": [],
+        "price_comment": "No price printed for this item on the menu.",
+        "confidence": 0.9,
+        "reason": ""
+      }
+    },
+    {
+      "id": 6,
+      "cn": "鸡腿",
+      "price_raw": null,
+      "price_value": null,
+      "currency": "CNY",
+      "price_display": "",
+      "section": "新疆美味烧烤",
+      "ocr_confidence": 0.976,
+      "en_printed": "",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "jī tuǐ",
+        "en": "Grilled Chicken Leg",
+        "description": "A whole chicken drumstick grilled over charcoal with a spice rub until the skin crisps and chars. Juicy dark meat inside with a smoky, cumin-scented crust.",
+        "ingredients": [
+          "chicken drumstick",
+          "cumin",
+          "chili",
+          "salt"
+        ],
+        "category": "skewer",
+        "spice_level": 1,
+        "vegetarian": false,
+        "allergens": [],
+        "price_comment": "No price printed for this item on the menu.",
+        "confidence": 0.95,
+        "reason": ""
+      }
+    },
+    {
+      "id": 7,
+      "cn": "花菜",
+      "price_raw": null,
+      "price_value": null,
+      "currency": "CNY",
+      "price_display": "",
+      "section": "新疆美味烧烤",
+      "ocr_confidence": 0.975,
+      "en_printed": "",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "huā cài",
+        "en": "Grilled Cauliflower",
+        "description": "Cauliflower florets skewered and roasted until the edges blacken slightly. Charred and nutty on the outside, tender within.",
+        "ingredients": [
+          "cauliflower",
+          "oil",
+          "salt"
+        ],
+        "category": "skewer",
+        "spice_level": 0,
+        "vegetarian": true,
+        "allergens": [],
+        "price_comment": "No price printed for this item on the menu.",
+        "confidence": 0.95,
+        "reason": ""
+      }
+    },
+    {
+      "id": 8,
+      "cn": "黄瓜",
+      "price_raw": null,
+      "price_value": null,
+      "currency": "CNY",
+      "price_display": "",
+      "section": "新疆美味烧烤",
+      "ocr_confidence": 0.936,
+      "en_printed": "",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "huáng guā",
+        "en": "Grilled Cucumber Skewer",
+        "description": "Chunks of cucumber kissed by the grill just long enough to warm and lightly char them. Refreshing and mild, with a subtle smoky note over the natural sweetness.",
+        "ingredients": [
+          "cucumber",
+          "oil",
+          "salt"
+        ],
+        "category": "skewer",
+        "spice_level": 0,
+        "vegetarian": true,
+        "allergens": [],
+        "price_comment": "No price printed for this item on the menu.",
+        "confidence": 0.95,
+        "reason": ""
+      }
+    },
+    {
+      "id": 9,
+      "cn": "羊脆骨",
+      "price_raw": null,
+      "price_value": null,
+      "currency": "CNY",
+      "price_display": "",
+      "section": "新疆美味烧烤",
+      "ocr_confidence": 0.994,
+      "en_printed": "",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "yáng cuì gǔ",
+        "en": "Grilled Lamb Cartilage",
+        "description": "Pieces of crunchy lamb gristle skewered and grilled with cumin and salt. The appeal is the texture: a loud, crackly crunch followed by savory, fatty flavor.",
+        "ingredients": [
+          "lamb cartilage",
+          "cumin",
+          "salt"
+        ],
+        "category": "skewer",
+        "spice_level": 1,
+        "vegetarian": false,
+        "allergens": [],
+        "price_comment": "No price printed for this item on the menu.",
+        "confidence": 0.95,
+        "reason": ""
+      }
+    },
+    {
+      "id": 10,
+      "cn": "鸡脆骨",
+      "price_raw": null,
+      "price_value": null,
+      "currency": "CNY",
+      "price_display": "",
+      "section": "新疆美味烧烤",
+      "ocr_confidence": 0.994,
+      "en_printed": "",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "jī cuì gǔ",
+        "en": "Grilled Chicken Cartilage",
+        "description": "Small pieces of soft chicken bone and cartilage grilled until golden. They pop and crunch between the teeth with a light, savory chicken taste.",
+        "ingredients": [
+          "chicken cartilage",
+          "cumin",
+          "salt"
+        ],
+        "category": "skewer",
+        "spice_level": 1,
+        "vegetarian": false,
+        "allergens": [],
+        "price_comment": "No price printed for this item on the menu.",
+        "confidence": 0.95,
+        "reason": ""
+      }
+    },
+    {
+      "id": 11,
+      "cn": "金针菇",
+      "price_raw": null,
+      "price_value": null,
+      "currency": "CNY",
+      "price_display": "",
+      "section": "新疆美味烧烤",
+      "ocr_confidence": 0.925,
+      "en_printed": "",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "jīn zhēn gū",
+        "en": "Grilled Enoki Mushrooms",
+        "description": "Clusters of long, thread-like enoki mushrooms grilled or foil-roasted, often with garlic and scallion. Silky and slippery, they soak up every drop of the savory sauce.",
+        "ingredients": [
+          "enoki mushrooms",
+          "oil",
+          "garlic",
+          "scallion"
+        ],
+        "category": "skewer",
+        "spice_level": 0,
+        "vegetarian": true,
+        "allergens": [],
+        "price_comment": "No price printed for this item on the menu.",
+        "confidence": 0.95,
+        "reason": ""
+      }
+    },
+    {
+      "id": 12,
+      "cn": "土豆",
+      "price_raw": null,
+      "price_value": null,
+      "currency": "CNY",
+      "price_display": "",
+      "section": "新疆美味烧烤",
+      "ocr_confidence": 0.796,
+      "en_printed": "",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "tǔ dòu",
+        "en": "Grilled Potato Slices",
+        "description": "Thick potato slices grilled until the edges crisp and brown while the center stays soft. Lightly seasoned, sometimes dusted with cumin or chili powder.",
+        "ingredients": [
+          "potato",
+          "oil",
+          "cumin",
+          "chili"
+        ],
+        "category": "skewer",
+        "spice_level": 0,
+        "vegetarian": true,
+        "allergens": [],
+        "price_comment": "No price printed for this item on the menu.",
+        "confidence": 0.95,
+        "reason": ""
+      }
+    },
+    {
+      "id": 13,
+      "cn": "羊胆",
+      "price_raw": null,
+      "price_value": null,
+      "currency": "CNY",
+      "price_display": "",
+      "section": "新疆美味烧烤",
+      "ocr_confidence": 0.993,
+      "en_printed": "",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "yáng dàn",
+        "en": "Grilled Lamb Testicles",
+        "description": "A bold Xinjiang barbecue delicacy: lamb testicles scored and grilled with cumin and chili until springy and juicy. The taste is mild and creamy, far less gamey than people expect. (OCR read 羊胆, likely a slip for 羊蛋.)",
+        "ingredients": [
+          "lamb testicles",
+          "cumin",
+          "chili",
+          "salt"
+        ],
+        "category": "skewer",
+        "spice_level": 1,
+        "vegetarian": false,
+        "allergens": [],
+        "price_comment": "No price printed for this item on the menu.",
+        "confidence": 0.55,
+        "reason": ""
+      }
+    },
+    {
+      "id": 14,
+      "cn": "鸡肉",
+      "price_raw": null,
+      "price_value": null,
+      "currency": "CNY",
+      "price_display": "",
+      "section": "新疆美味烧烤",
+      "ocr_confidence": 0.994,
+      "en_printed": "",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "jī ròu",
+        "en": "Grilled Chicken Skewers",
+        "description": "Chunks of chicken meat marinated and grilled over charcoal with a cumin-chili rub. Simple, juicy, and smoky — the everyday favorite of the skewer grill.",
+        "ingredients": [
+          "chicken",
+          "cumin",
+          "chili",
+          "salt"
+        ],
+        "category": "skewer",
+        "spice_level": 1,
+        "vegetarian": false,
+        "allergens": [],
+        "price_comment": "No price printed for this item on the menu.",
+        "confidence": 0.95,
+        "reason": ""
+      }
+    },
+    {
+      "id": 15,
+      "cn": "羊排",
+      "price_raw": null,
+      "price_value": null,
+      "currency": "CNY",
+      "price_display": "",
+      "section": "新疆美味烧烤",
+      "ocr_confidence": 0.995,
+      "en_printed": "",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "yáng pái",
+        "en": "Grilled Lamb Ribs",
+        "description": "Lamb rib chops grilled slowly on the bone so the fat renders and crisps. Deeply smoky and rich, seasoned simply with cumin, chili and salt.",
+        "ingredients": [
+          "lamb ribs",
+          "cumin",
+          "chili",
+          "salt"
+        ],
+        "category": "skewer",
+        "spice_level": 1,
+        "vegetarian": false,
+        "allergens": [],
+        "price_comment": "No price printed for this item on the menu.",
+        "confidence": 0.95,
+        "reason": ""
+      }
+    },
+    {
+      "id": 16,
+      "cn": "鲫鱼",
+      "price_raw": null,
+      "price_value": null,
+      "currency": "CNY",
+      "price_display": "",
+      "section": "新疆美味烧烤",
+      "ocr_confidence": 0.988,
+      "en_printed": "",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "jì yú",
+        "en": "Grilled Whole Crucian Carp",
+        "description": "A small freshwater fish split and grilled whole until the skin crisps and the flesh turns sweet and flaky. Usually finished with cumin, chili and scallion.",
+        "ingredients": [
+          "crucian carp",
+          "cumin",
+          "chili",
+          "scallion"
+        ],
+        "category": "skewer",
+        "spice_level": 1,
+        "vegetarian": false,
+        "allergens": [
+          "fish"
+        ],
+        "price_comment": "No price printed for this item on the menu.",
+        "confidence": 0.9,
+        "reason": ""
+      }
+    },
+    {
+      "id": 17,
+      "cn": "剁椒",
+      "price_raw": null,
+      "price_value": null,
+      "currency": "CNY",
+      "price_display": "",
+      "section": "新疆美味烧烤",
+      "ocr_confidence": 0.983,
+      "en_printed": "",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "duò jiāo",
+        "en": "Chopped Pickled Chili (Duo Jiao)",
+        "description": "A fiery condiment of fresh red chilies finely chopped and salted (sometimes lightly fermented), sold as an add-on topping for grilled fish, eggplant and tofu. Intensely hot, salty, and a little tangy.",
+        "ingredients": [
+          "fresh red chilies",
+          "garlic",
+          "salt"
+        ],
+        "category": "condiment",
+        "spice_level": 3,
+        "vegetarian": true,
+        "allergens": [],
+        "price_comment": "No price printed for this item on the menu.",
+        "confidence": 0.7,
+        "reason": ""
+      }
+    },
+    {
+      "id": 18,
+      "cn": "豆腐",
+      "price_raw": null,
+      "price_value": null,
+      "currency": "CNY",
+      "price_display": "",
+      "section": "新疆美味烧烤",
+      "ocr_confidence": 0.979,
+      "en_printed": "",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "dòu fu",
+        "en": "Grilled Tofu",
+        "description": "Blocks or slices of firm tofu grilled until the outside turns golden and slightly crisp, then brushed with a savory sauce. Contrast of charred crust and silky, mild soy-bean interior.",
+        "ingredients": [
+          "tofu",
+          "soy sauce",
+          "cumin",
+          "chili"
+        ],
+        "category": "skewer",
+        "spice_level": 1,
+        "vegetarian": true,
+        "allergens": [
+          "soy"
+        ],
+        "price_comment": "No price printed for this item on the menu.",
+        "confidence": 0.95,
+        "reason": ""
+      }
+    },
+    {
+      "id": 19,
+      "cn": "羊腰子",
+      "price_raw": null,
+      "price_value": null,
+      "currency": "CNY",
+      "price_display": "",
+      "section": "新疆美味烧烤",
+      "ocr_confidence": 0.978,
+      "en_printed": "",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "yáng yāo zi",
+        "en": "Grilled Lamb Kidneys",
+        "description": "Halved lamb kidneys scored and grilled with cumin and chili until the edges crisp. Rich, minerally and springy — a classic late-night delicacy in northern China.",
+        "ingredients": [
+          "lamb kidneys",
+          "cumin",
+          "chili",
+          "salt"
+        ],
+        "category": "skewer",
+        "spice_level": 1,
+        "vegetarian": false,
+        "allergens": [],
+        "price_comment": "No price printed for this item on the menu.",
+        "confidence": 0.95,
+        "reason": ""
+      }
+    },
+    {
+      "id": 20,
+      "cn": "鱿鱼须",
+      "price_raw": null,
+      "price_value": null,
+      "currency": "CNY",
+      "price_display": "",
+      "section": "新疆美味烧烤",
+      "ocr_confidence": 0.92,
+      "en_printed": "",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "yóu yú xū",
+        "en": "Grilled Squid Tentacles",
+        "description": "Tentacles of squid grilled over high heat until the edges curl and char, often brushed with a savory-spicy sauce. Bouncy and chewy with a briny, lightly sweet taste of the sea.",
+        "ingredients": [
+          "squid tentacles",
+          "cumin",
+          "chili"
+        ],
+        "category": "skewer",
+        "spice_level": 1,
+        "vegetarian": false,
+        "allergens": [
+          "shellfish"
+        ],
+        "price_comment": "No price printed for this item on the menu.",
+        "confidence": 0.95,
+        "reason": ""
+      }
+    },
+    {
+      "id": 21,
+      "cn": "香菇",
+      "price_raw": null,
+      "price_value": null,
+      "currency": "CNY",
+      "price_display": "",
+      "section": "新疆美味烧烤",
+      "ocr_confidence": 0.874,
+      "en_printed": "",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "xiāng gū",
+        "en": "Grilled Shiitake Mushrooms",
+        "description": "Shiitake mushroom caps scored in a cross and grilled until juicy and browned. Meaty and deeply umami, with a smoky, almost buttery finish.",
+        "ingredients": [
+          "shiitake mushrooms",
+          "oil",
+          "salt"
+        ],
+        "category": "skewer",
+        "spice_level": 0,
+        "vegetarian": true,
+        "allergens": [],
+        "price_comment": "No price printed for this item on the menu.",
+        "confidence": 0.95,
+        "reason": ""
+      }
+    },
+    {
+      "id": 22,
+      "cn": "藕片",
+      "price_raw": null,
+      "price_value": null,
+      "currency": "CNY",
+      "price_display": "",
+      "section": "新疆美味烧烤",
+      "ocr_confidence": 0.998,
+      "en_printed": "",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "ǒu piàn",
+        "en": "Grilled Lotus Root Slices",
+        "description": "Thin rounds of lotus root grilled until lightly charred but still crisp. They crunch like a water chestnut and carry a clean, faintly sweet flavor that loves chili and cumin.",
+        "ingredients": [
+          "lotus root",
+          "oil",
+          "cumin",
+          "salt"
+        ],
+        "category": "skewer",
+        "spice_level": 0,
+        "vegetarian": true,
+        "allergens": [],
+        "price_comment": "No price printed for this item on the menu.",
+        "confidence": 0.95,
+        "reason": ""
+      }
+    },
+    {
+      "id": 23,
+      "cn": "鸡爪",
+      "price_raw": null,
+      "price_value": null,
+      "currency": "CNY",
+      "price_display": "",
+      "section": "新疆美味烧烤",
+      "ocr_confidence": 0.993,
+      "en_printed": "",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "jī zhuǎ",
+        "en": "Grilled Chicken Feet",
+        "description": "Chicken feet grilled until the skin blisters, then coated in a savory spice rub. Almost all skin, fat and tendon: sticky, collagen-rich and fun to gnaw, with little meat.",
+        "ingredients": [
+          "chicken feet",
+          "cumin",
+          "chili",
+          "salt"
+        ],
+        "category": "skewer",
+        "spice_level": 1,
+        "vegetarian": false,
+        "allergens": [],
+        "price_comment": "No price printed for this item on the menu.",
+        "confidence": 0.95,
+        "reason": ""
+      }
+    },
+    {
+      "id": 24,
+      "cn": "面筋",
+      "price_raw": null,
+      "price_value": null,
+      "currency": "CNY",
+      "price_display": "",
+      "section": "新疆美味烧烤",
+      "ocr_confidence": 0.991,
+      "en_printed": "",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "miàn jīn",
+        "en": "Grilled Wheat Gluten Skewers (Kao Mianjin)",
+        "description": "Spirals of washed-wheat dough roasted until chewy and spongy, then lacquered with a sweet-spicy sauce. A beloved vegetarian street skewer with a texture like soft, springy bread.",
+        "ingredients": [
+          "wheat gluten",
+          "chili sauce",
+          "cumin",
+          "sugar"
+        ],
+        "category": "skewer",
+        "spice_level": 1,
+        "vegetarian": true,
+        "allergens": [
+          "wheat",
+          "gluten"
+        ],
+        "price_comment": "No price printed for this item on the menu.",
+        "confidence": 0.95,
+        "reason": ""
+      }
+    },
+    {
+      "id": 25,
+      "cn": "大蒜",
+      "price_raw": null,
+      "price_value": null,
+      "currency": "CNY",
+      "price_display": "",
+      "section": "新疆美味烧烤",
+      "ocr_confidence": 0.99,
+      "en_printed": "",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "dà suàn",
+        "en": "Grilled Whole Garlic Cloves",
+        "description": "Whole unpeeled garlic cloves roasted in their skins until soft and sweet. Squeeze out the paste inside — mellow and nutty, nothing like raw garlic's bite.",
+        "ingredients": [
+          "garlic",
+          "oil",
+          "salt"
+        ],
+        "category": "skewer",
+        "spice_level": 0,
+        "vegetarian": true,
+        "allergens": [],
+        "price_comment": "No price printed for this item on the menu.",
+        "confidence": 0.95,
+        "reason": ""
+      }
+    },
+    {
+      "id": 26,
+      "cn": "火腿肠",
+      "price_raw": null,
+      "price_value": null,
+      "currency": "CNY",
+      "price_display": "",
+      "section": "新疆美味烧烤",
+      "ocr_confidence": 0.988,
+      "en_printed": "",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "huǒ tuǐ cháng",
+        "en": "Grilled Ham Sausage",
+        "description": "A Chinese-style canned ham sausage scored in a burst pattern and grilled until the casing snaps and edges brown. Salty-sweet, smoky and nostalgic — simple comfort on a stick.",
+        "ingredients": [
+          "ham sausage",
+          "oil"
+        ],
+        "category": "skewer",
+        "spice_level": 0,
+        "vegetarian": false,
+        "allergens": [],
+        "price_comment": "No price printed for this item on the menu.",
+        "confidence": 0.95,
+        "reason": ""
+      }
+    },
+    {
+      "id": 27,
+      "cn": "鸡翅",
+      "price_raw": null,
+      "price_value": null,
+      "currency": "CNY",
+      "price_display": "",
+      "section": "新疆美味烧烤",
+      "ocr_confidence": 0.992,
+      "en_printed": "",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "jī chì",
+        "en": "Grilled Chicken Wings",
+        "description": "Whole chicken wings grilled over charcoal and dusted with cumin, chili and salt. Crisp, charred skin over juicy meat — the most universally loved item on any Chinese BBQ menu.",
+        "ingredients": [
+          "chicken wings",
+          "cumin",
+          "chili",
+          "salt"
+        ],
+        "category": "skewer",
+        "spice_level": 1,
+        "vegetarian": false,
+        "allergens": [],
+        "price_comment": "No price printed for this item on the menu.",
+        "confidence": 0.95,
+        "reason": ""
+      }
+    },
+    {
+      "id": 28,
+      "cn": "笋蒿",
+      "price_raw": null,
+      "price_value": null,
+      "currency": "CNY",
+      "price_display": "",
+      "section": "新疆美味烧烤",
+      "ocr_confidence": 0.556,
+      "en_printed": "",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "tóng hāo",
+        "en": "Grilled Crown Daisy Greens",
+        "description": "Tender leafy crown daisy (tong hao) greens skewered and grilled for just seconds until wilted. They carry a distinctive herbal, chrysanthemum-like aroma with a mild, grassy taste. (OCR read 笋蒿, likely a slip for 茼蒿.)",
+        "ingredients": [
+          "crown daisy greens",
+          "oil",
+          "salt"
+        ],
+        "category": "skewer",
+        "spice_level": 0,
+        "vegetarian": true,
+        "allergens": [],
+        "price_comment": "No price printed for this item on the menu.",
+        "confidence": 0.5,
+        "reason": ""
+      }
+    },
+    {
+      "id": 29,
+      "cn": "茄子",
+      "price_raw": null,
+      "price_value": null,
+      "currency": "CNY",
+      "price_display": "",
+      "section": "新疆美味烧烤",
+      "ocr_confidence": 0.87,
+      "en_printed": "",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "qié zi",
+        "en": "Grilled Whole Eggplant with Garlic",
+        "description": "A whole eggplant roasted until it collapses, then split open and topped with a sizzling mix of minced garlic, chili and oil. Creamy, smoky and garlicky — scoop it straight out of the skin.",
+        "ingredients": [
+          "eggplant",
+          "garlic",
+          "chili",
+          "scallion"
+        ],
+        "category": "skewer",
+        "spice_level": 1,
+        "vegetarian": true,
+        "allergens": [],
+        "price_comment": "No price printed for this item on the menu.",
+        "confidence": 0.95,
+        "reason": ""
+      }
+    },
+    {
+      "id": 30,
+      "cn": "辣椒",
+      "price_raw": null,
+      "price_value": null,
+      "currency": "CNY",
+      "price_display": "",
+      "section": "新疆美味烧烤",
+      "ocr_confidence": 0.578,
+      "en_printed": "",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "là jiāo",
+        "en": "Grilled Chili Peppers",
+        "description": "Whole green (or red) chili peppers blistered over charcoal until the skin chars and the flesh softens. Smoky, sweet and properly hot — for chili lovers only.",
+        "ingredients": [
+          "green chili peppers",
+          "oil",
+          "salt"
+        ],
+        "category": "skewer",
+        "spice_level": 3,
+        "vegetarian": true,
+        "allergens": [],
+        "price_comment": "No price printed for this item on the menu.",
+        "confidence": 0.95,
+        "reason": ""
+      }
+    }
+  ],
+  "sections": [
+    "新疆美味烧烤",
+    "新疆美味烧烤"
+  ],
+  "vector": [],
+  "boxes": [],
+  "dropped": [],
+  "warnings": [
+    "No prices found; items will be returned without price data."
+  ],
+  "metrics": {
+    "extractor": "ocr",
+    "ocr_boxes": 33,
+    "candidates": 30,
+    "ocr_ms": 17227.7,
+    "layout_ms": 13.8,
+    "upscale": 1.0,
+    "llm_ms": 670740.8,
+    "tokens": {
+      "prompt_tokens": 1503,
+      "completion_tokens": 9197,
+      "total_tokens": 10700
+    },
+    "items_returned": 30,
+    "items_dropped": 0,
+    "total_ms": 687982.3
+  }
+}

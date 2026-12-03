@@ -1,0 +1,414 @@
+{
+  "source": "test6.jpg",
+  "image_size": [
+    1280,
+    2128
+  ],
+  "extractor": "vision",
+  "ocr_engine": "",
+  "llm_model": "glm-4.5v",
+  "items": [
+    {
+      "id": 1,
+      "cn": "生烫云南米线(骨汤)",
+      "price_raw": "12元",
+      "price_value": 12.0,
+      "currency": "CNY",
+      "price_display": "¥12",
+      "section": null,
+      "ocr_confidence": 0.0,
+      "en_printed": "Blanched Yunnan Rice Noodles (Bone Broth)",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "shēng tàng yún nán mǐ xiàn (gǔ tāng)",
+        "en": "Bone Broth Yunnan Rice Noodles",
+        "description": "Thin white rice noodles blanched in a rich, slow-simmered bone broth soup base. This is a classic Yunnan-style preparation where the noodles are quickly cooked in flavorful stock.",
+        "ingredients": [
+          "rice noodles",
+          "bone broth",
+          "scallions"
+        ],
+        "category": "noodle",
+        "spice_level": 0,
+        "vegetarian": false,
+        "allergens": [
+          "gluten",
+          "soy"
+        ],
+        "price_comment": "12 CNY - tied for cheapest (4 at this price) of the 4 noodles here (median 12 CNY).",
+        "confidence": 1.0,
+        "reason": ""
+      }
+    },
+    {
+      "id": 2,
+      "cn": "生烫云南米线(番茄)",
+      "price_raw": "12元",
+      "price_value": 12.0,
+      "currency": "CNY",
+      "price_display": "¥12",
+      "section": null,
+      "ocr_confidence": 0.0,
+      "en_printed": "Blanched Yunnan Rice Noodles (Tomato)",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "shēng tàng yún nán mǐ xiàn (fān qié)",
+        "en": "Tomato Yunnan Rice Noodles",
+        "description": "Rice noodles served in a savory-sweet tomato-based broth made from fresh tomatoes stewed until soft. The soup has a vibrant red color and mild acidity.",
+        "ingredients": [
+          "rice noodles",
+          "tomatoes",
+          "broth"
+        ],
+        "category": "noodle",
+        "spice_level": 0,
+        "vegetarian": false,
+        "allergens": [
+          "gluten",
+          "soy"
+        ],
+        "price_comment": "12 CNY - tied for cheapest (4 at this price) of the 4 noodles here (median 12 CNY).",
+        "confidence": 1.0,
+        "reason": ""
+      }
+    },
+    {
+      "id": 3,
+      "cn": "生烫云南米线(酸汤)",
+      "price_raw": "12元",
+      "price_value": 12.0,
+      "currency": "CNY",
+      "price_display": "¥12",
+      "section": null,
+      "ocr_confidence": 0.0,
+      "en_printed": "Blanched Yunnan Rice Noodles (Sour Soup)",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "shēng tàng yún nán mǐ xiàn (suān tāng)",
+        "en": "Sour Soup Yunnan Rice Noodles",
+        "description": "Rice noodles in a tangy, appetizing sour broth typically fermented with pickled vegetables or tomatoes. The flavor profile is bright, acidic, and refreshing.",
+        "ingredients": [
+          "rice noodles",
+          "fermented sour broth",
+          "pickled vegetables"
+        ],
+        "category": "noodle",
+        "spice_level": 1,
+        "vegetarian": false,
+        "allergens": [
+          "gluten",
+          "soy"
+        ],
+        "price_comment": "12 CNY - tied for cheapest (4 at this price) of the 4 noodles here (median 12 CNY).",
+        "confidence": 1.0,
+        "reason": ""
+      }
+    },
+    {
+      "id": 4,
+      "cn": "生烫云南米线(麻辣)",
+      "price_raw": "12元",
+      "price_value": 12.0,
+      "currency": "CNY",
+      "price_display": "¥12",
+      "section": null,
+      "ocr_confidence": 0.0,
+      "en_printed": "Blanched Yunnan Rice Noodles (Spicy Mala)",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "shēng tàng yún nán mǐ xiàn (má là)",
+        "en": "Spicy Mala Yunnan Rice Noodles",
+        "description": "Rice noodles in a bold, numbing-spicy broth made with Sichuan peppercorns and chili oil. The 'mala' flavor creates a tingling sensation on the tongue followed by heat.",
+        "ingredients": [
+          "rice noodles",
+          "Sichuan peppercorn",
+          "chili oil",
+          "broth"
+        ],
+        "category": "noodle",
+        "spice_level": 3,
+        "vegetarian": false,
+        "allergens": [
+          "gluten",
+          "soy",
+          "sesame"
+        ],
+        "price_comment": "12 CNY - tied for cheapest (4 at this price) of the 4 noodles here (median 12 CNY).",
+        "confidence": 1.0,
+        "reason": ""
+      }
+    },
+    {
+      "id": 5,
+      "cn": "鲜切嫩牛肉",
+      "price_raw": "12元/份",
+      "price_value": 12.0,
+      "currency": "CNY",
+      "price_display": "¥12",
+      "section": "加菜",
+      "ocr_confidence": 0.0,
+      "en_printed": "Freshly Cut Tender Beef",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "xiān qiē nèn niú ròu",
+        "en": "Freshly Sliced Tender Beef",
+        "description": "Thinly hand-sliced fresh beef from tender cuts, meant to be quickly blanched in hot broth or grilled. The meat remains juicy and soft with minimal cooking time.",
+        "ingredients": [
+          "fresh beef"
+        ],
+        "category": "meat",
+        "spice_level": 0,
+        "vegetarian": false,
+        "allergens": [],
+        "price_comment": "12 CNY - 3.5 CNY above the median of the 6 meats here (8.5 CNY).",
+        "confidence": 1.0,
+        "reason": ""
+      }
+    },
+    {
+      "id": 6,
+      "cn": "潮汕牛肉丸",
+      "price_raw": "8元/5个",
+      "price_value": 8.0,
+      "currency": "CNY",
+      "price_display": "¥8",
+      "section": "加菜",
+      "ocr_confidence": 0.0,
+      "en_printed": "Chaoshan Style Beef Meatballs",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "cháo shàn niú ròu wán",
+        "en": "Chaoshan Hand-Beaten Beef Meatballs",
+        "description": "Famous meatballs from the Chaoshan region made by repeatedly beating beef paste until extremely elastic. They have a bouncy, springy texture and intense beef flavor.",
+        "ingredients": [
+          "beef",
+          "salt",
+          "starch"
+        ],
+        "category": "meat",
+        "spice_level": 0,
+        "vegetarian": false,
+        "allergens": [],
+        "price_comment": "8 CNY - about the typical price of the 6 meats here (median 8.5 CNY).",
+        "confidence": 1.0,
+        "reason": ""
+      }
+    },
+    {
+      "id": 7,
+      "cn": "鸡腿肉片",
+      "price_raw": "6元/份",
+      "price_value": 6.0,
+      "currency": "CNY",
+      "price_display": "¥6",
+      "section": "加菜",
+      "ocr_confidence": 0.0,
+      "en_printed": "Chicken Leg Slices",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "jī tuǐ ròu piàn",
+        "en": "Sliced Chicken Thigh",
+        "description": "Thinly sliced dark meat from chicken legs, which is more flavorful and juicier than breast meat. Quick-cooking slices ideal for adding to soups.",
+        "ingredients": [
+          "chicken thigh"
+        ],
+        "category": "meat",
+        "spice_level": 0,
+        "vegetarian": false,
+        "allergens": [],
+        "price_comment": "6 CNY - the cheapest of the 6 meats here (median 8.5 CNY).",
+        "confidence": 1.0,
+        "reason": ""
+      }
+    },
+    {
+      "id": 8,
+      "cn": "鲜杂菌拼盘",
+      "price_raw": "5元/份",
+      "price_value": 5.0,
+      "currency": "CNY",
+      "price_display": "¥5",
+      "section": "加菜",
+      "ocr_confidence": 0.0,
+      "en_printed": "Fresh Assorted Mushroom Platter",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "xiānzá jūn pīn pán",
+        "en": "Assorted Fresh Mushroom Platter",
+        "description": "A mixed platter of various fresh mushrooms such as enoki, oyster, shiitake, and wood ear. Earthy and umami-rich, perfect for absorbing broth flavors when cooked.",
+        "ingredients": [
+          "assorted fresh mushrooms"
+        ],
+        "category": "vegetable",
+        "spice_level": 0,
+        "vegetarian": true,
+        "allergens": [],
+        "price_comment": "5 CNY - 4 CNY below the median of the 13 priced dishes here (9 CNY).",
+        "confidence": 1.0,
+        "reason": ""
+      }
+    },
+    {
+      "id": 9,
+      "cn": "油豆腐",
+      "price_raw": "2元/份",
+      "price_value": 2.0,
+      "currency": "CNY",
+      "price_display": "¥2",
+      "section": "加菜",
+      "ocr_confidence": 0.0,
+      "en_printed": "Oil Tofu",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "yóu dòu fu",
+        "en": "Fried Tofu Puffs",
+        "description": "Golden deep-fried tofu cubes with a crispy exterior and spongy, honeycomb-like interior that soaks up soup beautifully. Mild-tasting and versatile.",
+        "ingredients": [
+          "tofu",
+          "oil"
+        ],
+        "category": "tofu",
+        "spice_level": 0,
+        "vegetarian": true,
+        "allergens": [
+          "soy",
+          "gluten"
+        ],
+        "price_comment": "2 CNY - the cheapest of the 13 priced dishes here (median 9 CNY).",
+        "confidence": 1.0,
+        "reason": ""
+      }
+    },
+    {
+      "id": 10,
+      "cn": "鲜切吊龙",
+      "price_raw": "16元/份",
+      "price_value": 16.0,
+      "currency": "CNY",
+      "price_display": "¥16",
+      "section": "加菜",
+      "ocr_confidence": 0.0,
+      "en_printed": "Freshly Cut Beef Loin (Diaolong)",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "xiān qiē diào lóng",
+        "en": "Freshly Sliced Beef Hanging Tender (Diaolong)",
+        "description": "Premium beef slice from the diaphragm muscle plate, highly prized in Chinese hot pot for its combination of leanness and tenderness with fine marbling.",
+        "ingredients": [
+          "beef loin/diaolong cut"
+        ],
+        "category": "meat",
+        "spice_level": 0,
+        "vegetarian": false,
+        "allergens": [],
+        "price_comment": "16 CNY - the most expensive of the 6 meats here (median 8.5 CNY).",
+        "confidence": 1.0,
+        "reason": ""
+      }
+    },
+    {
+      "id": 11,
+      "cn": "肥牛卷",
+      "price_raw": "9元/份",
+      "price_value": 9.0,
+      "currency": "CNY",
+      "price_display": "¥9",
+      "section": "加菜",
+      "ocr_confidence": 0.0,
+      "en_printed": "Fatty Beef Rolls",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "féi niú juǎn",
+        "en": "Marbled Beef Rolls / Fatty Beef Slices",
+        "description": "Thinly rolled slices of well-marbled beef fat and meat, frozen and sliced machine-thin. When cooked briefly, the fat renders into the broth creating richness.",
+        "ingredients": [
+          "marbled beef"
+        ],
+        "category": "meat",
+        "spice_level": 0,
+        "vegetarian": false,
+        "allergens": [],
+        "price_comment": "9 CNY - about the typical price of the 6 meats here (median 8.5 CNY).",
+        "confidence": 1.0,
+        "reason": ""
+      }
+    },
+    {
+      "id": 12,
+      "cn": "鲜切猪梅花肉",
+      "price_raw": "7元/份",
+      "price_value": 7.0,
+      "currency": "CNY",
+      "price_display": "¥7",
+      "section": "加菜",
+      "ocr_confidence": 0.0,
+      "en_printed": "Freshly Cut Pork Shoulder Blade Meat",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "xiān qiē zhū méi huā ròu",
+        "en": "Freshly Sliced Pork Shoulder Butt (Pork Collar)",
+        "description": "Thinly sliced pork from the shoulder blade area, featuring beautiful white fat marbling resembling plum blossoms. It stays tender and moist after quick cooking.",
+        "ingredients": [
+          "pork shoulder"
+        ],
+        "category": "meat",
+        "spice_level": 0,
+        "vegetarian": false,
+        "allergens": [],
+        "price_comment": "7 CNY - 1.5 CNY below the median of the 6 meats here (8.5 CNY).",
+        "confidence": 1.0,
+        "reason": ""
+      }
+    },
+    {
+      "id": 13,
+      "cn": "鲜蔬拼盘",
+      "price_raw": "4元/份",
+      "price_value": 4.0,
+      "currency": "CNY",
+      "price_display": "¥4",
+      "section": "加菜",
+      "ocr_confidence": 0.0,
+      "en_printed": "Fresh Vegetable Platter",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "xiān shū pīn pán",
+        "en": "Fresh Vegetable Platter",
+        "description": "A selection of fresh leafy greens and vegetables such as lettuce, cabbage, spinach, or chrysanthemum greens, meant to be blanched in the hot broth.",
+        "ingredients": [
+          "fresh mixed vegetables"
+        ],
+        "category": "vegetable",
+        "spice_level": 0,
+        "vegetarian": true,
+        "allergens": [],
+        "price_comment": "4 CNY - 5 CNY below the median of the 13 priced dishes here (9 CNY).",
+        "confidence": 1.0,
+        "reason": ""
+      }
+    }
+  ],
+  "sections": [
+    "加菜"
+  ],
+  "vector": [],
+  "boxes": [],
+  "dropped": [],
+  "warnings": [],
+  "metrics": {
+    "extractor": "vision",
+    "explain": true,
+    "encode_ms": 46.3,
+    "image_kb": 344.5,
+    "tokens": {
+      "prompt_tokens": 3978,
+      "completion_tokens": 4607,
+      "total_tokens": 8585,
+      "reasoning_tokens": 2171
+    },
+    "vision_ms": 37868.3,
+    "items_returned": 13,
+    "items_dropped": 0,
+    "total_ms": 37914.7
+  }
+}

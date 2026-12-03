@@ -1,0 +1,65 @@
+{
+  "source": "test3.jpg",
+  "image_size": [
+    1080,
+    2340
+  ],
+  "extractor": "vision",
+  "ocr_engine": "",
+  "llm_model": "glm-4.5v",
+  "items": [
+    {
+      "id": 1,
+      "cn": "超浓水牛奶双皮奶",
+      "price_raw": "¥7.65",
+      "price_value": 7.65,
+      "currency": "CNY",
+      "price_display": "¥7.65",
+      "section": null,
+      "ocr_confidence": 0.0,
+      "en_printed": "Extra Creamy Buffalo Milk Double-skin Milk Custard",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "chāo nóng shuǐ niú nǎi shuāng pí nǎi",
+        "en": "Extra Creamy Buffalo Milk Double-Skin Custard",
+        "description": "A traditional Cantonese steamed milk dessert made from rich buffalo milk, egg whites, and sugar. It features two distinct layers: a thick, golden 'skin' that forms on top during cooling, and a smooth, silky white custard underneath. The texture is exceptionally creamy, velvety, and rich with a delicate sweet flavor.",
+        "ingredients": [
+          "buffalo milk",
+          "sugar",
+          "egg whites"
+        ],
+        "category": "dessert",
+        "spice_level": 0,
+        "vegetarian": false,
+        "allergens": [
+          "dairy",
+          "egg"
+        ],
+        "price_comment": "7.65 CNY - the only priced item on this menu.",
+        "confidence": 1.0,
+        "reason": ""
+      }
+    }
+  ],
+  "sections": [],
+  "vector": [],
+  "boxes": [],
+  "dropped": [],
+  "warnings": [],
+  "metrics": {
+    "extractor": "vision",
+    "explain": true,
+    "encode_ms": 22.6,
+    "image_kb": 120.9,
+    "tokens": {
+      "prompt_tokens": 3994,
+      "completion_tokens": 1361,
+      "total_tokens": 5355,
+      "reasoning_tokens": 1134
+    },
+    "vision_ms": 18673.1,
+    "items_returned": 1,
+    "items_dropped": 0,
+    "total_ms": 18695.7
+  }
+}

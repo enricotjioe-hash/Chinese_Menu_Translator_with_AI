@@ -1,0 +1,80 @@
+{
+ "restaurant": "Sample · Milk Bus, delivery app (牛奶巴士)",
+ "result": {
+  "source": "test3.jpg",
+  "image_size": [
+   1080,
+   2340
+  ],
+  "extractor": "vision",
+  "ocr_engine": "",
+  "llm_model": "glm-4.5v",
+  "items": [
+   {
+    "id": 1,
+    "cn": "超浓水牛奶双皮奶",
+    "price_raw": "7.65元",
+    "price_value": 7.65,
+    "currency": "CNY",
+    "price_display": "¥7.65",
+    "section": null,
+    "ocr_confidence": 0.0,
+    "en_printed": "Extra Creamy Buffalo Milk Double-skin Milk Custard",
+    "dish": {
+     "is_dish": true,
+     "pinyin": "chāo nóng shuǐ niú nǎi shuāng pí nǎi",
+     "en": "Extra Creamy Buffalo Milk Double-Skin Milk Custard",
+     "description": "A traditional Cantonese steamed milk pudding made from rich buffalo milk, egg whites, and sugar. It forms two distinct layers: a thick, velvety 'skin' on top created during the cooling process, and a smooth, silky custard underneath. Served chilled, it has an intensely creamy, sweet, and delicate texture.",
+     "ingredients": [
+      "buffalo milk",
+      "egg whites",
+      "sugar"
+     ],
+     "category": "dessert",
+     "spice_level": 0,
+     "vegetarian": false,
+     "allergens": [
+      "dairy",
+      "egg"
+     ],
+     "price_comment": "7.65 CNY - the only priced item on this menu.",
+     "confidence": 1.0,
+     "reason": "",
+     "checks": [],
+     "ai_guess": [
+      "some allergens",
+      "ingredients"
+     ]
+    }
+   }
+  ],
+  "sections": [],
+  "vector": [],
+  "boxes": [],
+  "dropped": [],
+  "notes": [],
+  "warnings": [],
+  "metrics": {
+   "extractor": "vision",
+   "explain": true,
+   "encode_ms": 24.8,
+   "image_kb": 120.9,
+   "tokens": {
+    "prompt_tokens": 4104,
+    "completion_tokens": 1280,
+    "total_tokens": 5384,
+    "reasoning_tokens": 1018
+   },
+   "fact_check": {
+    "dishes_checked": 1,
+    "corrections": 0,
+    "confirmed": 1,
+    "guesses": 2
+   },
+   "vision_ms": 22763.3,
+   "items_returned": 1,
+   "items_dropped": 0,
+   "total_ms": 22788.0
+  }
+ }
+}

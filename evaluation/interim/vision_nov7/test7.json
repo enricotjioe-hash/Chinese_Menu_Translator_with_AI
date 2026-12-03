@@ -1,0 +1,340 @@
+{
+  "source": "test7.jpg",
+  "image_size": [
+    1214,
+    2400
+  ],
+  "extractor": "vision",
+  "ocr_engine": "",
+  "llm_model": "glm-4.5v",
+  "items": [
+    {
+      "id": 1,
+      "cn": "潮式牛肉粉丝汤",
+      "price_raw": "18元",
+      "price_value": 18.0,
+      "currency": "CNY",
+      "price_display": "¥18",
+      "section": null,
+      "ocr_confidence": 0.0,
+      "en_printed": "Chaoshan-Style Beef Vermicelli Soup",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "Cháo shì niú ròu fěn sī tāng",
+        "en": "Chaoshan-style Beef Vermicelli Soup",
+        "description": "A clear, savory soup from the Chaoshan region featuring tender slices of beef and thin rice vermicelli noodles in a light beef broth.",
+        "ingredients": [
+          "beef",
+          "rice vermicelli",
+          "beef broth",
+          "scallions"
+        ],
+        "category": "noodle soup",
+        "spice_level": 0,
+        "vegetarian": false,
+        "allergens": [],
+        "price_comment": "18 CNY - 1.5 CNY above the median of the 8 noodle soups here (16.5 CNY).",
+        "confidence": 0.99,
+        "reason": ""
+      }
+    },
+    {
+      "id": 2,
+      "cn": "潮式牛肉丸粿条",
+      "price_raw": "15元",
+      "price_value": 15.0,
+      "currency": "CNY",
+      "price_display": "¥15",
+      "section": null,
+      "ocr_confidence": 0.0,
+      "en_printed": "Chaozhou-style Beef Ball Kuay Teow / Rice Noodles",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "Cháo shì niú ròu wán guǒ tiáo",
+        "en": "Chaozhou-style Beef Ball Flat Rice Noodles",
+        "description": "Wide flat rice noodles (kway teow) served with bouncy handmade beef balls in a clear, flavorful broth characteristic of Chaozhou cuisine.",
+        "ingredients": [
+          "beef balls",
+          "flat rice noodles",
+          "broth",
+          "scallions"
+        ],
+        "category": "noodle soup",
+        "spice_level": 0,
+        "vegetarian": false,
+        "allergens": [],
+        "price_comment": "15 CNY - tied for cheapest (4 at this price) of the 8 noodle soups here (median 16.5 CNY).",
+        "confidence": 0.99,
+        "reason": ""
+      }
+    },
+    {
+      "id": 3,
+      "cn": "潮式瘦肉粿条",
+      "price_raw": "15元",
+      "price_value": 15.0,
+      "currency": "CNY",
+      "price_display": "¥15",
+      "section": null,
+      "ocr_confidence": 0.0,
+      "en_printed": "Chaozhou-Style Lean Meat Rice Noodles",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "Cháo shì shòu ròu guǒ tiáo",
+        "en": "Chaozhou-style Lean Beef Flat Rice Noodles",
+        "description": "Flat rice noodles topped with thinly sliced lean beef in a clean, savory soup base from the Chaozhou culinary tradition.",
+        "ingredients": [
+          "lean beef",
+          "flat rice noodles",
+          "broth"
+        ],
+        "category": "noodle soup",
+        "spice_level": 0,
+        "vegetarian": false,
+        "allergens": [],
+        "price_comment": "15 CNY - tied for cheapest (4 at this price) of the 8 noodle soups here (median 16.5 CNY).",
+        "confidence": 0.99,
+        "reason": ""
+      }
+    },
+    {
+      "id": 4,
+      "cn": "潮式牛肉粿条",
+      "price_raw": "18元",
+      "price_value": 18.0,
+      "currency": "CNY",
+      "price_display": "¥18",
+      "section": null,
+      "ocr_confidence": 0.0,
+      "en_printed": "Chaozhou-style Beef Kuay Teow / Rice Noodles",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "Cháo shì niú ròu guǒ tiáo",
+        "en": "Chaozhou-style Beef Flat Rice Noodles",
+        "description": "A hearty bowl of wide flat rice noodles with generous portions of beef slices in a rich, aromatic beef broth.",
+        "ingredients": [
+          "beef",
+          "flat rice noodles",
+          "beef broth"
+        ],
+        "category": "noodle soup",
+        "spice_level": 0,
+        "vegetarian": false,
+        "allergens": [],
+        "price_comment": "18 CNY - 1.5 CNY above the median of the 8 noodle soups here (16.5 CNY).",
+        "confidence": 0.99,
+        "reason": ""
+      }
+    },
+    {
+      "id": 5,
+      "cn": "潮式牛肉牛丸粿条",
+      "price_raw": "22元",
+      "price_value": 22.0,
+      "currency": "CNY",
+      "price_display": "¥22",
+      "section": null,
+      "ocr_confidence": 0.0,
+      "en_printed": "Chaozhou-style Beef and Beef Ball Kuay Teow / Rice Noodles",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "Cháo shì niú ròu niú wán guǒ tiáo",
+        "en": "Chaozhou-style Beef and Beef Ball Flat Rice Noodles",
+        "description": "A combination dish featuring both sliced beef and chewy handmade beef balls served over flat rice noodles in traditional Chaozhou soup.",
+        "ingredients": [
+          "beef",
+          "beef balls",
+          "flat rice noodles",
+          "broth"
+        ],
+        "category": "noodle soup",
+        "spice_level": 0,
+        "vegetarian": false,
+        "allergens": [],
+        "price_comment": "22 CNY - the most expensive of the 8 noodle soups here (median 16.5 CNY).",
+        "confidence": 0.99,
+        "reason": ""
+      }
+    },
+    {
+      "id": 6,
+      "cn": "原味酸辣粉",
+      "price_raw": "15元",
+      "price_value": 15.0,
+      "currency": "CNY",
+      "price_display": "¥15",
+      "section": null,
+      "ocr_confidence": 0.0,
+      "en_printed": "Original Hot and Sour Sweet Potato Vermicelli",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "Yuán wèi suān là fěn",
+        "en": "Original Hot and Sour Sweet Potato Glass Noodles",
+        "description": "Thin translucent sweet potato noodles in a tangy, spicy, and slightly numbing broth with vinegar and chili oil, garnished with peanuts and pickled vegetables.",
+        "ingredients": [
+          "sweet potato vermicelli",
+          "vinegar",
+          "chili oil",
+          "Sichuan peppercorns",
+          "peanuts",
+          "pickled mustard greens"
+        ],
+        "category": "noodle soup",
+        "spice_level": 2,
+        "vegetarian": null,
+        "allergens": [
+          "peanut",
+          "sesame"
+        ],
+        "price_comment": "15 CNY - tied for cheapest (4 at this price) of the 8 noodle soups here (median 16.5 CNY).",
+        "confidence": 0.97,
+        "reason": ""
+      }
+    },
+    {
+      "id": 7,
+      "cn": "牛肉酸辣粉",
+      "price_raw": "18元",
+      "price_value": 18.0,
+      "currency": "CNY",
+      "price_display": "¥18",
+      "section": null,
+      "ocr_confidence": 0.0,
+      "en_printed": "Hot and Sour Sweet Potato Vermicelli with Beef",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "Niú ròu suān là fěn",
+        "en": "Hot and Sour Sweet Potato Noodles with Beef",
+        "description": "Spicy and sour sweet potato glass noodles topped with tender beef slices in a vibrant red broth seasoned with chili and black vinegar.",
+        "ingredients": [
+          "beef",
+          "sweet potato vermicelli",
+          "chili oil",
+          "vinegar",
+          "peanuts"
+        ],
+        "category": "noodle soup",
+        "spice_level": 2,
+        "vegetarian": false,
+        "allergens": [
+          "peanut",
+          "sesame"
+        ],
+        "price_comment": "18 CNY - 1.5 CNY above the median of the 8 noodle soups here (16.5 CNY).",
+        "confidence": 0.99,
+        "reason": ""
+      }
+    },
+    {
+      "id": 8,
+      "cn": "牛肉丸酸辣粉",
+      "price_raw": "15元",
+      "price_value": 15.0,
+      "currency": "CNY",
+      "price_display": "¥15",
+      "section": null,
+      "ocr_confidence": 0.0,
+      "en_printed": "Hot and Sour Rice Noodles with Beef Balls",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "Niú ròu wán suān là fěn",
+        "en": "Hot and Sour Noodles with Beef Balls",
+        "description": "Tangy and spicy noodles served with chewy beef balls in a hot and sour flavored soup base with chili and vinegar.",
+        "ingredients": [
+          "beef balls",
+          "noodles",
+          "chili",
+          "vinegar"
+        ],
+        "category": "noodle soup",
+        "spice_level": 2,
+        "vegetarian": false,
+        "allergens": [],
+        "price_comment": "15 CNY - tied for cheapest (4 at this price) of the 8 noodle soups here (median 16.5 CNY).",
+        "confidence": 0.97,
+        "reason": ""
+      }
+    },
+    {
+      "id": 9,
+      "cn": "鲜牛肉牛骨汤（无粉）",
+      "price_raw": "15元",
+      "price_value": 15.0,
+      "currency": "CNY",
+      "price_display": "¥15",
+      "section": null,
+      "ocr_confidence": 0.0,
+      "en_printed": "Fresh Beef and Ox Bone Soup(NO Noodles)",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "Xiān niú ròu niú gǔ tāng (wú fěn)",
+        "en": "Fresh Beef and Ox Bone Soup (No Noodles)",
+        "description": "A rich, nourishing clear soup simmered from fresh beef and ox bones, served without noodles—ideal as a starter or light meal.",
+        "ingredients": [
+          "fresh beef",
+          "ox bones",
+          "broth",
+          "ginger",
+          "scallions"
+        ],
+        "category": "soup",
+        "spice_level": 0,
+        "vegetarian": false,
+        "allergens": [],
+        "price_comment": "15 CNY - about the typical price of the 10 priced dishes here (median 15 CNY).",
+        "confidence": 0.99,
+        "reason": ""
+      }
+    },
+    {
+      "id": 10,
+      "cn": "牛肉丸牛骨汤（无粉）",
+      "price_raw": "12元",
+      "price_value": 12.0,
+      "currency": "CNY",
+      "price_display": "¥12",
+      "section": null,
+      "ocr_confidence": 0.0,
+      "en_printed": "Beef Ball Bone Soup(NO Noodles)",
+      "dish": {
+        "is_dish": true,
+        "pinyin": "Niú ròu wán niú gǔ tāng (wú fěn)",
+        "en": "Beef Ball and Bone Soup (No Noodles)",
+        "description": "A comforting bone broth soup featuring handmade beef balls, served plain without any noodles or starch base.",
+        "ingredients": [
+          "beef balls",
+          "beef bones",
+          "broth"
+        ],
+        "category": "soup",
+        "spice_level": 0,
+        "vegetarian": false,
+        "allergens": [],
+        "price_comment": "12 CNY - the cheapest of the 10 priced dishes here (median 15 CNY).",
+        "confidence": 0.99,
+        "reason": ""
+      }
+    }
+  ],
+  "sections": [],
+  "vector": [],
+  "boxes": [],
+  "dropped": [],
+  "warnings": [],
+  "metrics": {
+    "extractor": "vision",
+    "explain": true,
+    "encode_ms": 63.4,
+    "image_kb": 486.7,
+    "tokens": {
+      "prompt_tokens": 4330,
+      "completion_tokens": 5241,
+      "total_tokens": 9571,
+      "reasoning_tokens": 3183
+    },
+    "vision_ms": 43440.2,
+    "items_returned": 10,
+    "items_dropped": 0,
+    "total_ms": 43503.6
+  }
+}

@@ -122,6 +122,9 @@ class Settings:
     # 23-dish board measured 90 s for one call, so 90 s would abort mid-scan.
     # This is a read timeout (no bytes received), not a total budget.
     llm_timeout: float = 300.0
+    # Silence budget for the text model on the OCR path before it gives up and
+    # the pipeline switches to the Vision reader.
+    ocr_llm_timeout: float = 120.0
     llm_batch_size: int = 40
     llm_temperature: float = 0.2
     # Free tiers answer 429 ("model overloaded") routinely, so retries matter
@@ -190,6 +193,7 @@ class Settings:
             llm_api_key=os.getenv("MENU_LLM_API_KEY", os.getenv("OPENAI_API_KEY", "")),
             llm_model=os.getenv("MENU_LLM_MODEL", defaults.llm_model),
             llm_timeout=_env_float("MENU_LLM_TIMEOUT", defaults.llm_timeout),
+            ocr_llm_timeout=_env_float("MENU_OCR_LLM_TIMEOUT", defaults.ocr_llm_timeout),
             llm_batch_size=_env_int("MENU_LLM_BATCH", defaults.llm_batch_size),
             llm_max_retries=_env_int("MENU_LLM_RETRIES", defaults.llm_max_retries),
             llm_retry_backoff=_env_float("MENU_LLM_BACKOFF", defaults.llm_retry_backoff),

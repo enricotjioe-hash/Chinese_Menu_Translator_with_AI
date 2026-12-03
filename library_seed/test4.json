@@ -1,0 +1,917 @@
+{
+ "restaurant": "Sample · Cantonese roast meat (烧味)",
+ "result": {
+  "source": "test4.jpg",
+  "image_size": [
+   1920,
+   1440
+  ],
+  "extractor": "vision",
+  "ocr_engine": "",
+  "llm_model": "glm-4.5v",
+  "items": [
+   {
+    "id": 1,
+    "cn": "红油牛腱子饭",
+    "price_raw": "28元/份",
+    "price_value": 28.0,
+    "currency": "CNY",
+    "price_display": "¥28",
+    "section": "卤味套装",
+    "ocr_confidence": 0.0,
+    "en_printed": "",
+    "dish": {
+     "is_dish": true,
+     "pinyin": "hóng yóu niú jiàn zi fàn",
+     "en": "Rice with Red Oil Beef Tendon",
+     "description": "A rice bowl topped with sliced beef tendon dressed in spicy red chili oil sauce, featuring tender gelatinous texture and numbing heat.",
+     "ingredients": [
+      "beef tendon",
+      "rice",
+      "chili oil",
+      "soy sauce",
+      "Sichuan peppercorns",
+      "garlic"
+     ],
+     "category": "rice bowl",
+     "spice_level": 2,
+     "vegetarian": false,
+     "allergens": [
+      "soy",
+      "gluten"
+     ],
+     "price_comment": "28 CNY - the most expensive of the 8 rice bowls here (median 19.5 CNY).",
+     "confidence": 0.98,
+     "reason": "",
+     "checks": [],
+     "ai_guess": [
+      "some allergens",
+      "ingredients"
+     ]
+    }
+   },
+   {
+    "id": 2,
+    "cn": "卤水猪脚饭",
+    "price_raw": "20元/份",
+    "price_value": 20.0,
+    "currency": "CNY",
+    "price_display": "¥20",
+    "section": "卤味套装",
+    "ocr_confidence": 0.0,
+    "en_printed": "",
+    "dish": {
+     "is_dish": true,
+     "pinyin": "lǔ shuǐ zhū jiǎo fàn",
+     "en": "Rice with Braised Pork Trotters",
+     "description": "Steamed rice served with pork trotters (feet) slow-braised in a dark, aromatic master stock (lu shui) containing soy sauce, star anise, and rock sugar until tender and gelatinous.",
+     "ingredients": [
+      "pork trotters",
+      "rice",
+      "soy sauce",
+      "dark soy sauce",
+      "star anise",
+      "cinnamon",
+      "rock sugar",
+      "ginger",
+      "garlic"
+     ],
+     "category": "rice bowl",
+     "spice_level": 1,
+     "vegetarian": false,
+     "allergens": [
+      "soy"
+     ],
+     "price_comment": "20 CNY - about the typical price of the 8 rice bowls here (median 19.5 CNY).",
+     "confidence": 0.99,
+     "reason": "",
+     "checks": [],
+     "ai_guess": [
+      "spice level",
+      "some allergens",
+      "ingredients"
+     ]
+    }
+   },
+   {
+    "id": 3,
+    "cn": "卤水猪舌饭",
+    "price_raw": "22元/份",
+    "price_value": 22.0,
+    "currency": "CNY",
+    "price_display": "¥22",
+    "section": "卤味套装",
+    "ocr_confidence": 0.0,
+    "en_printed": "",
+    "dish": {
+     "is_dish": true,
+     "pinyin": "lǔ shuǐ zhū shé fàn",
+     "en": "Rice with Braised Pork Tongue",
+     "description": "Rice bowl featuring thinly sliced pork tongue that has been braised in spiced soy broth until tender, offering a smooth yet slightly chewy texture with savory umami flavors.",
+     "ingredients": [
+      "pork tongue",
+      "rice",
+      "soy sauce",
+      "Shaoxing wine",
+      "star anise",
+      "clove",
+      "fennel seed"
+     ],
+     "category": "rice bowl",
+     "spice_level": 1,
+     "vegetarian": false,
+     "allergens": [
+      "soy",
+      "gluten"
+     ],
+     "price_comment": "22 CNY - 2.5 CNY above the median of the 8 rice bowls here (19.5 CNY).",
+     "confidence": 0.99,
+     "reason": "",
+     "checks": [],
+     "ai_guess": [
+      "spice level",
+      "some allergens",
+      "ingredients"
+     ]
+    }
+   },
+   {
+    "id": 4,
+    "cn": "卤水粉肠饭",
+    "price_raw": "22元/份",
+    "price_value": 22.0,
+    "currency": "CNY",
+    "price_display": "¥22",
+    "section": "卤味套装",
+    "ocr_confidence": 0.0,
+    "en_printed": "",
+    "dish": {
+     "is_dish": true,
+     "pinyin": "lǔ shuǐ fěn cháng fàn",
+     "en": "Rice with Braised Pork Intestines",
+     "description": "Rice served with pork small intestines (known as 'powder intestines' for their starchy interior) braised in dark spiced soy liquid until soft and flavorful.",
+     "ingredients": [
+      "pork small intestine",
+      "rice",
+      "dark soy sauce",
+      "ginger",
+      "scallion",
+      "spices"
+     ],
+     "category": "rice bowl",
+     "spice_level": 1,
+     "vegetarian": false,
+     "allergens": [
+      "soy"
+     ],
+     "price_comment": "22 CNY - 2.5 CNY above the median of the 8 rice bowls here (19.5 CNY).",
+     "confidence": 0.98,
+     "reason": "",
+     "checks": [],
+     "ai_guess": [
+      "spice level",
+      "some allergens",
+      "ingredients"
+     ]
+    }
+   },
+   {
+    "id": 5,
+    "cn": "卤水鸭饭",
+    "price_raw": "19元/份",
+    "price_value": 19.0,
+    "currency": "CNY",
+    "price_display": "¥19",
+    "section": "卤味套装",
+    "ocr_confidence": 0.0,
+    "en_printed": "",
+    "dish": {
+     "is_dish": true,
+     "pinyin": "lǔ shuǐ yā fàn",
+     "en": "Rice with Braised Duck",
+     "description": "A simple rice bowl topped with chopped duck meat that has been braised in a savory, aromatic soy-based broth with traditional Chinese spices.",
+     "ingredients": [
+      "duck meat",
+      "rice",
+      "soy sauce",
+      "star anise",
+      "cinnamon",
+      "rock sugar"
+     ],
+     "category": "rice bowl",
+     "spice_level": 1,
+     "vegetarian": false,
+     "allergens": [
+      "soy"
+     ],
+     "price_comment": "19 CNY - about the typical price of the 8 rice bowls here (median 19.5 CNY).",
+     "confidence": 0.99,
+     "reason": "",
+     "checks": [],
+     "ai_guess": [
+      "spice level",
+      "some allergens",
+      "ingredients"
+     ]
+    }
+   },
+   {
+    "id": 6,
+    "cn": "卤水鸡腿饭",
+    "price_raw": "16元/份",
+    "price_value": 16.0,
+    "currency": "CNY",
+    "price_display": "¥16",
+    "section": "卤味套装",
+    "ocr_confidence": 0.0,
+    "en_printed": "",
+    "dish": {
+     "is_dish": true,
+     "pinyin": "lǔ shuǐ jī tuǐ fàn",
+     "en": "Rice with Braised Chicken Leg",
+     "description": "Steamed rice with a whole chicken leg (thigh and drumstick) braised in master stock until the meat is falling-off-the-bone tender and deeply flavored.",
+     "ingredients": [
+      "chicken leg",
+      "rice",
+      "light soy sauce",
+      "dark soy sauce",
+      "star anise",
+      "ginger",
+      "scallion"
+     ],
+     "category": "rice bowl",
+     "spice_level": 1,
+     "vegetarian": false,
+     "allergens": [
+      "soy"
+     ],
+     "price_comment": "16 CNY - tied for cheapest (3 at this price) of the 8 rice bowls here (median 19.5 CNY).",
+     "confidence": 0.99,
+     "reason": "",
+     "checks": [],
+     "ai_guess": [
+      "spice level",
+      "some allergens",
+      "ingredients"
+     ]
+    }
+   },
+   {
+    "id": 7,
+    "cn": "卤水鸭腿饭",
+    "price_raw": "16元/份",
+    "price_value": 16.0,
+    "currency": "CNY",
+    "price_display": "¥16",
+    "section": "卤味套装",
+    "ocr_confidence": 0.0,
+    "en_printed": "",
+    "dish": {
+     "is_dish": true,
+     "pinyin": "lǔ shuǐ yā tuǐ fàn",
+     "en": "Rice with Braised Duck Leg",
+     "description": "Rice bowl featuring a duck leg quarter braised in spiced soy broth, resulting in dark, savory meat with a rich, gamey flavor profile.",
+     "ingredients": [
+      "duck leg",
+      "rice",
+      "soy sauce",
+      "rock sugar",
+      "star anise",
+      "cinnamon",
+      "fennel"
+     ],
+     "category": "rice bowl",
+     "spice_level": 1,
+     "vegetarian": false,
+     "allergens": [
+      "soy"
+     ],
+     "price_comment": "16 CNY - tied for cheapest (3 at this price) of the 8 rice bowls here (median 19.5 CNY).",
+     "confidence": 0.99,
+     "reason": "",
+     "checks": [],
+     "ai_guess": [
+      "spice level",
+      "some allergens",
+      "ingredients"
+     ]
+    }
+   },
+   {
+    "id": 8,
+    "cn": "潮汕肉卷饭",
+    "price_raw": "16元/份",
+    "price_value": 16.0,
+    "currency": "CNY",
+    "price_display": "¥16",
+    "section": "卤味套装",
+    "ocr_confidence": 0.0,
+    "en_printed": "",
+    "dish": {
+     "is_dish": true,
+     "pinyin": "cháo shàn ròu juǎn fàn",
+     "en": "Rice with Chaoshan-Style Meat Rolls",
+     "description": "Rice served with steamed meat rolls from the Chaoshan (Teochew) region, typically consisting of minced pork and fish paste wrapped in thin beancurd sheets, steamed until firm and sliceable.",
+     "ingredients": [
+      "pork mince",
+      "fish paste",
+      "beancurd sheet/tofu skin",
+      "rice",
+      "sesame oil",
+      "cornstarch"
+     ],
+     "category": "rice bowl",
+     "spice_level": 0,
+     "vegetarian": false,
+     "allergens": [
+      "soy",
+      "fish",
+      "sesame",
+      "gluten"
+     ],
+     "price_comment": "16 CNY - tied for cheapest (3 at this price) of the 8 rice bowls here (median 19.5 CNY).",
+     "confidence": 0.97,
+     "reason": "",
+     "checks": [],
+     "ai_guess": [
+      "some allergens",
+      "ingredients"
+     ]
+    }
+   },
+   {
+    "id": 9,
+    "cn": "金牌脆皮烧鹅",
+    "price_raw": "88例",
+    "price_value": 88.0,
+    "currency": "CNY",
+    "price_display": "¥88",
+    "section": "烧味例排",
+    "ocr_confidence": 0.0,
+    "en_printed": "",
+    "dish": {
+     "is_dish": true,
+     "pinyin": "jīn pái cuì pí shāo é",
+     "en": "Gold Medal Crispy Skin Roast Goose",
+     "description": "Cantonese-style roasted goose with paper-thin, crackling crispy golden skin and juicy, flavorful meat, marinated with five-spice and maltose before roasting.",
+     "ingredients": [
+      "goose",
+      "maltose",
+      "salt",
+      "five-spice powder",
+      "vinegar",
+      "white pepper"
+     ],
+     "category": "roast meat",
+     "spice_level": 1,
+     "vegetarian": false,
+     "allergens": [
+      "gluten"
+     ],
+     "price_comment": "88 CNY - the most expensive of the 5 roast meats here (median 68 CNY).",
+     "confidence": 0.99,
+     "reason": "",
+     "checks": [],
+     "ai_guess": [
+      "spice level",
+      "some allergens",
+      "ingredients"
+     ]
+    }
+   },
+   {
+    "id": 10,
+    "cn": "密汁排骨",
+    "price_raw": "68例",
+    "price_value": 68.0,
+    "currency": "CNY",
+    "price_display": "¥68",
+    "section": "烧味例排",
+    "ocr_confidence": 0.0,
+    "en_printed": "",
+    "dish": {
+     "is_dish": true,
+     "pinyin": "mì zhī pái gǔ",
+     "en": "Honey-Glazed Roast Spare Ribs",
+     "description": "Pork spare ribs roasted until tender and coated with a glossy, sticky honey or maltose glaze that caramelizes during cooking, offering sweet and savory flavors.",
+     "ingredients": [
+      "pork spare ribs",
+      "honey",
+      "maltose",
+      "soy sauce",
+      "black vinegar",
+      "garlic",
+      "fermented bean curd"
+     ],
+     "category": "roast meat",
+     "spice_level": 1,
+     "vegetarian": false,
+     "allergens": [
+      "soy",
+      "gluten"
+     ],
+     "price_comment": "68 CNY - about the typical price of the 5 roast meats here (median 68 CNY).",
+     "confidence": 0.98,
+     "reason": "",
+     "checks": [],
+     "ai_guess": [
+      "spice level",
+      "some allergens",
+      "ingredients"
+     ]
+    }
+   },
+   {
+    "id": 11,
+    "cn": "酥皮烧腩",
+    "price_raw": "68例",
+    "price_value": 68.0,
+    "currency": "CNY",
+    "price_display": "¥68",
+    "section": "烧味例排",
+    "ocr_confidence": 0.0,
+    "en_printed": "",
+    "dish": {
+     "is_dish": true,
+     "pinyin": "sū pí shāo nǎn",
+     "en": "Crispy Skin Roast Pork Belly",
+     "description": "Thick-cut pork belly roasted Cantonese style with extremely crispy, bubbly crackling skin and moist, tender meat underneath, seasoned with salt and five-spice.",
+     "ingredients": [
+      "pork belly",
+      "salt",
+      "five-spice powder",
+      "white vinegar",
+      "maltose"
+     ],
+     "category": "roast meat",
+     "spice_level": 1,
+     "vegetarian": false,
+     "allergens": [],
+     "price_comment": "68 CNY - about the typical price of the 5 roast meats here (median 68 CNY).",
+     "confidence": 0.99,
+     "reason": "",
+     "checks": [],
+     "ai_guess": [
+      "spice level",
+      "ingredients"
+     ]
+    }
+   },
+   {
+    "id": 12,
+    "cn": "密汁叉烧",
+    "price_raw": "58例",
+    "price_value": 58.0,
+    "currency": "CNY",
+    "price_display": "¥58",
+    "section": "烧味例排",
+    "ocr_confidence": 0.0,
+    "en_printed": "",
+    "dish": {
+     "is_dish": true,
+     "pinyin": "mì zhī chā shāo",
+     "en": "Honey-Glazed Char Siu (BBQ Pork)",
+     "description": "Cantonese barbecued pork shoulder cut into slices, with charred edges and a shiny, sweet honey-maltose glaze, featuring a balance of sweet, savory, and smoky flavors.",
+     "ingredients": [
+      "pork shoulder",
+      "honey",
+      "maltose",
+      "hoisin sauce",
+      "soy sauce",
+      "red fermented bean curd",
+      "five-spice powder"
+     ],
+     "category": "roast meat",
+     "spice_level": 1,
+     "vegetarian": false,
+     "allergens": [
+      "soy",
+      "wheat",
+      "sesame"
+     ],
+     "price_comment": "58 CNY - 10 CNY below the median of the 5 roast meats here (68 CNY).",
+     "confidence": 0.99,
+     "reason": "",
+     "checks": [],
+     "ai_guess": [
+      "spice level",
+      "some allergens",
+      "ingredients"
+     ]
+    }
+   },
+   {
+    "id": 13,
+    "cn": "脆皮烧鸭",
+    "price_raw": "28例",
+    "price_value": 28.0,
+    "currency": "CNY",
+    "price_display": "¥28",
+    "section": "烧味例排",
+    "ocr_confidence": 0.0,
+    "en_printed": "",
+    "dish": {
+     "is_dish": true,
+     "pinyin": "cuì pí shāo yā",
+     "en": "Crispy Skin Roast Duck",
+     "description": "Whole duck air-dried then roasted until the skin is thin and crispy while the meat remains juicy, typically served with plum sauce or simply salted.",
+     "ingredients": [
+      "duck",
+      "salt",
+      "maltose",
+      "five-spice powder",
+      "vinegar"
+     ],
+     "category": "roast meat",
+     "spice_level": 1,
+     "vegetarian": false,
+     "allergens": [],
+     "price_comment": "28 CNY - the cheapest of the 5 roast meats here (median 68 CNY).",
+     "confidence": 0.99,
+     "reason": "",
+     "checks": [],
+     "ai_guess": [
+      "spice level",
+      "ingredients"
+     ]
+    }
+   },
+   {
+    "id": 14,
+    "cn": "白切鸡",
+    "price_raw": "50元半只",
+    "price_value": 50.0,
+    "currency": "CNY",
+    "price_display": "¥50",
+    "section": "烧味例排",
+    "ocr_confidence": 0.0,
+    "en_printed": "",
+    "dish": {
+     "is_dish": true,
+     "pinyin": "bái qiē jī",
+     "en": "White Cut Chicken (Half Bird)",
+     "description": "Poached whole chicken with skin on, cooled to room temperature to set the jelly under the skin, served with ginger-scallion oil dipping sauce. Price is for half a chicken.",
+     "ingredients": [
+      "chicken",
+      "ginger",
+      "scallion",
+      "salt",
+      "peanut oil"
+     ],
+     "category": "poached meat",
+     "spice_level": 0,
+     "vegetarian": false,
+     "allergens": [],
+     "price_comment": "50 CNY - the only item priced per half bird here.",
+     "confidence": 0.99,
+     "reason": "",
+     "checks": [],
+     "ai_guess": [
+      "ingredients"
+     ]
+    }
+   },
+   {
+    "id": 15,
+    "cn": "烧鹅头带脖子",
+    "price_raw": null,
+    "price_value": null,
+    "currency": "CNY",
+    "price_display": "",
+    "section": "小吃",
+    "ocr_confidence": 0.0,
+    "en_printed": "",
+    "dish": {
+     "is_dish": true,
+     "pinyin": "shāo é tóu dài bó zi",
+     "en": "Roast Goose Head with Neck",
+     "description": "Roasted goose head and attached neck portion, valued for the crispy skin, rich brain tissue, and tender neck meat, often eaten with fingers.",
+     "ingredients": [
+      "goose head",
+      "goose neck",
+      "roasting seasonings"
+     ],
+     "category": "snack",
+     "spice_level": 1,
+     "vegetarian": false,
+     "allergens": [],
+     "price_comment": "No price printed for this item on the menu.",
+     "confidence": 0.95,
+     "reason": "",
+     "checks": [],
+     "ai_guess": [
+      "spice level",
+      "ingredients"
+     ]
+    }
+   },
+   {
+    "id": 16,
+    "cn": "密汁鸡翅",
+    "price_raw": null,
+    "price_value": null,
+    "currency": "CNY",
+    "price_display": "",
+    "section": "小吃",
+    "ocr_confidence": 0.0,
+    "en_printed": "",
+    "dish": {
+     "is_dish": true,
+     "pinyin": "mì zhī jī chì",
+     "en": "Honey-Glazed Chicken Wings",
+     "description": "Chicken wings roasted or deep-fried then coated in a sticky, sweet honey-based glaze, caramelized to a golden brown color.",
+     "ingredients": [
+      "chicken wings",
+      "honey",
+      "soy sauce",
+      "garlic",
+      "sesame seeds"
+     ],
+     "category": "snack",
+     "spice_level": 1,
+     "vegetarian": false,
+     "allergens": [
+      "soy",
+      "sesame"
+     ],
+     "price_comment": "No price printed for this item on the menu.",
+     "confidence": 0.95,
+     "reason": "",
+     "checks": [],
+     "ai_guess": [
+      "spice level",
+      "some allergens",
+      "ingredients"
+     ]
+    }
+   },
+   {
+    "id": 17,
+    "cn": "烧鸭头带脖子",
+    "price_raw": null,
+    "price_value": null,
+    "currency": "CNY",
+    "price_display": "",
+    "section": "小吃",
+    "ocr_confidence": 0.0,
+    "en_printed": "",
+    "dish": {
+     "is_dish": true,
+     "pinyin": "shāo yā tóu dài bó zi",
+     "en": "Roast Duck Head with Neck",
+     "description": "Roasted duck head with neck attached, featuring crispy skin and rich, dark meat from the neck, a popular delicacy for adventurous eaters.",
+     "ingredients": [
+      "duck head",
+      "duck neck",
+      "roasting seasonings"
+     ],
+     "category": "snack",
+     "spice_level": 1,
+     "vegetarian": false,
+     "allergens": [],
+     "price_comment": "No price printed for this item on the menu.",
+     "confidence": 0.95,
+     "reason": "",
+     "checks": [],
+     "ai_guess": [
+      "spice level",
+      "ingredients"
+     ]
+    }
+   },
+   {
+    "id": 18,
+    "cn": "卤水鸡腿",
+    "price_raw": null,
+    "price_value": null,
+    "currency": "CNY",
+    "price_display": "",
+    "section": "小吃",
+    "ocr_confidence": 0.0,
+    "en_printed": "",
+    "dish": {
+     "is_dish": true,
+     "pinyin": "lǔ shuǐ jī tuǐ",
+     "en": "Braised Chicken Leg",
+     "description": "Whole chicken leg (thigh and drumstick) braised in the same spiced soy master stock used for other lu wei dishes, absorbing deep savory flavors.",
+     "ingredients": [
+      "chicken leg",
+      "soy sauce",
+      "star anise",
+      "cinnamon",
+      "rock sugar",
+      "ginger"
+     ],
+     "category": "snack",
+     "spice_level": 1,
+     "vegetarian": false,
+     "allergens": [
+      "soy"
+     ],
+     "price_comment": "No price printed for this item on the menu.",
+     "confidence": 0.96,
+     "reason": "",
+     "checks": [],
+     "ai_guess": [
+      "spice level",
+      "some allergens",
+      "ingredients"
+     ]
+    }
+   },
+   {
+    "id": 19,
+    "cn": "卤水鸭头带脖子",
+    "price_raw": null,
+    "price_value": null,
+    "currency": "CNY",
+    "price_display": "",
+    "section": "小吃",
+    "ocr_confidence": 0.0,
+    "en_printed": "",
+    "dish": {
+     "is_dish": true,
+     "pinyin": "lǔ shuǐ yā tóu dài bó zi",
+     "en": "Braised Duck Head with Neck",
+     "description": "Duck head and neck slow-cooked in aromatic braising liquid (lu shui) until tender, with intense savory and slightly gamey flavor.",
+     "ingredients": [
+      "duck head",
+      "duck neck",
+      "soy sauce",
+      "spices",
+      "Shaoxing wine"
+     ],
+     "category": "snack",
+     "spice_level": 1,
+     "vegetarian": false,
+     "allergens": [
+      "soy",
+      "gluten"
+     ],
+     "price_comment": "No price printed for this item on the menu.",
+     "confidence": 0.95,
+     "reason": "",
+     "checks": [],
+     "ai_guess": [
+      "spice level",
+      "some allergens",
+      "ingredients"
+     ]
+    }
+   },
+   {
+    "id": 20,
+    "cn": "卤蛋",
+    "price_raw": null,
+    "price_value": null,
+    "currency": "CNY",
+    "price_display": "",
+    "section": "小吃",
+    "ocr_confidence": 0.0,
+    "en_printed": "",
+    "dish": {
+     "is_dish": true,
+     "pinyin": "lǔ dàn",
+     "en": "Braised Soy Sauce Eggs",
+     "description": "Hard-boiled eggs simmered in the spiced soy braising liquid until the white and yolk absorb the brown, savory flavors throughout.",
+     "ingredients": [
+      "eggs",
+      "soy sauce",
+      "dark soy sauce",
+      "star anise",
+      "tea leaves (optional)",
+      "sugar"
+     ],
+     "category": "snack",
+     "spice_level": 1,
+     "vegetarian": false,
+     "allergens": [
+      "egg",
+      "soy"
+     ],
+     "price_comment": "No price printed for this item on the menu.",
+     "confidence": 0.97,
+     "reason": "",
+     "checks": [],
+     "ai_guess": [
+      "spice level",
+      "some allergens",
+      "ingredients"
+     ]
+    }
+   },
+   {
+    "id": 21,
+    "cn": "卤豆腐",
+    "price_raw": null,
+    "price_value": null,
+    "currency": "CNY",
+    "price_display": "",
+    "section": "小吃",
+    "ocr_confidence": 0.0,
+    "en_printed": "",
+    "dish": {
+     "is_dish": true,
+     "pinyin": "lǔ dòu fu",
+     "en": "Braised Tofu",
+     "description": "Firm or dried tofu blocks braised in the savory spiced soy broth, acting as a sponge to absorb the rich umami flavors of the braising liquid.",
+     "ingredients": [
+      "tofu (firm or dried)",
+      "soy sauce",
+      "star anise",
+      "cinnamon",
+      "rock sugar"
+     ],
+     "category": "snack",
+     "spice_level": 1,
+     "vegetarian": false,
+     "allergens": [
+      "soy"
+     ],
+     "price_comment": "No price printed for this item on the menu.",
+     "confidence": 0.96,
+     "reason": "",
+     "checks": [],
+     "ai_guess": [
+      "spice level",
+      "ingredients"
+     ]
+    }
+   },
+   {
+    "id": 22,
+    "cn": "可口可乐",
+    "price_raw": null,
+    "price_value": null,
+    "currency": "CNY",
+    "price_display": "",
+    "section": "小吃",
+    "ocr_confidence": 0.0,
+    "en_printed": "",
+    "dish": {
+     "is_dish": true,
+     "pinyin": "kě kǒu kě lè",
+     "en": "Coca-Cola",
+     "description": "Classic carbonated cola soft drink, served cold to complement the rich, fatty flavors of roast meats.",
+     "ingredients": [
+      "carbonated water",
+      "sugar",
+      "caramel color",
+      "phosphoric acid",
+      "natural flavors",
+      "caffeine"
+     ],
+     "category": "drink",
+     "spice_level": 0,
+     "vegetarian": true,
+     "allergens": [],
+     "price_comment": "No price printed for this item on the menu.",
+     "confidence": 0.99,
+     "reason": "",
+     "checks": [],
+     "ai_guess": [
+      "vegetarian",
+      "ingredients"
+     ]
+    }
+   }
+  ],
+  "sections": [
+   "卤味套装",
+   "烧味例排",
+   "小吃"
+  ],
+  "vector": [],
+  "boxes": [],
+  "dropped": [],
+  "notes": [
+   {
+    "cn": "(以上双拼按价高加5元，三拼按价高加10元)",
+    "en": "For combination orders above: double combinations (two meats) add 5 yuan to the higher-priced item; triple combinations (three meats) add 10 yuan to the higher-priced item."
+   }
+  ],
+  "warnings": [],
+  "metrics": {
+   "extractor": "vision",
+   "explain": true,
+   "encode_ms": 22.5,
+   "image_kb": 464.7,
+   "tokens": {
+    "prompt_tokens": 4280,
+    "completion_tokens": 8313,
+    "total_tokens": 12593,
+    "reasoning_tokens": 4019
+   },
+   "fact_check": {
+    "dishes_checked": 22,
+    "corrections": 0,
+    "confirmed": 22,
+    "guesses": 56
+   },
+   "vision_ms": 509423.0,
+   "items_returned": 22,
+   "items_dropped": 0,
+   "total_ms": 509445.4
+  }
+ }
+}
