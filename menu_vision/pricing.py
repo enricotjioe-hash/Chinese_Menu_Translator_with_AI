@@ -33,9 +33,10 @@ NO_PRICE = "No price printed for this item on the menu."
 _PRICE_UNITS = r"(?:半只|份|例|只|个|串|碗|盘|盒|杯|瓶|罐|笼|碟|斤|两|位|人|条|打|起)"
 
 PRICE_ONLY_RE = re.compile(
-    r"^\s*(?:(?:RMB|CNY)\s*)?[¥￥$苹羊Yy]?\s*"
+    r"^\s*(?:(?:RMB|CNY|人民币)\s*)?[¥￥$苹羊Yy]?\s*"
     r"(?P<num>\d{1,4}(?:[.,]\d{1,2})?)"
-    r"\s*(?:元|块钱|块|圆)?"
+    # Yuan written after the number too: "12元", "12块", "12 RMB", "12 yuan".
+    r"\s*(?:元|块钱|块|圆|RMB|CNY|yuan)?"
     # A per-unit price may also print how many units it buys: "16元/15个",
     # "16元14个", "8元/笼". Without the optional count these are read as dish
     # names and the whole row loses its price.

@@ -125,6 +125,23 @@ class NotesAndPortionTests(unittest.TestCase):
 
 
 # --------------------------------------------------------------------------- #
+class YuanFormatTests(unittest.TestCase):
+    """Every common way a Chinese menu (or a student) writes yuan is a price."""
+
+    def test_yuan_written_any_way(self):
+        from menu_vision.pricing import parse_price
+        for text in ["¥12", "￥12", "Y12", "12元", "12块", "12块钱", "RMB12", "RMB 12",
+                     "CNY 12", "12 RMB", "12RMB", "12 yuan", "人民币12", "12元/份", "16元14个"]:
+            parsed = parse_price(text)
+            self.assertIsNotNone(parsed, text)
+            self.assertIn(parsed[0], (12.0, 16.0), text)
+
+    def test_other_currencies_are_not_read_as_yuan(self):
+        from menu_vision.pricing import parse_price
+        for text in ["RM38", "S$12", "销量96"]:
+            self.assertIsNone(parse_price(text), text)
+
+
 class StaffPhraseTests(unittest.TestCase):
     def test_phrase_never_contains_a_blank(self):
         item = dish(1, "麻婆豆腐", en="Mapo Tofu")
