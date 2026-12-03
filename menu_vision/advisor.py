@@ -379,7 +379,7 @@ def _system_prompt(language: str = "English") -> str:
 def _table_line(profile: TasteProfile) -> str:
     parts = [f"{profile.party_size} people"]
     if profile.budget_total:
-        parts.append(f"budget ¥{profile.budget_total:g}")
+        parts.append(f"budget {profile.budget_total:g} (in the menu's currency)")
     parts.append(f"spice tolerance {profile.spice_tolerance}/3")
     parts.append(f"vegetarian only: {'yes' if profile.vegetarian_only else 'no'}")
     parts.append(

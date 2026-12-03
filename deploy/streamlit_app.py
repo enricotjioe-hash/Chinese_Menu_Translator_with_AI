@@ -63,7 +63,7 @@ from menu_vision.preferences import (  # noqa: E402
     save_profile,
     venue_key,
 )
-from menu_vision.pricing import portion_label  # noqa: E402
+from menu_vision.pricing import currency_symbol, format_price, menu_currency, portion_label  # noqa: E402
 from menu_vision.recommend import (  # noqa: E402
     Recommendation,
     ScoredDish,
@@ -483,7 +483,7 @@ def _table_summary() -> str:
     state = st.session_state
     parts = [_plural(int(state.get("party_size", 2)), "person", "people")]
     budget = int(state.get("budget_total", 0) or 0)
-    parts.append(f"¥{budget}" if budget else "no budget")
+    parts.append(f"budget {budget}" if budget else "no budget")
     parts.append(f"spice {int(state.get('spice_tolerance', 1))}/3")
     if state.get("veg_only"):
         parts.append("vegetarian")
@@ -518,8 +518,10 @@ def _table_fields() -> None:
     left, right = st.columns(2, gap="medium")
     with left:
         st.number_input("How many people?", 1, 12, key="party_size")
-        st.number_input("Total budget in ¥ (0 = no limit)", 0, 5000, step=10,
-                        key="budget_total", help="For the whole table, not per person.")
+        st.number_input("Total budget (0 = no limit)", 0, 5000, step=10,
+                        key="budget_total",
+                        help="For the whole table, not per person, in the menu's own "
+                             "currency (¥ in China, RM in Malaysia).")
         st.select_slider("Spice tolerance", options=[0, 1, 2, 3], key="spice_tolerance",
                          format_func=lambda v: f"{SPICE_LABELS[v]} ({v}/3)")
         st.checkbox("Learn my spice level from what I like", key="spice_learn")
@@ -653,8 +655,9 @@ def _header(result: MenuResult, meta: dict, has_key: bool) -> None:
         st.badge(_plural(stats["items"], "dish", "dishes"), color="gray",
                  icon=":material/restaurant:")
         if stats["priced"]:
-            span = (f"¥{stats['price_min']:g}–{stats['price_max']:g}"
-                    if stats["priced"] > 1 else f"¥{stats['price_min']:g}")
+            sym = currency_symbol(menu_currency(result.items))
+            span = (f"{sym}{stats['price_min']:g}–{stats['price_max']:g}"
+                    if stats["priced"] > 1 else f"{sym}{stats['price_min']:g}")
             st.badge(span, color="gray", icon=":material/payments:")
         else:
             st.badge("no prices printed", color="gray")
@@ -924,7 +927,8 @@ def _review_section(result: MenuResult, profile: TasteProfile, recs: Recommendat
         with st.container(border=True):
             st.markdown("**The AI suggests this instead**")
             st.write(outcome.reason)
-            total = f"¥{outcome.check.total:g}" if outcome.check.total is not None else "Price unknown"
+            total = (format_price(outcome.check.total, menu_currency(result.items))
+                     if outcome.check.total is not None else "Price unknown")
             st.html(f'<div class="order-sum"><span class="total">{total}</span>'
                     f'<span class="meta">{_plural(len(outcome.proposed_ids), "dish", "dishes")}'
                     "</span></div>")
@@ -962,12 +966,13 @@ def _tab_plan(result: MenuResult, profile: TasteProfile, recs: Recommendation,
     items_by_id = {item.id: item for item in result.items}
     ids = tuple(slot.item_id for slot in plan.slots)
     st.markdown(f"#### Your order for {_plural(profile.party_size, 'person', 'people')}")
-    total = f"¥{plan.total_known:g}" if plan.total_known is not None else "Price unknown"
+    cur = plan.currency
+    total = format_price(plan.total_known, cur) if plan.total_known is not None else "Price unknown"
     meta = [_plural(len(plan.slots), "dish", "dishes")]
     if plan.per_head is not None:
-        meta.append(f"¥{plan.per_head:g} each")
+        meta.append(f"{format_price(plan.per_head, cur)} each")
     if plan.budget:
-        meta.append(f"budget ¥{plan.budget:g}")
+        meta.append(f"budget {format_price(plan.budget, cur)}")
     if plan.unpriced_count:
         meta.append(f"{plan.unpriced_count} without a printed price")
 
@@ -1041,7 +1046,9 @@ def _tab_table(result: MenuResult) -> None:
     if "#" in frame.columns:
         config["#"] = st.column_config.NumberColumn(width="small")
     if "Price (CNY)" in frame.columns:
-        config["Price (CNY)"] = st.column_config.NumberColumn(format="¥%.2f", width="small")
+        sym = currency_symbol(menu_currency(result.items)).replace("%", "%%")
+        config["Price (CNY)"] = st.column_config.NumberColumn(
+            "Price", format=f"{sym}%.2f", width="small")
     on_screen = [c for c in ("#", "Chinese", "English", "Price (CNY)", "Category", "Spice",
                              "Vegetarian") if c in frame.columns]
     st.dataframe(frame, hide_index=True, width="stretch", column_config=config,

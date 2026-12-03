@@ -41,7 +41,7 @@ from PIL import Image, ImageOps
 
 from .config import Settings
 from .models import DishInfo, EnrichedItem
-from .pricing import format_price, parse_price
+from .pricing import format_price, parse_price, read_price
 
 _CJK_RE = re.compile(r"[\u4e00-\u9fff]")
 
@@ -189,20 +189,19 @@ def build_vision_messages(payload: str, prompt: str) -> list[dict[str, Any]]:
 
 
 def _price_of(raw: Any) -> tuple[str | None, float | None]:
-    """Printed price text and its parsed number, in that order.
+    text, value, _currency = _price_and_currency(raw)
+    return text, value
 
-    The model transcribes; we do the arithmetic. `parse_price` already knows
-    every unit this shop prints (份/例/半只/个/笼), so a price the model read
-    correctly cannot turn into a wrong number here - and one it mangled is
-    dropped rather than guessed.
-    """
+
+def _price_and_currency(raw: Any) -> tuple[str | None, float | None, str | None]:
+    """Printed text, its number, and the currency it is printed in."""
     if raw is None:
-        return None, None
+        return None, None, None
     text = _TRAILING_DOT.sub("", str(raw)).strip()
     if not text or text.lower() in {"null", "none", "n/a", "-"}:
-        return None, None
-    parsed = parse_price(text)
-    return text, (parsed[0] if parsed else None)
+        return None, None, None
+    value, currency = read_price(text)
+    return text, value, currency
 
 
 def split_notes(rows: Any) -> tuple[list[dict[str, str]], Any]:
@@ -251,7 +250,8 @@ def parse_vision_rows(
         if not isinstance(raw, dict):
             continue
         name = str(raw.get("cn") or "").strip()
-        price_text, price_value = _price_of(raw.get("price"))
+        price_text, price_value, price_currency = _price_and_currency(raw.get("price"))
+        item_currency = price_currency or currency
         section = str(raw.get("section") or "").strip() or None
 
         # A row without a Chinese name cannot be a dish on a Chinese menu. This
@@ -301,8 +301,8 @@ def parse_vision_rows(
                 cn=name,
                 price_raw=price_text,
                 price_value=price_value,
-                currency=currency,
-                price_display=format_price(price_value, currency),
+                currency=item_currency,
+                price_display=format_price(price_value, item_currency),
                 section=section,
                 en_printed=str(raw.get("en_printed") or "").strip(),
                 dish=info,
