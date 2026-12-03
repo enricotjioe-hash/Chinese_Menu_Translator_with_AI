@@ -1,0 +1,8 @@
+# Core runtime. Verified against Python 3.10.4.
+# One multimodal call reads each photo, so there is no OCR engine to install.
+streamlit>=1.65
+pandas>=2.2
+pydantic>=2.9
+pillow>=10.4
+requests>=2.32
+numpy>=1.26

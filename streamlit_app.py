@@ -11,8 +11,9 @@ counter, where the old sidebar settings were hidden behind a menu button):
     2  Your table   party, budget, spice, restrictions (collapsed summary)
     result          meal plan · all dishes · price table · how it was read
 
-The sidebar keeps only the advanced options (reader choice, translation toggle,
-model details) and the taste memory.
+The sidebar keeps only the advanced options (translation toggle, model details)
+and the taste memory. One multimodal call reads every photo; the OCR reader was
+removed after the interim evaluation (80% of dishes found vs 100% for Vision).
 
 The page is deliberately thin: reading, checking, planning and reviewing all
 live in `menu_vision`, so the CLI, the tests and the evaluation harness run the
@@ -69,7 +70,6 @@ from menu_vision.recommend import (  # noqa: E402
     budget_line,
 )
 from menu_vision.report import (  # noqa: E402
-    draw_overlay,
     items_dataframe,
     rejected_dataframe,
     summary,
@@ -485,14 +485,12 @@ def _table_settings() -> TasteProfile:
 # --------------------------------------------------------------------------- #
 # Getting a result: saved, or scanned now
 # --------------------------------------------------------------------------- #
-def _run_scan(image_bytes: bytes, enrich: bool, extractor: str) -> MenuResult:
+def _run_scan(image_bytes: bytes, enrich: bool) -> MenuResult:
     with st.status("Reading the menu - about a minute", expanded=True) as status:
         try:
             result = scan_menu(
                 image_bytes,
-                extractor=extractor,
                 enrich=enrich,
-                include_boxes=extractor == "ocr",
                 progress=lambda message: status.write(message),
             )
         except Exception as exc:  # a demo should explain, not dump a traceback
@@ -504,7 +502,7 @@ def _run_scan(image_bytes: bytes, enrich: bool, extractor: str) -> MenuResult:
     return result
 
 
-def _result_for(current: dict, translate: bool, extractor: str, has_key: bool) -> tuple[MenuResult, dict]:
+def _result_for(current: dict, translate: bool, has_key: bool) -> tuple[MenuResult, dict]:
     """The result for the chosen menu, plus where it came from."""
     lib = library()
     if current.get("menu_id") is not None:
@@ -523,7 +521,7 @@ def _result_for(current: dict, translate: bool, extractor: str, has_key: bool) -
         return result, meta
 
     image_bytes = current["bytes"]
-    key = f"{hashlib.sha256(image_bytes).hexdigest()}:{translate}:{extractor}"
+    key = f"{hashlib.sha256(image_bytes).hexdigest()}:{translate}"
     cached = st.session_state.get("scan")
     if cached and cached["key"] == key:
         return cached["result"], cached["meta"]
@@ -537,7 +535,7 @@ def _result_for(current: dict, translate: bool, extractor: str, has_key: bool) -
         if not has_key:
             st.warning("This photo has not been read before, and reading it needs an API key.")
             st.stop()
-        result = _run_scan(image_bytes, translate, extractor)
+        result = _run_scan(image_bytes, translate)
         restaurant = clean_name(
             st.session_state.get("venue_label", "") or current.get("restaurant", "")
         )
@@ -590,8 +588,6 @@ def _header(result: MenuResult, meta: dict, has_key: bool) -> None:
                          "dish name (辣 = spicy, 肉 = not vegetarian, 花生 = peanut) and "
                          "corrected any that disagreed.",
                 )
-            if result.extractor == "ocr":
-                st.badge("OCR reader", color="orange")
         for note in result.notes:
             st.info(f"**Menu rule:** {note.get('cn', '')}  \n{note.get('en', '')}",
                     icon=":material/info:")
@@ -940,10 +936,8 @@ def _tab_table(result: MenuResult) -> None:
 def _tab_how(result: MenuResult, image_bytes: bytes | None) -> None:
     stats = summary(result)
     fact = result.metrics.get("fact_check") or {}
-    st.markdown("**1. Reading.** "
-                + (f"The vision model ({result.llm_model}) read the photo in one call."
-                   if result.extractor == "vision"
-                   else f"OCR found the text, then {result.llm_model or 'no model'} translated it."))
+    st.markdown(f"**1. Reading.** The vision model ({result.llm_model or 'not called'}) "
+                "read the photo and explained every dish in one call.")
     st.markdown(
         f"**2. Filtering.** Kept {_plural(stats['items'], 'dish', 'dishes')}, set aside "
         f"{_plural(stats['rejected'], 'line')} that are not food (headings, shop name, "
@@ -968,9 +962,6 @@ def _tab_how(result: MenuResult, image_bytes: bytes | None) -> None:
     if len(categories) >= 2:
         with st.expander("What kind of menu is this?"):
             st.bar_chart(categories, horizontal=True, height=min(60 + 28 * len(categories), 260))
-    if result.extractor == "ocr" and image_bytes and result.boxes:
-        with st.expander("OCR boxes"):
-            st.image(draw_overlay(image_bytes, result), width="stretch")
     with st.expander("Timings, tokens and warnings"):
         st.json(result.metrics)
         for warning in result.warnings:
@@ -982,34 +973,20 @@ def _tab_how(result: MenuResult, image_bytes: bytes | None) -> None:
 # --------------------------------------------------------------------------- #
 # Sidebar: advanced options and memory
 # --------------------------------------------------------------------------- #
-EXTRACTORS: dict[str, str] = {"vision": "Vision (recommended)", "ocr": "OCR + text"}
-
-
-def _advanced_sidebar(settings: Settings) -> tuple[bool, str]:
+def _advanced_sidebar(settings: Settings) -> bool:
     with st.sidebar:
         st.subheader("Advanced", icon=":material/tune:", divider=False)
-        choice = st.segmented_control(
-            "Reader", options=list(EXTRACTORS), default="vision", required=True,
-            format_func=lambda key: EXTRACTORS[key], width="stretch", key="reader",
-        ) or "vision"
-        if choice == "ocr":
-            st.warning(
-                "In our tests OCR + text found 80% of dishes (Vision: 100%), was about 4x "
-                "slower, and failed on 3 of 8 menus. If it fails, the app switches to "
-                "Vision automatically. Use it only for debugging.",
-                icon=":material/science:",
-            )
         translate = st.toggle(
             "Translate and explain dishes", value=True,
             help="Off: names and prices only, and faster. Off scans are not saved.",
         )
         with st.expander("Model details", icon=":material/memory:"):
             if settings.llm_api_key:
-                model = settings.vision_model if choice == "vision" else settings.llm_model
-                st.caption(f"Reader `{model}` · text `{settings.llm_model}` at `{settings.llm_base_url}`")
+                st.caption(f"Reader `{settings.vision_model}` · review and answers "
+                           f"`{settings.llm_model}` at `{settings.llm_base_url}`")
             else:
                 st.caption("No API key set: saved menus and samples only.")
-    return translate, choice
+    return translate
 
 
 def _memory_sidebar(stated: TasteProfile) -> None:
@@ -1054,7 +1031,7 @@ def main() -> None:
     has_key = bool(settings.llm_api_key)
 
     _brand()
-    translate, extractor = _advanced_sidebar(settings)
+    translate = _advanced_sidebar(settings)
     if not has_key:
         _setup_notice()
     current = st.session_state.get("current")
@@ -1073,7 +1050,7 @@ def main() -> None:
         return
 
     st.space("small")
-    result, meta = _result_for(current, translate, extractor, has_key)
+    result, meta = _result_for(current, translate, has_key)
     st.session_state["venue"] = venue_key(result, meta.get("restaurant", ""))
 
     events = _events()

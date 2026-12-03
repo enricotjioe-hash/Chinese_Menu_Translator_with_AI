@@ -5,7 +5,7 @@
 Covers the interim fixes and the three changes from the interim feedback:
 the fact check (verify.py), the saved-menu library (library.py), the AI meal
 review with the code re-check (review.py), menu notes, portion labels, filled
-staff phrases, and the OCR -> Vision switch on failure.
+and filled staff phrases.
 """
 
 from __future__ import annotations
@@ -15,7 +15,6 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
-from unittest import mock
 
 from PIL import Image
 
@@ -26,7 +25,7 @@ from menu_vision.advisor import ask_about_dish, staff_phrase  # noqa: E402
 from menu_vision.config import Settings  # noqa: E402
 from menu_vision.library import MenuLibrary, SAMPLE_RESTAURANTS  # noqa: E402
 from menu_vision.llm import LLMError  # noqa: E402
-from menu_vision.models import DishInfo, EnrichedItem, MenuResult, OcrBox  # noqa: E402
+from menu_vision.models import DishInfo, EnrichedItem, MenuResult  # noqa: E402
 from menu_vision.pipeline import scan_menu  # noqa: E402
 from menu_vision.preferences import TasteProfile  # noqa: E402
 from menu_vision.pricing import portion_label  # noqa: E402
@@ -263,50 +262,6 @@ class FeedbackLoopTests(unittest.TestCase):
         events = [event_from_item(next(m for m in menu if m.id == first), "dislike")]
         second = build_plan(menu, profile, events).plan.slots[0].item_id
         self.assertNotEqual(first, second)
-
-
-# --------------------------------------------------------------------------- #
-class OcrFallbackTests(unittest.TestCase):
-    """Interim P0: OCR waited up to 12 minutes then failed. Now it switches."""
-
-    class Engine:
-        name = "fake-ocr"
-
-        def read(self, image_bgr):
-            return [OcrBox(text="酸辣土豆丝", confidence=0.95, x0=40, y0=40, x1=300, y1=90),
-                    OcrBox(text="11元", confidence=0.92, x0=330, y0=42, x1=400, y1=88)]
-
-    class DeadText:
-        model = "glm-dead"
-        last_usage = {}
-
-        def chat_json(self, system, user):
-            raise LLMError("Remote end closed connection without response")
-
-    class Vision:
-        model = "glm-vision"
-        last_usage = {}
-
-        def chat_json_messages(self, messages):
-            return [{"cn": "酸辣土豆丝", "price": "11元", "en": "Hot and Sour Potato",
-                     "category": "vegetable", "vegetarian": True}]
-
-    def test_failed_ocr_switches_to_vision(self):
-        with mock.patch("menu_vision.pipeline.default_client", return_value=self.DeadText()), \
-             mock.patch("menu_vision.pipeline.vision_client", return_value=self.Vision()):
-            result = scan_menu(jpeg(), settings=Settings(llm_api_key="k"),
-                               engine=self.Engine(), extractor="ocr")
-        self.assertEqual(result.extractor, "vision")
-        self.assertEqual(result.metrics.get("fell_back_from"), "ocr")
-        self.assertEqual(result.items[0].dish.en, "Hot and Sour Potato")
-        self.assertIn("re-read with the Vision model", result.warnings[0])
-
-    def test_missing_ocr_engine_is_a_message_not_a_crash(self):
-        with mock.patch("menu_vision.pipeline.extract_boxes",
-                        side_effect=ModuleNotFoundError("easyocr")):
-            result = scan_menu(jpeg(), settings=Settings(llm_api_key=""), extractor="vision")
-        self.assertEqual(result.items, [])
-        self.assertTrue(any("API key" in w for w in result.warnings))
 
 
 if __name__ == "__main__":
