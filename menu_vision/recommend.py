@@ -28,7 +28,7 @@ from pydantic import BaseModel, ConfigDict
 
 from .models import EnrichedItem, has_dish_facts
 from .preferences import PreferenceEvent, TasteProfile, name_key
-from .pricing import currency_symbol, format_price, menu_currency, unit_of
+from .pricing import format_price, unit_of
 
 __all__ = [
     "Reason",
@@ -223,7 +223,6 @@ class MealPlan(BaseModel):
     model_config = ConfigDict(frozen=True)
 
     slots: tuple[PlanSlot, ...] = ()
-    currency: str = "CNY"
     # Sum of the picks that carry a price. None when nothing in the plan is
     # priced - not 0.0, which would read as "free".
     total_known: float | None = None
@@ -267,7 +266,6 @@ class _Context:
     candidates: int
     interactions: dict[str, int]  # name_key -> likes + orders
     disliked: frozenset[str]      # name_keys explicitly disliked
-    sym: str = "¥"                # the menu's currency symbol, for sentences
 
 
 def _peer_group(item: EnrichedItem, priced: Sequence[EnrichedItem]) -> _PeerGroup | None:
@@ -319,7 +317,6 @@ def _context(
             counts[token] = counts.get(token, 0) + 1
 
     return _Context(
-        sym=currency_symbol(menu_currency(items)),
         profile=profile,
         items=tuple(items),
         priced=tuple(item for item in items if item.price_value is not None),
@@ -526,9 +523,9 @@ def explain(
             Reason(
                 component="budget",
                 text=(
-                    f"{ctx.sym}{_money(item.price_value)} against your "
-                    f"{ctx.sym}{_money(profile.budget_total)} for {profile.party_size} - "
-                    f"about {ctx.sym}{_money(per_head)} each."
+                    f"¥{_money(item.price_value)} against your "
+                    f"¥{_money(profile.budget_total)} for {profile.party_size} - "
+                    f"about ¥{_money(per_head)} each."
                 ),
                 polarity="pro" if score >= 0.66 else ("con" if score <= 0.33 else "neutral"),
                 value=item.price_value,
@@ -631,7 +628,7 @@ def explain(
                 Reason(
                     component="peers",
                     text=(
-                        f"Below the median {ctx.sym}{_money(group.median)} of the "
+                        f"Below the median ¥{_money(group.median)} of the "
                         f"{_plural(group.count, group.label or 'priced dish')} here."
                     ),
                     polarity="pro",
@@ -643,7 +640,7 @@ def explain(
                 Reason(
                     component="peers",
                     text=(
-                        f"Above the median {ctx.sym}{_money(group.median)} of the "
+                        f"Above the median ¥{_money(group.median)} of the "
                         f"{_plural(group.count, group.label or 'priced dish')} here."
                     ),
                     polarity="con",
@@ -973,14 +970,14 @@ def build_plan(
     if shortfall is not None:
         notes.append(
             f"The cheapest plan for {profile.party_size} here is "
-            f"{ctx.sym}{_money(total_known)}, which is {ctx.sym}{_money(shortfall)} over your "
-            f"{ctx.sym}{_money(budget)}."
+            f"¥{_money(total_known)}, which is ¥{_money(shortfall)} over your "
+            f"¥{_money(budget)}."
         )
     elif budget is not None and total_known is None and chosen:
         notes.append("This menu prints no prices, so the budget could not be checked.")
     elif budget is not None and unpriced:
         notes.append(
-            f"{ctx.sym}{_money(total_known)} plus {_plural(unpriced, 'dish', 'dishes')} "
+            f"¥{_money(total_known)} plus {_plural(unpriced, 'dish', 'dishes')} "
             "with no printed price."
         )
     if unknown_allergens:
@@ -1028,7 +1025,6 @@ def build_plan(
 
     return Recommendation(
         plan=MealPlan(
-            currency=menu_currency(items),
             slots=slots,
             total_known=total_known,
             unpriced_count=unpriced,
@@ -1050,15 +1046,14 @@ def budget_line(plan: MealPlan) -> str:
     """One line for the header: what this meal costs, and against what."""
     if not plan.slots:
         return "No plan yet."
-    sym = currency_symbol(plan.currency)
     dishes = _plural(len(plan.slots), "dish", "dishes")
     if plan.total_known is None:
         return f"{dishes} - no prices printed, so the total is unknown."
-    line = f"{dishes} - {sym}{_money(plan.total_known)}"
+    line = f"{dishes} - ¥{_money(plan.total_known)}"
     if plan.unpriced_count:
         line += f" plus {plan.unpriced_count} with no printed price"
     if plan.budget:
-        line += f" of your {sym}{_money(plan.budget)}"
+        line += f" of your ¥{_money(plan.budget)}"
     if plan.per_head is not None:
-        line += f" ({sym}{_money(plan.per_head)} each)"
+        line += f" (¥{_money(plan.per_head)} each)"
     return line + "."

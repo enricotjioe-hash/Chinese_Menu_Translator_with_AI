@@ -37,7 +37,6 @@ from .llm import LLMError, _extract_json
 from .models import EnrichedItem, has_dish_facts
 from .preferences import TasteProfile
 from .recommend import MAX_DISHES, MealPlan, hard_exclusion
-from .pricing import currency_symbol, menu_currency
 from .verify import meat_in
 
 BUDGET_TOLERANCE = 0.5
@@ -161,15 +160,13 @@ def check_meal(
     total = round(sum(prices), 2) if prices else None
     result.total = total
     budget = profile.budget_total if profile.budget_total else None
-    sym = currency_symbol(menu_currency(items))
     if budget is None or total is None:
         result.checks.append(Check("budget", True, "No budget set or no prices to check."))
     else:
         ok = total <= budget + BUDGET_TOLERANCE
         result.checks.append(Check(
             "budget", ok,
-            f"{sym}{total:g} of {sym}{budget:g}." if ok
-            else f"{sym}{total:g} is {sym}{total - budget:g} over {sym}{budget:g}.",
+            f"¥{total:g} of ¥{budget:g}." if ok else f"¥{total:g} is ¥{total - budget:g} over ¥{budget:g}.",
         ))
 
     broken = [(item, hard_exclusion(item, profile)) for item in chosen]

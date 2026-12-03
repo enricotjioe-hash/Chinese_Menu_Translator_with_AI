@@ -65,71 +65,17 @@ def parse_price(text: str, max_len: int = 8) -> tuple[float, str] | None:
     return value, stripped
 
 
-# Menus outside mainland China print their own currency ("RM38" in Malaysia).
-# The first version only knew yuan, so a ringgit menu came back with 24 prices
-# "kept as text only" and no total. Each code maps to the symbol shown.
-CURRENCY_SYMBOLS: dict[str, str] = {
-    "CNY": "¥", "MYR": "RM", "SGD": "S$", "HKD": "HK$", "TWD": "NT$", "USD": "US$",
-}
-_CURRENCY_CODES = {
-    "RM": "MYR", "MYR": "MYR", "S$": "SGD", "SGD": "SGD", "HK$": "HKD", "HKD": "HKD",
-    "NT$": "TWD", "TWD": "TWD", "US$": "USD", "USD": "USD",
-}
-# A currency marker followed by an amount, anywhere in the printed string:
-# "RM38", "RM38/px", "Half RM120/ Whole RM228" (the first price is taken),
-# "S$ 12.50", "RM1,280". RM is not RMB (yuan).
-_FOREIGN_PRICE_RE = re.compile(
-    r"(?P<cur>RM(?!B)|MYR|S\$|SGD|HK\$|HKD|NT\$|TWD|US\$|USD)\s*"
-    r"(?P<num>\d{1,3}(?:,\d{3})+(?:\.\d{1,2})?|\d{1,5}(?:\.\d{1,2})?)",
-    re.IGNORECASE,
-)
-
-
-def currency_symbol(currency: str | None) -> str:
-    code = (currency or "CNY").upper()
-    return CURRENCY_SYMBOLS.get(code, f"{code} ")
-
-
-def read_price(text: str) -> tuple[float | None, str | None]:
-    """(value, currency) for a printed price string, or (None, None).
-
-    Yuan formats go through `parse_price` (currency "CNY"); a foreign marker
-    ("RM38") is read here. The currency is None only when nothing was found.
-    """
-    stripped = (text or "").strip()
-    if not stripped:
-        return None, None
-    parsed = parse_price(stripped)
-    if parsed:
-        return parsed[0], "CNY"
-    match = _FOREIGN_PRICE_RE.search(stripped)
-    if match:
-        value = float(match.group("num").replace(",", ""))
-        if 0 < value < 100000:
-            return value, _CURRENCY_CODES[match.group("cur").upper()]
-    return None, None
-
-
-def menu_currency(items) -> str:
-    """The currency most of a menu's prices are in (CNY when nothing is priced)."""
-    counts: dict[str, int] = {}
-    for item in items:
-        if item.price_value is not None:
-            code = (item.currency or "CNY").upper()
-            counts[code] = counts.get(code, 0) + 1
-    return max(counts, key=counts.get) if counts else "CNY"
-
-
 def format_price(value: float | None, currency: str = "CNY") -> str:
-    """Human-facing price label: `¥18.5`, `¥7.65`, `RM38`, `S$12.5`."""
+    """Human-facing price label: `¥18.5`, `¥7.65`, `RP 12000`."""
     if value is None:
         return ""
+    symbol = "¥" if currency.upper() == "CNY" else f"{currency.upper()} "
     text = f"{value:.2f}".rstrip("0").rstrip(".")
-    return f"{currency_symbol(currency)}{text}"
+    return f"{symbol}{text}"
 
 
-def _money(value: float, currency: str = "CNY") -> str:
-    return f"{value:g} {(currency or 'CNY').upper()}"
+def _money(value: float) -> str:
+    return f"{value:g} CNY"
 
 
 def _plural(word: str, count: int) -> str:
@@ -172,7 +118,6 @@ _unit = unit_of
 
 def _comment(item: EnrichedItem, priced: list[EnrichedItem]) -> str:
     value = item.price_value
-    cur = item.currency or "CNY"
     if value is None:
         return NO_PRICE
 
@@ -195,9 +140,9 @@ def _comment(item: EnrichedItem, priced: list[EnrichedItem]) -> str:
     if len(values) < 3:
         if len(values) <= 1:
             if unit != "portion":
-                return f"{_money(value, cur)} - the only item priced per {unit} here."
-            return f"{_money(value, cur)} - the only priced item on this menu."
-        return f"{_money(value, cur)} - too few prices on this menu to compare."
+                return f"{_money(value)} - the only item priced per {unit} here."
+            return f"{_money(value)} - the only priced item on this menu."
+        return f"{_money(value)} - too few prices on this menu to compare."
 
     median = statistics.median(values)
     group = _group_label(category, len(values), same_category)
@@ -206,7 +151,7 @@ def _comment(item: EnrichedItem, priced: list[EnrichedItem]) -> str:
     if value == low:
         tied = sum(1 for other in values if other == low)
         head = "the cheapest" if tied == 1 else f"tied for cheapest ({tied} at this price)"
-        return f"{_money(value, cur)} - {head} of {group} (median {_money(median, cur)})."
+        return f"{_money(value)} - {head} of {group} (median {_money(median)})."
     if value == high:
         tied = sum(1 for other in values if other == high)
         head = (
@@ -214,17 +159,17 @@ def _comment(item: EnrichedItem, priced: list[EnrichedItem]) -> str:
             if tied == 1
             else f"tied for most expensive ({tied} at this price)"
         )
-        return f"{_money(value, cur)} - {head} of {group} (median {_money(median, cur)})."
+        return f"{_money(value)} - {head} of {group} (median {_money(median)})."
 
     difference = value - median
     # Within a yuan of the median is "typical": spelling out "0.5 CNY above the
     # median" is technically true and useless to a customer.
     if abs(difference) <= 1.0:
-        return f"{_money(value, cur)} - about the typical price of {group} (median {_money(median, cur)})."
+        return f"{_money(value)} - about the typical price of {group} (median {_money(median)})."
     side = "below" if difference < 0 else "above"
     return (
-        f"{_money(value, cur)} - {abs(difference):g} {cur} {side} the median of {group} "
-        f"({_money(median, cur)})."
+        f"{_money(value)} - {abs(difference):g} CNY {side} the median of {group} "
+        f"({_money(median)})."
     )
 
 
@@ -252,14 +197,6 @@ def portion_label(price_raw: str | None) -> str:
     raw = (price_raw or "").replace(" ", "")
     if not raw:
         return ""
-    low = raw.lower()
-    # English units on menus outside mainland China ("RM38/px", "RM88/pc").
-    if "half" in low and "whole" in low:
-        return "half / whole"
-    if re.search(r"/(?:px|pax|person|pp)\b", low):
-        return "per person"
-    if re.search(r"/(?:pc|pcs|piece)\b", low):
-        return "per piece"
     if "半只" in raw:
         return "half bird"
     match = _PIECES_RE.search(raw.split("元", 1)[-1] if "元" in raw else raw)
@@ -279,8 +216,6 @@ def portion_label(price_raw: str | None) -> str:
 if __name__ == "__main__":
     for raw, want in [("8元/5个", "5 pcs"), ("16元14个", "14 pcs"), ("12元/15个", "15 pcs"),
                       ("8元/笼", "per basket"), ("50元半只", "half bird"), ("88例", "per plate"),
-                      ("12元/份", ""), ("15元", ""), (None, ""),
-                      ("RM38/px", "per person"), ("RM88/pc", "per piece"),
-                      ("Half RM120/ Whole RM228", "half / whole"), ("RM38", "")]:
+                      ("12元/份", ""), ("15元", ""), (None, "")]:
         assert portion_label(raw) == want, (raw, portion_label(raw), want)
     print("portion self-check: ok")

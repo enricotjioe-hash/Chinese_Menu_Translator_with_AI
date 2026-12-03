@@ -125,41 +125,6 @@ class NotesAndPortionTests(unittest.TestCase):
 
 
 # --------------------------------------------------------------------------- #
-class CurrencyTests(unittest.TestCase):
-    """A Malaysian menu printed "RM38"; the yuan-only parser kept 24 prices as text."""
-
-    def test_ringgit_and_other_currencies_are_read(self):
-        from menu_vision.pricing import read_price
-        self.assertEqual(read_price("RM38"), (38.0, "MYR"))
-        self.assertEqual(read_price("RM38/px"), (38.0, "MYR"))
-        self.assertEqual(read_price("Half RM120/ Whole RM228"), (120.0, "MYR"))
-        self.assertEqual(read_price("RM1,280"), (1280.0, "MYR"))
-        self.assertEqual(read_price("S$ 12.50"), (12.5, "SGD"))
-        self.assertEqual(read_price("12元"), (12.0, "CNY"))
-        self.assertEqual(read_price("RMB 12"), (12.0, "CNY"))  # RMB is yuan, not ringgit
-        self.assertEqual(read_price("Seasonal Price"), (None, None))
-
-    def test_a_ringgit_menu_totals_in_ringgit(self):
-        class Vision:
-            model = "fake"
-            last_usage = {}
-
-            def chat_json_messages(self, messages):
-                return [{"cn": "叉烧", "price": "RM38", "en": "Char siu", "category": "meat"},
-                        {"cn": "白饭", "price": "RM3", "en": "Rice", "category": "rice"},
-                        {"cn": "时价海鲜", "price": "Seasonal Price", "en": "Seafood", "category": "seafood"}]
-
-        result = scan_menu(jpeg(), settings=Settings(llm_api_key="k"), client=Vision())
-        self.assertEqual([i.price_display for i in result.items], ["RM38", "RM3", ""])
-        self.assertEqual({i.currency for i in result.items[:2]}, {"MYR"})
-        self.assertIn("1 price(s)", result.warnings[0])  # only "Seasonal Price" is unread
-        plan = build_plan(result.items, TasteProfile(party_size=1, budget_total=50)).plan
-        self.assertEqual(plan.currency, "MYR")
-        from menu_vision.recommend import budget_line
-        self.assertIn("RM", budget_line(plan))
-        self.assertNotIn("¥", budget_line(plan))
-
-
 class StaffPhraseTests(unittest.TestCase):
     def test_phrase_never_contains_a_blank(self):
         item = dish(1, "麻婆豆腐", en="Mapo Tofu")
