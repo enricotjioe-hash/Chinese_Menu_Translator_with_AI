@@ -523,29 +523,38 @@ def _seed_table() -> TasteProfile:
 
 
 def _table_fields() -> None:
-    """Party, budget, taste and restrictions. Always rendered inside a form."""
+    """Party, budget, taste and restrictions. Always rendered inside a form.
+
+    Row by row, so the two sides line up: each row is its own pair of columns.
+    """
     left, right = st.columns(2, gap="medium")
-    with left:
-        st.number_input("How many people?", 1, 12, key="party_size")
-        st.number_input("Total budget in ¥ (0 = no limit)", 0, 5000, step=10,
-                        key="budget_total", help="For the whole table, not per person.")
-        st.select_slider("Spice tolerance", options=[0, 1, 2, 3], key="spice_tolerance",
-                         format_func=lambda v: f"{SPICE_LABELS[v]} ({v}/3)")
-        st.checkbox("Learn my spice level from what I like", key="spice_learn")
-    with right:
-        st.checkbox("Vegetarian only", key="veg_only")
-        st.multiselect(
-            "Allergies / avoid", sorted(set(COMMON_ALLERGENS)), key="avoid",
-            help="A dish is hidden only when its allergen list names one of these. "
-                 "An unlisted allergen means unknown, not safe.",
-        )
-        st.text_area(
-            "Anything else? (e.g. no pork, halal)", key="diet_notes", height=68,
-            help="The AI review reads this, and the code then checks its "
-                 "suggestion against it.",
-        )
-        st.slider("Adventurousness", 0.0, 1.0, key="adventure", step=0.1,
-                  help="0 sticks to what you liked before; 1 pushes new dishes up.")
+    left.number_input("How many people?", 1, 12, key="party_size")
+    right.number_input("Total budget in ¥ (0 = no limit)", 0, 5000, step=10,
+                       key="budget_total", help="For the whole table, not per person.")
+    left, right = st.columns(2, gap="medium")
+    left.select_slider("Spice tolerance", options=[0, 1, 2, 3], key="spice_tolerance",
+                       format_func=lambda v: f"{SPICE_LABELS[v]} ({v}/3)")
+    right.slider("Adventurousness", 0.0, 1.0, key="adventure", step=0.1,
+                 help="0 sticks to what you liked before; 1 pushes new dishes up.")
+    left, right = st.columns(2, gap="medium")
+    left.checkbox(
+        "Learn my spice level from what I like", key="spice_learn",
+        help="When on, the spice slider is set for you from the dishes you tap "
+             "*Liked it* or *Not again* on: like spicy dishes and it goes up, like "
+             "mild ones and it goes down. Recent taps count more. Off: your slider wins.",
+    )
+    right.checkbox("Vegetarian only", key="veg_only")
+    left, right = st.columns(2, gap="medium")
+    left.multiselect(
+        "Allergies / avoid", sorted(set(COMMON_ALLERGENS)), key="avoid",
+        help="A dish is hidden only when its allergen list names one of these. "
+             "An unlisted allergen means unknown, not safe.",
+    )
+    right.text_area(
+        "Anything else? (e.g. no pork, halal)", key="diet_notes", height=68,
+        help="The AI review reads this, and the code then checks its "
+             "suggestion against it.",
+    )
 
 
 def _table_editor() -> None:
@@ -1004,6 +1013,15 @@ def _tab_plan(result: MenuResult, profile: TasteProfile, recs: Recommendation,
     if check.passed:
         _checklist(check)
     _staff_order(ids, items_by_id, key="staff_order")
+    # Likes from the order itself, so "Your taste" learns without opening All dishes.
+    with st.expander("Ate it? Tell us what you liked", icon=":material/thumb_up:"):
+        st.caption("Your next meal plans, at every restaurant, use these taps.")
+        for i in ids:
+            item = items_by_id[i]
+            with st.container(horizontal=True, vertical_alignment="center", gap="small",
+                              wrap=True):
+                st.markdown(f"**{item.cn}** {item.dish.en or ''}", width="stretch")
+                _feedback_buttons(item, "plan", result.source)
     notes = [n for n in plan.notes if "allergen" not in n]
     if notes:
         st.caption(" ".join(notes))
@@ -1112,7 +1130,10 @@ def _advanced_sidebar(settings: Settings) -> bool:
         st.subheader("Settings", icon=":material/tune:", divider=False)
         translate = st.toggle(
             "Translate and explain dishes", value=True,
-            help="Off: names and prices only, and faster. Off scans are not saved.",
+            help="On (normal): the AI reads the menu and also translates each dish, "
+                 "explains it, and guesses spice, meat and allergens, so you get a meal "
+                 "plan. Off: Chinese names and prices only. Faster, but no meal plan, and "
+                 "the scan is not saved.",
         )
         with st.expander("Model details", icon=":material/memory:"):
             if settings.llm_api_key:
