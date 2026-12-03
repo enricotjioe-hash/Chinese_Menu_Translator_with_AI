@@ -12,7 +12,10 @@ whether that proposal is allowed to reach the user:
   vegetarian-only),
 * no dish clearly conflicts with a typed note ("no pork" and 叉烧),
 * no dish is more than one level hotter than the stated tolerance,
-* the number of dishes suits the party.
+* the number of dishes suits the party,
+* the meal is not all one kind of dish when the menu offers more (added after
+  the first evaluation: the AI review fixed every halal meal but made two meals
+  less varied, because variety was not yet part of this check).
 
 A proposal that fails is sent back once with the failures listed; if it fails
 again it is rejected and the user keeps the rule-based plan. The model never
@@ -121,6 +124,19 @@ def size_bounds(party_size: int) -> tuple[int, int]:
     return max(1, math.ceil(party / 2)), min(MAX_DISHES, party + 3)
 
 
+def _category(item: EnrichedItem) -> str:
+    return (item.dish.category or "").strip().lower()
+
+
+def variety_ok(dish_ids: Sequence[int], items: Sequence[EnrichedItem]) -> bool:
+    """Not all one category, when the menu and the size of the meal allow more."""
+    by_id = {item.id: item for item in items}
+    on_menu = {_category(item) for item in items if _category(item)}
+    in_meal = {_category(by_id[i]) for i in dish_ids if i in by_id and _category(by_id[i])}
+    need = min(2, len(on_menu), len(set(dish_ids)))
+    return len(in_meal) >= need
+
+
 def check_meal(
     dish_ids: Sequence[int],
     items: Sequence[EnrichedItem],
@@ -178,6 +194,14 @@ def check_meal(
         "spice", not hot,
         "Nothing far above your spice level." if not hot
         else "Too spicy: " + ", ".join(item.cn for item in hot),
+    ))
+
+    varied = variety_ok(list(dict.fromkeys(dish_ids)), items)
+    kinds = sorted({_category(item) for item in chosen if _category(item)})
+    result.checks.append(Check(
+        "variety", varied,
+        f"{len(kinds)} kinds of dish." if varied
+        else f"Every dish is {kinds[0] if kinds else 'the same kind'}; this menu has more.",
     ))
 
     low, high = size_bounds(profile.party_size)
@@ -364,7 +388,8 @@ def _demo() -> None:
 
     bad = check_meal([1, 3], menu, halal).by_name()
     assert bad == {"valid dishes": True, "budget": False, "restrictions": True,
-                   "typed notes": False, "spice": False, "party size": True}, bad
+                   "typed notes": False, "spice": False, "variety": True,
+                   "party size": True}, bad
     good = check_meal([2, 4], menu, halal)
     assert good.passed and good.total == 27, good.checks
     assert not check_meal([2, 2], menu, halal).by_name()["valid dishes"]

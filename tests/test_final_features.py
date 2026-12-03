@@ -223,6 +223,19 @@ class MealCheckTests(unittest.TestCase):
         self.assertFalse(check_meal([2, 4], MENU, egg).by_name()["restrictions"])
 
 
+class VarietyTests(unittest.TestCase):
+    def test_one_kind_of_dish_fails_when_the_menu_has_more(self):
+        menu = [dish(1, "牛肉面", category="noodle"), dish(2, "鸡肉面", category="noodle"),
+                dish(3, "清炒时蔬", category="vegetable")]
+        two = TasteProfile(party_size=2)
+        self.assertFalse(check_meal([1, 2], menu, two).by_name()["variety"])
+        self.assertTrue(check_meal([1, 3], menu, two).by_name()["variety"])
+
+    def test_a_one_course_menu_cannot_fail_variety(self):
+        menu = [dish(1, "牛肉面", category="noodle"), dish(2, "鸡肉面", category="noodle")]
+        self.assertTrue(check_meal([1, 2], menu, TasteProfile(party_size=2)).by_name()["variety"])
+
+
 class ReviewTests(unittest.TestCase):
     halal = TasteProfile(party_size=2, budget_total=30, spice_tolerance=1, dietary_notes="halal")
 

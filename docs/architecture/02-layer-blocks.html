@@ -49,17 +49,17 @@
     </g>
     <text x="150" y="219" font-size="14.5" font-weight="650" fill="#1d2f4a">Photo &amp; sample picker</text>
     <text x="150" y="241" font-size="12.1" fill="#62738c">upload a board photo, or pick one of</text>
-    <text x="150" y="259" font-size="12.1" fill="#62738c">four bundled test menus</text>
+    <text x="150" y="259" font-size="12.1" fill="#62738c">eight pre-scanned saved menus</text>
 
-    <text x="492" y="219" font-size="14.5" font-weight="650" fill="#1d2f4a">Plan tab</text>
-    <text x="492" y="241" font-size="12.1" fill="#62738c">the meal, the budget maths,</text>
-    <text x="492" y="259" font-size="12.1" fill="#62738c">follow-up questions</text>
+    <text x="492" y="219" font-size="14.5" font-weight="650" fill="#1d2f4a">Meal plan · AI review</text>
+    <text x="492" y="241" font-size="12.1" fill="#62738c">the meal, the code checklist,</text>
+    <text x="492" y="259" font-size="12.1" fill="#62738c">an AI suggestion the code re-checks</text>
 
-    <text x="834" y="219" font-size="14.5" font-weight="650" fill="#1d2f4a">Dishes · Price · Classification</text>
-    <text x="834" y="241" font-size="12.1" fill="#62738c">per-dish detail panels and</text>
-    <text x="834" y="259" font-size="12.1" fill="#62738c">sorted tables</text>
+    <text x="834" y="219" font-size="14.5" font-weight="650" fill="#1d2f4a">Dishes · Show staff · Price</text>
+    <text x="834" y="241" font-size="12.1" fill="#62738c">per-dish cards with fact-check notes,</text>
+    <text x="834" y="259" font-size="12.1" fill="#62738c">a Chinese phrase card for the waiter</text>
 
-    <text x="1176" y="219" font-size="14.5" font-weight="650" fill="#1d2f4a">Your table · Behind the scenes</text>
+    <text x="1176" y="219" font-size="14.5" font-weight="650" fill="#1d2f4a">Your table · How it was read</text>
     <text x="1176" y="241" font-size="12.1" fill="#62738c">party size, budget, restrictions,</text>
     <text x="1176" y="259" font-size="12.1" fill="#62738c">taste memory, timings and tokens</text>
   </g>
@@ -87,19 +87,19 @@
     <text x="150" y="419" font-size="15" font-weight="700" fill="#1d2f4a">scan_menu()</text>
     <text x="150" y="444" font-size="12.2" fill="#62738c">photo bytes in, MenuResult out</text>
     <text x="150" y="466" font-size="11.6" fill="#8895a8">synchronous · threadpool-friendly</text>
-    <text x="150" y="486" font-size="11.6" fill="#8895a8">validates, batches, annotates</text>
+    <text x="150" y="486" font-size="11.6" fill="#8895a8">reads, fact-checks, annotates</text>
     <text x="150" y="510" font-size="11.4" font-weight="600" fill="#5a5a9e">→ EnrichedItem[ ]</text>
 
     <text x="492" y="419" font-size="15" font-weight="700" fill="#1d2f4a">Vision extractor</text>
     <text x="492" y="444" font-size="12.2" fill="#62738c">encode + one multimodal call</text>
-    <text x="492" y="466" font-size="11.6" fill="#8895a8">reads the board and explains each dish</text>
-    <text x="492" y="486" font-size="11.6" fill="#8895a8">the only reader · ~87 s · no coordinates</text>
+    <text x="492" y="466" font-size="11.6" fill="#8895a8">reads dishes, prices and menu rules</text>
+    <text x="492" y="486" font-size="11.6" fill="#8895a8">then the code fact-checks every guess</text>
     <text x="492" y="510" font-size="11.4" font-weight="600" fill="#5a5a9e">→ items, prices, dish info</text>
 
-    <text x="834" y="419" font-size="15" font-weight="700" fill="#1d2f4a">Pricing · Meal builder</text>
+    <text x="834" y="419" font-size="15" font-weight="700" fill="#1d2f4a">Meal builder · AI review</text>
     <text x="834" y="444" font-size="12.2" fill="#62738c">parse, compare, then fill the table</text>
-    <text x="834" y="466" font-size="11.6" fill="#8895a8">8-component score · hard filters</text>
-    <text x="834" y="486" font-size="11.6" fill="#8895a8">only the user's own filters exclude</text>
+    <text x="834" y="466" font-size="11.6" fill="#8895a8">AI may propose a better meal;</text>
+    <text x="834" y="486" font-size="11.6" fill="#8895a8">code re-checks it, 1 retry, else reject</text>
     <text x="834" y="510" font-size="11.4" font-weight="600" fill="#5a5a9e">→ plan, shortlist, price table</text>
 
     <text x="1176" y="419" font-size="15" font-weight="700" fill="#1d2f4a">Advisor</text>
@@ -132,12 +132,12 @@
     <text x="150" y="745" font-size="11.6" fill="#8895a8">reasoning held at low for latency</text>
 
     <text x="606" y="680" font-size="15" font-weight="700" fill="#1d2f4a">glm-5.3-flash</text>
-    <text x="606" y="703" font-size="12.2" fill="#62738c">prose for the advisor, on demand</text>
-    <text x="606" y="725" font-size="11.6" fill="#8895a8">reached only if the computed answer is thin</text>
+    <text x="606" y="703" font-size="12.2" fill="#62738c">advisor answers and the AI meal review</text>
+    <text x="606" y="725" font-size="11.6" fill="#8895a8">on demand: thin answers, or the review button</text>
     <text x="606" y="745" font-size="11.6" fill="#8895a8">reasoning always on — cannot be disabled</text>
 
     <text x="1062" y="680" font-size="15" font-weight="700" fill="#1d2f4a">No model at all</text>
-    <text x="1062" y="703" font-size="12.2" fill="#62738c">pricing, scoring, filtering, budget</text>
+    <text x="1062" y="703" font-size="12.2" fill="#62738c">pricing, scoring, fact check, meal checks</text>
     <text x="1062" y="725" font-size="11.6" fill="#8895a8">pure Python — deterministic, unit-tested</text>
     <text x="1062" y="745" font-size="11.6" fill="#8895a8">anything arithmetic is never asked of an LLM</text>
   </g>
@@ -176,10 +176,10 @@
 
     <text x="598" y="949" font-size="13.2" font-weight="650" fill="#1d2f4a">JSON repair + retry</text>
     <text x="598" y="971" font-size="11.6" fill="#62738c">backoff · proxy fallback</text>
-    <text x="902" y="949" font-size="13.2" font-weight="650" fill="#1d2f4a">Plain JSON storage</text>
-    <text x="902" y="971" font-size="11.6" fill="#62738c">profile.json · events.jsonl</text>
+    <text x="902" y="949" font-size="13.2" font-weight="650" fill="#1d2f4a">JSON + SQLite storage</text>
+    <text x="902" y="971" font-size="11.6" fill="#62738c">profile · events · menus.db</text>
     <text x="1206" y="949" font-size="13.2" font-weight="650" fill="#1d2f4a">unittest</text>
-    <text x="1206" y="971" font-size="11.6" fill="#62738c">162 tests + AppTest smoke</text>
+    <text x="1206" y="971" font-size="11.6" fill="#62738c">184 tests + AppTest page runs</text>
   </g>
 
   <!-- footer -->

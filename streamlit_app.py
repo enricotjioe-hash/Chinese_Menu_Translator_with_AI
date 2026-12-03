@@ -105,6 +105,7 @@ CHECK_LABELS = {
     "restrictions": "Allergens / vegetarian",
     "typed notes": "Your notes",
     "spice": "Spice",
+    "variety": "Variety",
     "party size": "Enough food",
 }
 

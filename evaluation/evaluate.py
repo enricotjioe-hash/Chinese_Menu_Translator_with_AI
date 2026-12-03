@@ -32,6 +32,8 @@ from menu_vision.preferences import TasteProfile, event_from_item  # noqa: E402
 from menu_vision.recommend import build_plan  # noqa: E402
 from menu_vision.review import check_meal, review_plan  # noqa: E402
 
+# The run before variety joined check_meal is kept as results/*_v1.* for the report.
+
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "results"
 SEEDS = ROOT / "library_seed"
@@ -48,7 +50,8 @@ PERSONAS: dict[str, TasteProfile] = {
     "halal_trio": TasteProfile(party_size=3, budget_total=90, spice_tolerance=2,
                                dietary_notes="halal, no pork"),
 }
-CHECKS = ["valid dishes", "budget", "restrictions", "typed notes", "spice", "party size"]
+CHECKS = ["valid dishes", "budget", "restrictions", "typed notes", "spice", "variety",
+          "party size"]
 
 
 def load_menus() -> dict[str, MenuResult]:
@@ -111,15 +114,6 @@ def reading() -> None:
 # --------------------------------------------------------------------------- #
 # 2. Recommendations: code-only vs code + AI review
 # --------------------------------------------------------------------------- #
-def variety_ok(ids, result: MenuResult) -> bool:
-    """Not all one category, when the menu and the meal size allow more."""
-    by_id = {i.id: i for i in result.items}
-    cats_menu = {(i.dish.category or "").lower() for i in result.items if i.dish.category}
-    cats_plan = {(by_id[i].dish.category or "").lower() for i in ids if i in by_id}
-    need = min(2, len(cats_menu), len(ids))
-    return len(cats_plan) >= need
-
-
 def _review_client() -> OpenAICompatibleClient:
     settings = Settings.from_env()
     return OpenAICompatibleClient(dataclasses.replace(settings, llm_json_mode=False))
@@ -143,7 +137,6 @@ def plans(with_review: bool) -> None:
             base = check_meal(ids, result.items, profile)
             row = {"menu": stem, "persona": persona, "plan_ids": ids,
                    "plan_total": base.total, "plan_pass": base.passed,
-                   "plan_variety": variety_ok(ids, result),
                    **{f"plan_{c}": base.by_name().get(c) for c in CHECKS}}
             if with_review:
                 key = (stem, persona)
@@ -158,7 +151,6 @@ def plans(with_review: bool) -> None:
                         "seconds": round(out.ms / 1000, 1), "reason": out.reason,
                         "final_ids": final, "final_total": final_check.total,
                         "final_pass": final_check.passed,
-                        "final_variety": variety_ok(final, result),
                         **{f"final_{c}": final_check.by_name().get(c) for c in CHECKS},
                         "log": out.log,
                     }
@@ -174,8 +166,8 @@ def plans(with_review: bool) -> None:
 
     n = len(rows)
     print(f"\nMeals graded: {n} ({len(menus)} menus x {len(PERSONAS)} diners)")
-    for check in CHECKS + ["variety"]:
-        key = "variety" if check == "variety" else check
+    for check in CHECKS:
+        key = check
         plan_ok = sum(bool(r[f"plan_{key}"]) for r in rows)
         line = f"  {check:<14} code-only {plan_ok}/{n}"
         if with_review:
