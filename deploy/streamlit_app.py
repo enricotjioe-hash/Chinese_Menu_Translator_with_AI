@@ -589,7 +589,9 @@ def _header(result: MenuResult, meta: dict, has_key: bool) -> None:
     image_bytes = meta.get("image")
     st.markdown(f"## {meta.get('restaurant') or 'This menu'}")
     with st.container(horizontal=True, gap="xsmall", wrap=True):
-        st.badge(_plural(stats["items"], "dish", "dishes"), color="primary",
+        # "red", not "primary": the theme's red is lightened for dark mode, the
+        # primary is not (2.7:1 on the dark background).
+        st.badge(_plural(stats["items"], "dish", "dishes"), color="red",
                  icon=":material/restaurant:")
         if stats["priced"]:
             span = (f"¥{stats['price_min']:g}–{stats['price_max']:g}"
