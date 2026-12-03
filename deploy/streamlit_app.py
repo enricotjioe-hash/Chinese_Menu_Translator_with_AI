@@ -127,7 +127,7 @@ def _page_setup() -> None:
             max-width: 1100px !important;
           }
           .staff-card {
-            border: 2px solid var(--st-primary-color, #A6402D); border-radius: 10px;
+            border: 2px solid #18806A; border-radius: 12px;
             padding: 0.9rem 1rem; text-align: center; margin: 0.25rem 0 0.5rem;
           }
           .staff-card .big { font-size: 2.1rem; font-weight: 700; line-height: 1.25; }
@@ -142,18 +142,40 @@ def _page_setup() -> None:
           [data-testid="stAlert"]:has([data-testid="stAlertContentWarning"]),
           [data-testid="stAlert"]:has([data-testid="stAlertContentWarning"]) * {
             color: inherit !important; }
-          .mv-brand { font-family: serif; font-weight: 700; font-size: 1.3rem; }
+          /* The active tab keeps a jade underline but its text uses the ink colour:
+             dark-mode jade cannot pass 4.5:1 both as button fill and as text. */
+          [role="tab"][aria-selected="true"],
+          [role="tab"][aria-selected="true"] p { color: inherit !important; }
+          [role="tab"][aria-selected="true"] p { font-weight: 650; }
+          /* Brand: a small jade 菜 seal and the name. Quiet; the slip is the loud part. */
+          .mv-brand { display: flex; align-items: center; gap: 0.6rem; margin: 0; }
+          .mv-brand .seal { display: inline-grid; place-items: center; flex: none;
+            width: 2.1rem; height: 2.1rem; border-radius: 9px; background: #0B6B57;
+            color: #FFFFFF; font-weight: 700; font-size: 1.2rem; }
+          .mv-brand .name { font-weight: 750; font-size: 1.25rem; letter-spacing: -0.01em; }
+          .mv-brand.big .seal { width: 2.8rem; height: 2.8rem; font-size: 1.6rem; border-radius: 12px; }
+          .mv-brand.big .name { font-size: 2rem; }
+          /* The order slip: the one bold element. Total on top, a tear line, the dishes. */
+          .slip { border: 1px solid rgba(24, 128, 106, 0.35); border-radius: 14px;
+            background: rgba(24, 128, 106, 0.05); padding: 0 1rem 0.15rem; margin: 0.2rem 0 0.6rem; }
+          .slip-head { display: flex; flex-wrap: wrap; align-items: baseline;
+            justify-content: space-between; gap: 0.2rem 1rem; padding: 0.9rem 0 0.75rem;
+            border-bottom: 2px dashed rgba(24, 128, 106, 0.45); }
+          .slip-head .total { font-size: 2.1rem; font-weight: 750; line-height: 1.05;
+            letter-spacing: -0.01em; }
+          .slip-head .meta { opacity: 0.85; }
+          .slip .order-list li:last-child { border-bottom: none; }
           .order-sum { display: flex; flex-wrap: wrap; align-items: baseline;
-            gap: 0.2rem 0.9rem; padding: 0.85rem 1rem; border-radius: 10px;
-            background: rgba(166, 64, 45, 0.07); margin: 0.2rem 0 0.4rem; }
+            gap: 0.2rem 0.9rem; padding: 0.85rem 1rem; border-radius: 12px;
+            background: rgba(24, 128, 106, 0.07); margin: 0.2rem 0 0.4rem; }
           .order-sum .total { font-size: 1.9rem; font-weight: 700; line-height: 1.1; }
           .order-sum .meta { opacity: 0.8; }
           .order-list { list-style: none; margin: 0.1rem 0 0.6rem !important;
             padding: 0 !important; }
           .order-list li { margin: 0 !important; }
           .order-list li { display: flex; justify-content: space-between; gap: 1rem;
-            padding: 0.7rem 0.1rem; border-bottom: 1px solid rgba(128, 112, 100, 0.25); }
-          .order-list .cn { font-weight: 700; font-size: 1.08rem; }
+            padding: 0.75rem 0.1rem; border-bottom: 1px solid rgba(110, 130, 122, 0.25); }
+          .order-list .cn { font-weight: 700; font-size: 1.15rem; letter-spacing: 0.01em; }
           .order-list .en { font-size: 0.88rem; opacity: 0.8; }
           .order-list .why { font-size: 0.8rem; opacity: 0.72; margin-top: 0.1rem; }
           .order-list .price { font-weight: 700; white-space: nowrap; text-align: right; }
@@ -176,7 +198,7 @@ _page_setup()
 # --------------------------------------------------------------------------- #
 def _mat() -> tuple[int, int, int]:
     """Mat colour behind a thumbnail: one step off the page in either theme."""
-    return (36, 30, 25) if st.context.theme.get("type") == "dark" else (244, 239, 230)
+    return (26, 35, 32) if st.context.theme.get("type") == "dark" else (242, 246, 244)
 
 
 def _fit(size: tuple[int, int], max_width: int, max_height: int) -> tuple[int, int]:
@@ -327,9 +349,11 @@ def _brand(compact: bool = False) -> None:
     if compact:
         # Once a menu is open the page is about that menu: the name stays as a
         # quiet anchor and the tagline goes.
-        st.html('<div class="mv-brand">Menu Vision</div>')
+        st.html('<div class="mv-brand"><span class="seal" aria-hidden="true">菜</span>'
+                '<span class="name">Menu Vision</span></div>')
         return
-    st.markdown("# Menu Vision")
+    st.html('<h1 class="mv-brand big"><span class="seal" aria-hidden="true">菜</span>'
+            '<span class="name">Menu Vision</span></h1>')
     st.markdown(
         "Point your phone at a Chinese menu. See what every dish is, what to order "
         "for your table, and how to ask for it."
@@ -449,7 +473,7 @@ def _table_summary() -> str:
         parts.append("avoid " + ", ".join(state["avoid"]))
     if str(state.get("diet_notes", "")).strip():
         parts.append(f"“{str(state['diet_notes']).strip()[:24]}”")
-    return " · ".join(parts)
+    return ", ".join(parts)
 
 
 def _table_settings(compact: bool = False) -> TasteProfile:
@@ -589,14 +613,13 @@ def _header(result: MenuResult, meta: dict, has_key: bool) -> None:
     image_bytes = meta.get("image")
     st.markdown(f"## {meta.get('restaurant') or 'This menu'}")
     with st.container(horizontal=True, gap="xsmall", wrap=True):
-        # "red", not "primary": the theme's red is lightened for dark mode, the
-        # primary is not (2.7:1 on the dark background).
-        st.badge(_plural(stats["items"], "dish", "dishes"), color="red",
+        # Neutral grey: red is kept for spice and warnings, so it always means "careful".
+        st.badge(_plural(stats["items"], "dish", "dishes"), color="gray",
                  icon=":material/restaurant:")
         if stats["priced"]:
             span = (f"¥{stats['price_min']:g}–{stats['price_max']:g}"
                     if stats["priced"] > 1 else f"¥{stats['price_min']:g}")
-            st.badge(span, color="orange")
+            st.badge(span, color="gray", icon=":material/payments:")
         else:
             st.badge("no prices printed", color="gray")
         fact = result.metrics.get("fact_check") or {}
@@ -799,6 +822,11 @@ def _checklist(check: MealCheck) -> None:
 
 def _order_list(ids, items_by_id: dict[int, EnrichedItem], why: dict[int, str] | None = None) -> None:
     """The order as a plain list: Chinese name, English, price. No card per dish."""
+    st.html(_order_list_html(ids, items_by_id, why))
+
+
+def _order_list_html(ids, items_by_id: dict[int, EnrichedItem],
+                     why: dict[int, str] | None = None) -> str:
     rows = []
     for item_id in ids:
         item = items_by_id.get(item_id)
@@ -816,7 +844,7 @@ def _order_list(ids, items_by_id: dict[int, EnrichedItem], why: dict[int, str] |
             + (f'<span class="unit">{html.escape(unit)}</span>' if unit else "")
             + "</div></li>"
         )
-    st.html(f'<ul class="order-list">{"".join(rows)}</ul>')
+    return f'<ul class="order-list">{"".join(rows)}</ul>'
 
 
 def _staff_order(ids, items_by_id: dict[int, EnrichedItem], key: str) -> None:
@@ -906,10 +934,12 @@ def _tab_plan(result: MenuResult, profile: TasteProfile, recs: Recommendation,
         meta.append(f"budget ¥{plan.budget:g}")
     if plan.unpriced_count:
         meta.append(f"{plan.unpriced_count} without a printed price")
-    st.html(f'<div class="order-sum"><span class="total">{html.escape(total)}</span>'
-            f'<span class="meta">{html.escape(" · ".join(meta))}</span></div>')
 
-    _checklist(check_meal(list(ids), result.items, profile))
+    # Problems go above the slip, where they cannot be missed; an all-clear goes
+    # under it as one quiet line.
+    check = check_meal(list(ids), result.items, profile)
+    if not check.passed:
+        _checklist(check)
     if recs.unknown_allergen_ids and profile.avoid_allergens:
         st.warning("Some dishes list no allergens. That means unknown, not safe: ask the "
                    "staff before ordering.", icon=":material/warning:")
@@ -920,7 +950,14 @@ def _tab_plan(result: MenuResult, profile: TasteProfile, recs: Recommendation,
                  if r.polarity == "pro" and r.component != "budget"), "")
         for i in ids if i in scored
     }
-    _order_list(ids, items_by_id, why)
+    st.html(
+        '<div class="slip"><div class="slip-head">'
+        f'<span class="total">{html.escape(total)}</span>'
+        f'<span class="meta">{html.escape(", ".join(meta))}</span></div>'
+        f"{_order_list_html(ids, items_by_id, why)}</div>"
+    )
+    if check.passed:
+        _checklist(check)
     _staff_order(ids, items_by_id, key="staff_order")
     notes = [n for n in plan.notes if "allergen" not in n]
     if notes:
@@ -1027,7 +1064,7 @@ def _tab_how(result: MenuResult, image_bytes: bytes | None) -> None:
 # --------------------------------------------------------------------------- #
 def _advanced_sidebar(settings: Settings) -> bool:
     with st.sidebar:
-        st.subheader("Advanced", icon=":material/tune:", divider=False)
+        st.subheader("Settings", icon=":material/tune:", divider=False)
         translate = st.toggle(
             "Translate and explain dishes", value=True,
             help="Off: names and prices only, and faster. Off scans are not saved.",
@@ -1045,7 +1082,7 @@ def _memory_sidebar(stated: TasteProfile) -> None:
     events = _events()
     derived = derive_profile(events, stated)
     with st.sidebar:
-        st.subheader("What I have learned", icon=":material/history:", divider=False)
+        st.subheader("Your taste", icon=":material/favorite:", divider=False)
         if st.session_state.get("last_feedback"):
             st.success(st.session_state["last_feedback"], icon=":material/check:")
         if not events:
