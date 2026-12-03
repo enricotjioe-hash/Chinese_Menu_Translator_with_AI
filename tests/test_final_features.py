@@ -300,6 +300,25 @@ class FeedbackLoopTests(unittest.TestCase):
         self.assertNotEqual(first, second)
 
 
+class NotesInPlanTests(unittest.TestCase):
+    """A typed note ("no pork") shapes the rule plan itself, not only the AI review."""
+
+    def test_no_pork_note_keeps_pork_out_of_the_plan(self):
+        items = [dish(1, "肉夹馍", 12, vegetarian=False), dish(2, "经典炸酱面", 18, vegetarian=False),
+                 dish(3, "番茄鸡蛋面", 16, vegetarian=True), dish(4, "凉皮", 12, vegetarian=True),
+                 dish(5, "红烧牛肉面", 20, vegetarian=False, ingredients=["beef"])]
+        for item in items[:2]:
+            item.dish.ingredients = ["pork"]
+        profile = TasteProfile(party_size=2, dietary_notes="No pork")
+        rec = build_plan(items, profile)
+        ids = [slot.item_id for slot in rec.plan.slots]
+        self.assertTrue(ids)
+        self.assertFalse({1, 2} & set(ids))
+        self.assertTrue(check_meal(ids, items, profile).passed)
+        reasons = {d.item_id: d.excluded_reason for d in rec.excluded}
+        self.assertIn("your note rules it out", reasons[1])
+
+
 class TimeoutTests(unittest.TestCase):
     """A read timeout is not retried: the same long job would only start over."""
 

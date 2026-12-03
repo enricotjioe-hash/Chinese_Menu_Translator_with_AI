@@ -348,15 +348,22 @@ def _allergen_overlap(item: EnrichedItem, avoid: Sequence[str]) -> str | None:
 def hard_exclusion(item: EnrichedItem, profile: TasteProfile) -> str | None:
     """The sentence explaining why this dish is out, or None.
 
-    Only two things exclude: an allergen the menu names, and meat when the user
-    asked for vegetarian. Everything else is a score, because everything else can
-    be worked around at the table.
+    Three things exclude: an allergen the menu names, meat when the user asked
+    for vegetarian, and a food their typed note rules out ("no pork", "halal").
+    Everything else is a score, because everything else can be worked around at
+    the table. The note rule is the same one the meal check uses, so the plan
+    never contains a dish the check would then flag.
     """
     overlap = _allergen_overlap(item, profile.avoid_allergens)
     if overlap:
         return f"Contains {overlap}, which you asked to avoid."
     if profile.vegetarian_only and item.dish.vegetarian is False:
         return "Contains meat or fish, and you asked for vegetarian."
+    if profile.dietary_notes:
+        from .review import note_conflict, note_restrictions  # review imports this module
+        clash = note_conflict(item, note_restrictions(profile.dietary_notes))
+        if clash:
+            return f"Has {clash}, and your note rules it out."
     return None
 
 

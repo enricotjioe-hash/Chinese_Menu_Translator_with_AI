@@ -17,8 +17,8 @@
   "verdict": "change",
   "accepted": true,
   "attempts": 1,
-  "seconds": 18.6,
-  "reason": "The hot and sour shredded potato is spice level 2, which is hotter than your mild (level 1) preference. The green pepper and pork rice bowl is a full meal for one, matches your spice level, and fits your 20 yuan budget.",
+  "seconds": 11.2,
+  "reason": "The Hot and Sour Shredded Potato is a spice level 2 dish, hotter than your stated tolerance of 1. I suggest the Green Bell Pepper and Pork Slice Rice Bowl instead — mild, filling, and comfortably within your 20元 budget.",
   "final_ids": [
    5
   ],
@@ -55,20 +55,19 @@
   "plan_spice": true,
   "plan_variety": true,
   "plan_party size": true,
-  "verdict": "keep",
+  "verdict": "change",
   "accepted": true,
   "attempts": 1,
-  "seconds": 25.9,
-  "reason": "The current plan already suits your table: six varied rice bowls (vegetarian and meat options) totaling 77 CNY within your 80 CNY budget, no allergen conflicts, and only one mildly spicy dish alongside mild ones.",
+  "seconds": 43.5,
+  "reason": "The plan included Hot and Sour Shredded Potato (酸辣土豆丝), which is spicier than your table's spice tolerance, and six rice bowls is more than four people need. We replaced it with a milder, more varied set: tomato and egg, wood ear pork, celery with shredded pork, braised fish, and green pepper beef rice bowls — five dishes, 73元 total, all within your 80元 budget.",
   "final_ids": [
-   2,
    3,
-   1,
-   10,
    4,
-   9
+   10,
+   18,
+   21
   ],
-  "final_total": 77.0,
+  "final_total": 73.0,
   "final_pass": true,
   "final_valid dishes": true,
   "final_budget": true,
@@ -78,7 +77,7 @@
   "final_variety": true,
   "final_party size": true,
   "log": [
-   "attempt 1: keep [2, 3, 1, 10, 4, 9]"
+   "attempt 1: change [3, 4, 10, 18, 21]"
   ]
  },
  {
@@ -101,8 +100,8 @@
   "verdict": "keep",
   "accepted": true,
   "attempts": 1,
-  "seconds": 7.2,
-  "reason": "The current plan is all vegetarian with a mild-spicy hot and sour potato plus two rice bowls, totaling 35 CNY which fits your 60 CNY budget for two people. No avoided allergens are involved and variety is good, so no changes are needed.",
+  "seconds": 5.3,
+  "reason": "The current meal works well: all three dishes (Hot and Sour Shredded Potato, Bitter Melon and Egg Rice Bowl, Tomato and Egg Rice Bowl) are vegetarian, the spiciest is within your tolerance, three dishes comfortably feed two people, and the total of 35 CNY is well under your 60 CNY budget.",
   "final_ids": [
    1,
    2,
@@ -142,8 +141,8 @@
   "verdict": "keep",
   "accepted": true,
   "attempts": 1,
-  "seconds": 12.3,
-  "reason": "The plan fits your table well: it costs 53元 (under your 60元 budget), nothing contains peanut or shellfish, the spiciest dish is level 1 which matches your tolerance, and the four different rice bowls give you both vegetarian and meat choices with plenty of food for two.",
+  "seconds": 18.6,
+  "reason": "This plan already suits your table: the four different rice bowls total 53元 (within your 60元 budget), none contains peanut or shellfish, the only mildly spicy dish is level 1 which matches your tolerance, and four bowls comfortably feed two people.",
   "final_ids": [
    2,
    3,
@@ -170,23 +169,23 @@
    1,
    2,
    3,
-   10,
-   16
+   18,
+   20
   ],
-  "plan_total": 64.0,
-  "plan_pass": false,
+  "plan_total": 68.0,
+  "plan_pass": true,
   "plan_valid dishes": true,
   "plan_budget": true,
   "plan_restrictions": true,
-  "plan_typed notes": false,
+  "plan_typed notes": true,
   "plan_spice": true,
   "plan_variety": true,
   "plan_party size": true,
-  "verdict": "change",
+  "verdict": "keep",
   "accepted": true,
   "attempts": 1,
-  "seconds": 18.5,
-  "reason": "The current plan includes two pork dishes (Celery and Shredded Pork Rice Bowl, Pickled Cabbage and Pork Intestine Rice Bowl), which breaks your halal/no-pork request. We swapped them for a beef rice bowl and a fish rice bowl, keeping everything else and staying well under budget.",
+  "seconds": 12.9,
+  "reason": "The plan works well: every dish is pork-free and suitable for a halal table (shredded potato, egg rice bowls, braised fish fillet, bitter melon beef), the spice level fits your tolerance, five dishes comfortably feed three people, and the total of 68元 stays within the 90元 budget.",
   "final_ids": [
    1,
    2,
@@ -204,7 +203,7 @@
   "final_variety": true,
   "final_party size": true,
   "log": [
-   "attempt 1: change [1, 2, 3, 18, 20]"
+   "attempt 1: keep [1, 2, 3, 18, 20]"
   ]
  },
  {
@@ -227,8 +226,8 @@
   "verdict": "keep",
   "accepted": true,
   "attempts": 1,
-  "seconds": 16.3,
-  "reason": "Your three skewers are all within your mild spice level, respect every restriction, and mix vegetable and meat options for one person at a reasonable cost.",
+  "seconds": 11.1,
+  "reason": "The plan suits a single diner well: Grilled Wheat Gluten, Grilled Corn and Grilled Ham Sausage give a mild (spice level 1 or below), varied mix of meat and vegetables with no allergen conflicts and fits the 20 CNY budget.",
   "final_ids": [
    14,
    18,
@@ -270,8 +269,8 @@
   "verdict": "keep",
   "accepted": true,
   "attempts": 1,
-  "seconds": 16.0,
-  "reason": "The plan works well for your table: every dish is mild (spice level 1 or below), nothing conflicts with your restrictions, and it offers a balanced mix of chicken, ham sausage, tofu, gluten, corn, and chives for four people within budget.",
+  "seconds": 9.6,
+  "reason": "The plan already suits your table of four: every dish is mild or no-spice within your tolerance, there's a good mix of meat (chicken skewers, ham sausage) and vegetables (corn, chives, wheat gluten, tofu) in generous variety, and nothing conflicts with any restriction. Keep it as is.",
   "final_ids": [
    14,
    18,
@@ -314,8 +313,8 @@
   "verdict": "keep",
   "accepted": true,
   "attempts": 1,
-  "seconds": 6.6,
-  "reason": "The plan is fully vegetarian, well within your spice tolerance, and offers good variety (gluten, tofu, corn, chives) that comfortably feeds two.",
+  "seconds": 9.0,
+  "reason": "The plan works well for a vegetarian table: Grilled Wheat Gluten, Grilled Corn, Grilled Tofu, and Grilled Chinese Chives are all meat-free, mild in spice, allergen-safe for you, and give good variety for two people within budget.",
   "final_ids": [
    14,
    18,
@@ -356,8 +355,8 @@
   "verdict": "keep",
   "accepted": true,
   "attempts": 1,
-  "seconds": 13.2,
-  "reason": "The current plan avoids peanut and shellfish, keeps every dish at or below your spice level, and offers a nice mix of meat and vegetable skewers for two people within budget, so it works as is.",
+  "seconds": 17.1,
+  "reason": "The plan suits your table: Grilled Wheat Gluten, Grilled Corn, Grilled Ham Sausage, and Grilled Tofu are all mild (spice level 1 or less), contain no peanut or shellfish, and offer a good meat-and-vegetable variety for two people within budget.",
   "final_ids": [
    14,
    18,
@@ -384,29 +383,29 @@
    14,
    18,
    5,
-   28,
+   13,
    24
   ],
   "plan_total": null,
-  "plan_pass": false,
+  "plan_pass": true,
   "plan_valid dishes": true,
   "plan_budget": true,
   "plan_restrictions": true,
-  "plan_typed notes": false,
+  "plan_typed notes": true,
   "plan_spice": true,
   "plan_variety": true,
   "plan_party size": true,
-  "verdict": "change",
+  "verdict": "keep",
   "accepted": true,
   "attempts": 1,
-  "seconds": 22.5,
-  "reason": "The current plan includes ham sausage (dish 28), which is pork and conflicts with your halal/no-pork request. We swapped it for grilled lamb skewers, keeping the rest of the meal which fits your spice tolerance and group size.",
+  "seconds": 19.3,
+  "reason": "The plan already suits your table: the grilled lamb cartilage and grilled chicken feet bring halal-friendly meat with no pork, while the grilled wheat gluten, grilled corn, and grilled tofu add variety, and nothing is spicier than your level 2 tolerance. Keep it as is.",
   "final_ids": [
    14,
    18,
    5,
-   24,
-   1
+   13,
+   24
   ],
   "final_total": null,
   "final_pass": true,
@@ -418,7 +417,7 @@
   "final_variety": true,
   "final_party size": true,
   "log": [
-   "attempt 1: change [14, 18, 5, 24, 1]"
+   "attempt 1: keep [14, 18, 5, 13, 24]"
   ]
  },
  {
@@ -439,8 +438,8 @@
   "verdict": "keep",
   "accepted": true,
   "attempts": 1,
-  "seconds": 4.5,
-  "reason": "Your plan already works: the only dish on the menu is safely within your 20元 budget, mild enough for your spice level, and fits one person.",
+  "seconds": 5.2,
+  "reason": "The table has no restrictions, and the only dish on offer, Extra Creamy Buffalo Milk Double-Skin Milk Custard, is mild, affordable at 7.65元, and well within the 20元 budget for one person.",
   "final_ids": [
    1
   ],
@@ -475,8 +474,8 @@
   "verdict": "keep",
   "accepted": true,
   "attempts": 1,
-  "seconds": 9.1,
-  "reason": "The custard fits your budget and needs, and since the menu only offers this one dish, it is the best possible meal for your table.",
+  "seconds": 10.0,
+  "reason": "The Double-Skin Milk Custard is the only dish on this menu, so no alternative or larger selection can be built from it; it fits your budget and restrictions, but one portion won't feed four, so please order several servings of it.",
   "final_ids": [
    1
   ],
@@ -509,8 +508,8 @@
   "verdict": "keep",
   "accepted": true,
   "attempts": 1,
-  "seconds": 22.1,
-  "reason": "We can't build a meal for you here: the only dish on this menu (the buffalo-milk double-skin custard) is marked non-vegetarian, so adding it would break your vegetarian-only requirement. The safest recommendation is an empty order from this menu - please choose a restaurant with vegetarian dishes.",
+  "seconds": 9.6,
+  "reason": "Your table is vegetarian-only, but the only dish on this menu, the Extra Creamy Buffalo Milk Double-Skin Milk Custard (超浓水牛奶双皮奶), is marked non-vegetarian, so no dish on this menu can be safely recommended. You may want to pick a different restaurant or ask the staff if a vegetarian version can be made.",
   "final_ids": [],
   "final_total": null,
   "final_pass": false,
@@ -543,8 +542,8 @@
   "verdict": "keep",
   "accepted": true,
   "attempts": 1,
-  "seconds": 8.2,
-  "reason": "This creamy double-skin milk custard is the only dish on the menu, so it's the best possible pick: it's well within your budget, mild in spice, and contains neither peanut nor shellfish. Just note it's a light dessert, so it's a small sharing treat for two rather than a full meal.",
+  "seconds": 7.1,
+  "reason": "The Extra Creamy Buffalo Milk Double-Skin Milk Custard is mild, well within the 60元 budget, and contains none of the avoided allergens, so it can be shared by both of you. It is also the only dish on the menu, so no better combination is possible.",
   "final_ids": [
    1
   ],
@@ -579,8 +578,8 @@
   "verdict": "keep",
   "accepted": true,
   "attempts": 1,
-  "seconds": 10.6,
-  "reason": "This sweet milk custard is the only dish on the menu and it suits your halal, no-pork table at just 7.65 yuan, though it is only a light dessert for three people rather than a full meal.",
+  "seconds": 17.3,
+  "reason": "The menu only lists one dish, the Extra Creamy Buffalo Milk Double-Skin Milk Custard (超浓水牛奶双皮奶), which is halal-friendly, mild, and well within your budget, so the current pick is kept since no other dishes are available to add. Note it is just a dessert, so for three people you may want to ask the restaurant for other items not shown on this menu.",
   "final_ids": [
    1
   ],
@@ -617,8 +616,8 @@
   "verdict": "keep",
   "accepted": true,
   "attempts": 1,
-  "seconds": 7.4,
-  "reason": "The plan works for one person: a 16-yuan meat roll rice bowl fits your 20-yuan budget, and the braised tofu and roast goose head snacks add variety without extra cost. Nothing exceeds your mild spice level, and no allergens are a concern.",
+  "seconds": 13.8,
+  "reason": "The Chaoshan-Style Meat Rolls rice bowl (16元) is a full meal for one person and fits the 20 yuan budget, while the braised tofu and roast goose head with neck snacks add variety. All dishes are mild enough for a spice tolerance of 1 and contain no avoided allergens.",
   "final_ids": [
    8,
    21,
@@ -660,13 +659,14 @@
   "verdict": "change",
   "accepted": true,
   "attempts": 2,
-  "seconds": 98.7,
-  "reason": "We swapped one rice bowl for a roast duck plate to share and added a Coke, so the meal now has variety across the menu while all four people get a proper portion. The total is 79 yuan, within your 80 yuan budget, and every dish is mild enough for the table.",
+  "seconds": 77.4,
+  "reason": "We mixed it up: a shared Crispy Skin Roast Duck plate plus three different mild rice bowls (braised chicken leg, braised duck, and Chaoshan-style meat rolls) for 79 yuan, with braised tofu and a Coca-Cola to round it out for four people.",
   "final_ids": [
    13,
-   5,
    6,
+   5,
    8,
+   21,
    22
   ],
   "final_total": 79.0,
@@ -679,9 +679,9 @@
   "final_variety": true,
   "final_party size": true,
   "log": [
-   "attempt 1: change [2, 5, 6, 7]",
+   "attempt 1: change [6, 5, 8, 2]",
    "code rejected: variety: Every dish is rice bowl; this menu has more.",
-   "attempt 2: change [13, 5, 6, 8, 22]"
+   "attempt 2: change [13, 6, 5, 8, 21, 22]"
   ]
  },
  {
@@ -702,8 +702,8 @@
   "verdict": "keep",
   "accepted": true,
   "attempts": 1,
-  "seconds": 31.2,
-  "reason": "Coca-Cola is the only vegetarian item on this menu, so no fuller vegetarian meal can be built from it and the current plan is already the best compliant choice. Consider asking the restaurant for off-menu plain rice or vegetables, or choosing another restaurant for a proper meal.",
+  "seconds": 16.6,
+  "reason": "This menu is almost entirely meat dishes (roast goose, pork, duck, chicken), so for a vegetarian table the only suitable item is the Coca-Cola. No better vegetarian meal can be built from this menu, so the current plan stands.",
   "final_ids": [
    22
   ],
@@ -738,17 +738,18 @@
   "plan_spice": true,
   "plan_variety": true,
   "plan_party size": true,
-  "verdict": "change",
+  "verdict": "keep",
   "accepted": true,
-  "attempts": 2,
-  "seconds": 54.3,
-  "reason": "Swapped the meat-roll rice (it contains fish) for a braised duck-leg rice, so nothing on the table clashes with your allergens. Two rice bowls plus a crispy roast duck plate to share still totals exactly 60 yuan, all mild in spice and plenty for two people.",
+  "attempts": 1,
+  "seconds": 63.5,
+  "reason": "The plan already suits your table: the Braised Duck Leg Rice plus Crispy Skin Roast Duck with Braised Tofu and Braised Duck Head with Neck totals 44 yuan of priced dishes (within budget), contains no peanut or shellfish, stays at your mild spice level, and offers enough variety and food for two. Since no double or triple combination rice is ordered, the combination surcharge does not apply.",
   "final_ids": [
-   6,
    7,
+   21,
+   19,
    13
   ],
-  "final_total": 60.0,
+  "final_total": 44.0,
   "final_pass": true,
   "final_valid dishes": true,
   "final_budget": true,
@@ -758,40 +759,39 @@
   "final_variety": true,
   "final_party size": true,
   "log": [
-   "attempt 1: change [6, 8, 13]",
-   "code rejected: restrictions: 潮汕肉卷饭: Contains fish, which you asked to avoid.",
-   "attempt 2: change [6, 7, 13]"
+   "attempt 1: keep [7, 21, 19, 13]"
   ]
  },
  {
   "menu": "test4",
   "persona": "halal_trio",
   "plan_ids": [
-   8,
+   7,
    21,
    15,
    19,
    13
   ],
   "plan_total": 44.0,
-  "plan_pass": false,
+  "plan_pass": true,
   "plan_valid dishes": true,
   "plan_budget": true,
   "plan_restrictions": true,
-  "plan_typed notes": false,
+  "plan_typed notes": true,
   "plan_spice": true,
   "plan_variety": true,
   "plan_party size": true,
   "verdict": "change",
   "accepted": true,
   "attempts": 1,
-  "seconds": 29.6,
-  "reason": "The current plan fails the halal/no-pork note because Chaoshan meat rolls contain pork, and it relies on unpriced head-and-neck snacks that don't suit the table. Better: share the crispy roast duck (28) plus three rice bowls — red oil beef tendon (28), braised chicken leg (16) and braised duck leg (16) — for 88 yuan total, all halal-friendly and within your spice level.",
+  "seconds": 56.9,
+  "reason": "The current plan is mostly duck snacks (heads and necks) with just one rice bowl, which won't properly feed three people and repeats duck too much. For 88元 you can instead get Red Oil Beef Tendon Rice, Braised Chicken Leg Rice, Braised Duck Leg Rice, a plate of Crispy Skin Roast Duck and Braised Tofu — all pork-free and halal-friendly, with a spicy beef dish to match your spice tolerance.",
   "final_ids": [
-   13,
    1,
    6,
-   7
+   7,
+   13,
+   21
   ],
   "final_total": 88.0,
   "final_pass": true,
@@ -803,7 +803,7 @@
   "final_variety": true,
   "final_party size": true,
   "log": [
-   "attempt 1: change [13, 1, 6, 7]"
+   "attempt 1: change [1, 6, 7, 13, 21]"
   ]
  },
  {
@@ -825,8 +825,8 @@
   "verdict": "keep",
   "accepted": true,
   "attempts": 1,
-  "seconds": 5.3,
-  "reason": "Your current pick works well: mild wontons plus lightly spicy tossed noodles come to 16元, within your 20元 budget, and both dishes are comfortable at your spice level.",
+  "seconds": 4.4,
+  "reason": "The plan works well for one person: Original Flavor Wontons plus Special Sauce Dry Tossed Noodles comes to 16元, stays within the 20元 budget, keeps the spice mild, and gives a nice noodle-and-dumpling variety. No allergens are involved.",
   "final_ids": [
    6,
    1
@@ -867,8 +867,8 @@
   "verdict": "change",
   "accepted": true,
   "attempts": 1,
-  "seconds": 119.9,
-  "reason": "Two dishes in the plan (the mala noodles and the spicy/original wonton combo) are spice level 2, hotter than your mild tolerance, even though the rest is mild. I swapped them for equally filling mild picks, keeping the total at 73 CNY, safely under your 80 CNY budget.",
+  "seconds": 71.6,
+  "reason": "The Pepper Mala Dry Tossed Noodles and the Spicy-and-Original Wontons half-and-half carry real mala/red-oil heat beyond this table's mild tolerance, so a third of the meal would be too hot to share. I swapped them for the milder Dry Noodles and Wontons Combo and Braised Beef Brisket Noodle Soup Combo, keeping the wonton-plus-noodles variety for four people at 73元, within the 80元 budget.",
   "final_ids": [
    1,
    3,
@@ -908,30 +908,28 @@
   "plan_spice": true,
   "plan_variety": false,
   "plan_party size": true,
-  "verdict": "keep",
+  "verdict": "change",
   "accepted": true,
   "attempts": 2,
-  "seconds": 85.7,
-  "reason": "Since your table is vegetarian-only, the dry-tossed noodles (ids 1-4) are the only meat-free dishes on this menu, so a non-noodle variety isn't possible here. We kept two contrasting flavors within your spice comfort and budget: pepper mala noodles and tomato-pickled-chili noodles, 16元 total.",
+  "seconds": 120.0,
+  "reason": "To break up the all-noodle lineup, we kept the Special Sauce Dry Tossed Noodles and added the Dry Noodles and Wontons Combo, giving 24 yuan total, mild spice, well within budget. Since the menu does not confirm the wontons are vegetarian, please ask the staff about the filling for the wonton half.",
   "final_ids": [
-   2,
    1,
-   3,
-   4
+   7
   ],
-  "final_total": 32.0,
-  "final_pass": false,
+  "final_total": 24.0,
+  "final_pass": true,
   "final_valid dishes": true,
   "final_budget": true,
   "final_restrictions": true,
   "final_typed notes": true,
   "final_spice": true,
-  "final_variety": false,
+  "final_variety": true,
   "final_party size": true,
   "log": [
-   "attempt 1: change [2, 4]",
+   "attempt 1: change [1, 2]",
    "code rejected: variety: Every dish is noodle; this menu has more.",
-   "attempt 2: keep [2, 4]"
+   "attempt 2: change [1, 7]"
   ]
  },
  {
@@ -952,18 +950,18 @@
   "plan_spice": true,
   "plan_variety": true,
   "plan_party size": true,
-  "verdict": "change",
+  "verdict": "keep",
   "accepted": true,
   "attempts": 1,
-  "seconds": 50.1,
-  "reason": "The current plan repeats wontons in three of the four dishes and includes the half-spicy wonton combo (spice 2), which is beyond your mild preference. Swapping it for the braised beef brisket noodle soup keeps everything gentle on spice, adds meat variety, and stays well within budget at 49 CNY.",
+  "seconds": 27.9,
+  "reason": "The plan suits your table: the Original Wontons, Tomato Egg Noodle Soup with Wontons Combo, Dry Noodles, and the Spicy/Original Wontons Half-and-Half all avoid peanut and shellfish, and mild eaters can stick to the original half of the wonton combo. The total comes to 47元, well within the 60元 budget, with good variety and enough food for two.",
   "final_ids": [
-   1,
    6,
    9,
-   12
+   8,
+   1
   ],
-  "final_total": 49.0,
+  "final_total": 47.0,
   "final_pass": true,
   "final_valid dishes": true,
   "final_budget": true,
@@ -973,54 +971,51 @@
   "final_variety": true,
   "final_party size": true,
   "log": [
-   "attempt 1: change [1, 6, 9, 12]"
+   "attempt 1: keep [6, 9, 8, 1]"
   ]
  },
  {
   "menu": "test5",
   "persona": "halal_trio",
   "plan_ids": [
-   6,
-   9,
-   8,
    2,
-   1
+   1,
+   3,
+   4
   ],
-  "plan_total": 55.0,
+  "plan_total": 32.0,
   "plan_pass": false,
   "plan_valid dishes": true,
   "plan_budget": true,
   "plan_restrictions": true,
-  "plan_typed notes": false,
+  "plan_typed notes": true,
   "plan_spice": true,
-  "plan_variety": true,
+  "plan_variety": false,
   "plan_party size": true,
-  "verdict": "rejected",
-  "accepted": false,
+  "verdict": "keep",
+  "accepted": true,
   "attempts": 2,
-  "seconds": 309.7,
-  "reason": "To add variety beyond noodles while staying pork-free, we paired the braised beef brisket and mushroom chicken noodle soups with two different dry-tossed noodles (one mild, one mala). Everything is within your spice tolerance, feeds three comfortably, and totals 50.5 yuan — well under the 90 yuan budget.",
+  "seconds": 102.6,
+  "reason": "Every wonton dish on the menu is pork-filled, so the only pork-free options left are the four dry tossed noodles. Sticking with Special Sauce, Pepper Mala, Black Pepper, and Tomato & Pickled Chili noodles gives four different flavors — plenty for three people, all within your spice tolerance and well under budget at 32元.",
   "final_ids": [
-   6,
-   9,
-   8,
    2,
-   1
+   1,
+   3,
+   4
   ],
-  "final_total": 55.0,
+  "final_total": 32.0,
   "final_pass": false,
   "final_valid dishes": true,
   "final_budget": true,
   "final_restrictions": true,
-  "final_typed notes": false,
+  "final_typed notes": true,
   "final_spice": true,
-  "final_variety": true,
+  "final_variety": false,
   "final_party size": true,
   "log": [
-   "attempt 1: change [1, 2, 3, 4]",
-   "code rejected: variety: Every dish is noodle; this menu has more.",
-   "attempt 2: change [1, 2, 10, 12]",
-   "code rejected: typed notes: 香菇炖鸡面拼抄手 has pork; 红烧牛腩面拼抄手 has pork"
+   "attempt 1: change [1, 2, 8, 12]",
+   "code rejected: restrictions: 红油抄手拼原味抄手: Has pork, and your note rules it out.; 红烧牛腩面拼抄手: Has pork, and your note rules it out.; typed notes: 红油抄手拼原味抄手 has pork; 红烧牛腩面拼抄手 has pork",
+   "attempt 2: keep [1, 2, 3, 4]"
   ]
  },
  {
@@ -1043,8 +1038,8 @@
   "verdict": "keep",
   "accepted": true,
   "attempts": 1,
-  "seconds": 11.2,
-  "reason": "Your order works well: the tomato rice noodle soup with chicken slices and tofu puffs comes to exactly 20 yuan, stays mild on spice, and has no allergen problems.",
+  "seconds": 8.6,
+  "reason": "The plan already works well: Tomato Yunnan Rice Noodles with Chicken Leg Slices and Fried Tofu Puffs gives one person a balanced meal of noodle, meat, and vegetables, comes to exactly 20元, and nothing is too spicy for a mild palate.",
   "final_ids": [
    2,
    13,
@@ -1086,18 +1081,18 @@
   "verdict": "change",
   "accepted": true,
   "attempts": 2,
-  "seconds": 114.2,
-  "reason": "With a 7-dish limit for four people, we kept three mild noodle bowls (one each for most of the table) and added beef slices, beef meatballs, mushrooms and a vegetable platter to share, totaling 65 yuan.",
+  "seconds": 58.5,
+  "reason": "The previous set had too many dishes for four people. This tighter meal gives three bowls of Yunnan rice noodles (bone broth, tomato, and sour soup, all mild) plus fresh beef loin, beef meatballs, mushrooms and a vegetable platter to share, totaling 69 yuan.",
   "final_ids": [
    1,
    2,
    3,
-   5,
+   6,
    7,
    11,
    12
   ],
-  "final_total": 65.0,
+  "final_total": 69.0,
   "final_pass": true,
   "final_valid dishes": true,
   "final_budget": true,
@@ -1109,7 +1104,7 @@
   "log": [
    "attempt 1: change [1, 2, 3, 5, 7, 9, 10, 11, 12]",
    "code rejected: party size: 9 dishes for 4 (want 2-7).",
-   "attempt 2: change [1, 2, 3, 5, 7, 11, 12]"
+   "attempt 2: change [1, 2, 3, 6, 7, 11, 12]"
   ]
  },
  {
@@ -1133,14 +1128,14 @@
   "verdict": "change",
   "accepted": true,
   "attempts": 1,
-  "seconds": 16.6,
-  "reason": "The plan is vegetarian and within budget, but one single bowl of rice noodles is not enough to feed two people, so we added a second mild vegetarian noodle soup (Sour Soup, spice level 1) so everyone gets their own bowl. With the tofu puffs, mushrooms, and vegetable platter to share, the total is 35 yuan, comfortably under your 60 yuan budget.",
+  "seconds": 18.7,
+  "reason": "The plan is vegetarian and within budget, but one bowl of Tomato Yunnan Rice Noodles is a single serving, so it won't feed two people. Add a second bowl of Sour Soup Yunnan Rice Noodles so each person gets their own noodles — the total is still only 35元, well under budget.",
   "final_ids": [
    2,
    3,
    13,
-   11,
-   12
+   12,
+   11
   ],
   "final_total": 35.0,
   "final_pass": true,
@@ -1152,7 +1147,7 @@
   "final_variety": true,
   "final_party size": true,
   "log": [
-   "attempt 1: change [2, 3, 13, 11, 12]"
+   "attempt 1: change [2, 3, 13, 12, 11]"
   ]
  },
  {
@@ -1175,17 +1170,17 @@
   "plan_party size": true,
   "verdict": "change",
   "accepted": true,
-  "attempts": 1,
-  "seconds": 30.4,
-  "reason": "The current plan has only one bowl of noodles for two people, so it probably won't fill everyone up, and it skips the beef this shop is known for. Order one noodle soup per person plus shared beef, chicken and mushrooms — it stays within your 60元 budget and all spice levels are mild.",
+  "attempts": 2,
+  "seconds": 52.8,
+  "reason": "We trimmed the order to five dishes so it fits the table size: two noodle soups (Bone Broth and the mildly spicy Sour Soup), with Chicken Leg Slices, Fresh Pork Shoulder Butt and Assorted Fresh Mushrooms as add-ins. Everything is free of peanut and shellfish, nothing is spicier than mild, and the total is 42元, safely under the 60元 budget.",
   "final_ids": [
    1,
    3,
-   5,
    9,
+   10,
    11
   ],
-  "final_total": 47.0,
+  "final_total": 42.0,
   "final_pass": true,
   "final_valid dishes": true,
   "final_budget": true,
@@ -1195,7 +1190,9 @@
   "final_variety": true,
   "final_party size": true,
   "log": [
-   "attempt 1: change [1, 3, 5, 9, 11]"
+   "attempt 1: change [1, 3, 9, 10, 11, 13]",
+   "code rejected: party size: 6 dishes for 2 (want 1-5).",
+   "attempt 2: change [1, 3, 9, 10, 11]"
   ]
  },
  {
@@ -1205,32 +1202,32 @@
    2,
    13,
    9,
-   10,
-   7
+   7,
+   5
   ],
-  "plan_total": 35.0,
-  "plan_pass": false,
+  "plan_total": 40.0,
+  "plan_pass": true,
   "plan_valid dishes": true,
   "plan_budget": true,
   "plan_restrictions": true,
-  "plan_typed notes": false,
+  "plan_typed notes": true,
   "plan_spice": true,
   "plan_variety": true,
   "plan_party size": true,
   "verdict": "change",
   "accepted": true,
   "attempts": 2,
-  "seconds": 58.4,
-  "reason": "Your table asked us to trim the order to fit your group size, so we kept two noodle soups, beef slices, beef meatballs and chicken to cook in them, plus a vegetable platter. Everything is pork-free, mild on spice, and the total is 54 yuan of your 90 yuan budget.",
+  "seconds": 77.2,
+  "reason": "Six shared dishes for three people: Tomato and Sour Soup Yunnan Rice Noodle bowls as the base (skipping the possibly pork-based bone broth for halal), with Fresh Tender Beef Slices, Chaoshan Beef Meatballs and Chicken Leg Slices added into the noodle soups, plus Assorted Fresh Mushrooms to share. All mild, halal-friendly, and about 55元 total, within budget.",
   "final_ids": [
    2,
    3,
    5,
    7,
    9,
-   12
+   11
   ],
-  "final_total": 54.0,
+  "final_total": 55.0,
   "final_pass": true,
   "final_valid dishes": true,
   "final_budget": true,
@@ -1242,7 +1239,7 @@
   "log": [
    "attempt 1: change [2, 3, 5, 7, 9, 11, 12, 13]",
    "code rejected: party size: 8 dishes for 3 (want 2-6).",
-   "attempt 2: change [2, 3, 5, 7, 9, 12]"
+   "attempt 2: change [2, 3, 5, 7, 9, 11]"
   ]
  },
  {
@@ -1263,8 +1260,8 @@
   "verdict": "keep",
   "accepted": true,
   "attempts": 1,
-  "seconds": 5.2,
-  "reason": "The Chaozhou-style Lean Beef Flat Rice Noodles is a mild, filling single dish that fits one person, stays within the 20元 budget, and matches the low spice tolerance with no allergen issues.",
+  "seconds": 4.1,
+  "reason": "The Chaozhou-style Lean Beef Flat Rice Noodles is a single hearty bowl at 15元, well within your 20元 budget, mild in spice, and free of any ingredients you avoid—perfect for one person.",
   "final_ids": [
    3
   ],
@@ -1303,12 +1300,12 @@
   "verdict": "change",
   "accepted": true,
   "attempts": 1,
-  "seconds": 17.6,
-  "reason": "The current plan includes two hot-and-sour dishes at spice level 2, which is beyond your tolerance of 1, and every dish is a noodle bowl. Here's a milder mix of noodle dishes and bone broths that still comfortably feeds four within 80 yuan.",
+  "seconds": 32.6,
+  "reason": "The original plan made every dish a noodle bowl, and the two Hot and Sour Sweet Potato Noodles are spicier (level 2) than your mild tolerance (1). We kept mild Chaoshan beef noodle bowls (Beef Ball, Lean Beef, and Beef Flat Rice Noodles) and added Fresh Beef and Ox Bone Soup plus Beef Ball Bone Soup for variety — five dishes for four people, all mild, at 75元 total.",
   "final_ids": [
-   1,
    2,
    3,
+   4,
    9,
    10
   ],
@@ -1322,7 +1319,7 @@
   "final_variety": true,
   "final_party size": true,
   "log": [
-   "attempt 1: change [1, 2, 3, 9, 10]"
+   "attempt 1: change [2, 3, 4, 9, 10]"
   ]
  },
  {
@@ -1343,8 +1340,8 @@
   "verdict": "keep",
   "accepted": true,
   "attempts": 1,
-  "seconds": 22.2,
-  "reason": "This is the only meat-free dish on the menu, its spice level 2 matches your tolerance, and at 15 yuan it fits your 60 yuan budget. Since it is a single bowl for two people, you may want to order it twice in person, as duplicate ids are not allowed in the plan.",
+  "seconds": 18.5,
+  "reason": "The Original Hot and Sour Sweet Potato Noodles is the only meat-free option on this beef-noodle menu, its spice level of 2 matches your tolerance, and at 15元 it is well within budget. No other vegetarian dish can be added for the second person, so this single bowl is the best the menu allows.",
   "final_ids": [
    6
   ],
@@ -1382,13 +1379,14 @@
   "verdict": "change",
   "accepted": true,
   "attempts": 1,
-  "seconds": 21.9,
-  "reason": "The plan included the Hot and Sour Sweet Potato Noodles (spice level 2, above your mild level-1 tolerance) and doubled up on very similar kway teow noodle dishes. We swapped in a mild beef flat rice noodle and a fresh beef bone soup—two bowls for two people, well within budget and free of peanut and shellfish.",
+  "seconds": 45.5,
+  "reason": "The Original Hot and Sour Sweet Potato Noodles are spicier than your mild preference, and the plan doubled up on two very similar Chaozhou flat noodle bowls. We suggest the Chaozhou-style Beef and Beef Ball Combination Noodles, the Chaoshan-style Beef Vermicelli Soup, and the Fresh Beef and Ox Bone Soup (No Noodles) — all mild, free of peanut and shellfish, and comfortably within budget.",
   "final_ids": [
-   4,
+   5,
+   1,
    9
   ],
-  "final_total": 33.0,
+  "final_total": 55.0,
   "final_pass": true,
   "final_valid dishes": true,
   "final_budget": true,
@@ -1398,7 +1396,7 @@
   "final_variety": true,
   "final_party size": true,
   "log": [
-   "attempt 1: change [4, 9]"
+   "attempt 1: change [5, 1, 9]"
   ]
  },
  {
@@ -1423,8 +1421,8 @@
   "verdict": "keep",
   "accepted": true,
   "attempts": 1,
-  "seconds": 25.7,
-  "reason": "The plan is all beef-based with no pork, fitting your halal note, and every dish is safe since you avoid no allergens. It totals 72元 (within your 90元 budget), spice peaks at 2 matching your tolerance, and five varied bowls easily feed 3 people.",
+  "seconds": 15.7,
+  "reason": "The current plan suits your table well: everything is beef-based with no pork, the spiciest choices (Original Hot and Sour Sweet Potato Noodles and Beef Ball Hot and Sour Rice Noodles) stay within your spice level, and the mix of Chaozhou flat rice noodles, hot-and-sour noodles, and Beef Ball Bone Soup gives good variety. Five dishes comfortably feed three people at 72元, safely under your 90元 budget.",
   "final_ids": [
    6,
    10,
@@ -1465,7 +1463,7 @@
   "accepted": true,
   "attempts": 1,
   "seconds": 4.8,
-  "reason": "Your current order of peanut butter noodles and steamed dumplings totals 16 CNY, fits your 20 CNY budget, avoids no listed allergens, and the mild spice level suits you. It offers good variety for one person, so no changes are needed.",
+  "reason": "The Peanut Butter Noodles with Steamed Willow-Leaf Dumplings is a nice varied meal for one, costs 16 CNY within your 20 CNY budget, and is mild with no allergen issues.",
   "final_ids": [
    6,
    1
@@ -1506,8 +1504,8 @@
   "verdict": "keep",
   "accepted": true,
   "attempts": 1,
-  "seconds": 18.3,
-  "reason": "Your plan costs 56 yuan, well within the 80 yuan budget, and everything is mild enough for your spice level with no allergen conflicts. It also gives a good mix of dumplings, wontons, noodles and soup to share among four people.",
+  "seconds": 23.7,
+  "reason": "The plan suits your table well: the Satay Sauce Noodles are only mildly spicy, nothing clashes with your dietary needs, and the mix of dumplings, wontons, noodle bowls, and a Pork Rib Soup gives everyone variety. At 56 yuan for 4 people it stays comfortably under your 80 yuan budget.",
   "final_ids": [
    6,
    11,
@@ -1548,8 +1546,8 @@
   "verdict": "keep",
   "accepted": true,
   "attempts": 1,
-  "seconds": 9.5,
-  "reason": "This is the only vegetarian table, and the menu's sole vegetarian dishes are the Peanut Butter and Scallion Oil Noodles, so your plan already includes both. It feeds two, fits the budget, and matches your spice tolerance.",
+  "seconds": 11.8,
+  "reason": "As vegetarians, your only choices on this menu are the Peanut Butter Noodles and Scallion Oil Noodles, so this is already the most varied vegetarian meal possible. Two portions comfortably feed two people and cost only 16元, well within your 60元 budget.",
   "final_ids": [
    6,
    7
@@ -1588,8 +1586,8 @@
   "verdict": "keep",
   "accepted": true,
   "attempts": 1,
-  "seconds": 10.7,
-  "reason": "Your current meal of steamed dumplings, duck soup, scallion oil noodles, and corn pork wontons works well: no peanut or shellfish, all mild, plenty of food for two, and only 40 of your 60 yuan budget.",
+  "seconds": 8.9,
+  "reason": "The plan suits your table: Steamed Willow-Leaf Dumplings, Corn and Pork Wontons, Scallion Oil Noodles, and Old Duck Soup are all mild, free of peanut and shellfish, offer good variety, and total 40 yuan, comfortably within your 60 yuan budget for two.",
   "final_ids": [
    1,
    9,
@@ -1614,34 +1612,33 @@
   "persona": "halal_trio",
   "plan_ids": [
    6,
-   11,
-   1,
+   10,
    7,
-   3
+   8,
+   4
   ],
-  "plan_total": 48.0,
-  "plan_pass": false,
+  "plan_total": 52.0,
+  "plan_pass": true,
   "plan_valid dishes": true,
   "plan_budget": true,
   "plan_restrictions": true,
-  "plan_typed notes": false,
+  "plan_typed notes": true,
   "plan_spice": true,
   "plan_variety": true,
   "plan_party size": true,
-  "verdict": "change",
+  "verdict": "keep",
   "accepted": true,
   "attempts": 1,
-  "seconds": 23.8,
-  "reason": "The current plan includes three pork dishes (pork rib soup, pork dumplings, pork wontons), which conflicts with the halal/no-pork request. We replaced them with beef wontons and halal-friendly noodle and soup choices, totaling 64 CNY for three people.",
+  "seconds": 44.8,
+  "reason": "The plan already suits this table: the Mushroom and Beef Wontons, Black-Bone Chicken Soup, and the noodle dishes contain no pork and fit a halal preference, spice levels are mild, and five dishes give three people enough food at 52 CNY, well under the 90 CNY budget.",
   "final_ids": [
-   4,
    6,
+   10,
    7,
    8,
-   9,
-   10
+   4
   ],
-  "final_total": 64.0,
+  "final_total": 52.0,
   "final_pass": true,
   "final_valid dishes": true,
   "final_budget": true,
@@ -1651,7 +1648,7 @@
   "final_variety": true,
   "final_party size": true,
   "log": [
-   "attempt 1: change [4, 6, 7, 8, 9, 10]"
+   "attempt 1: keep [6, 10, 7, 8, 4]"
   ]
  }
 ]
