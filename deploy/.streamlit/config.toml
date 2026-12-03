@@ -65,27 +65,27 @@ primaryColor = "#0B6B57"
 [theme.dark]
 primaryColor = "#18806A"            # white button text 4.84:1 (active tab text is
                                     # set to the ink colour in CSS; jade underline)
-backgroundColor = "#121816"
-secondaryBackgroundColor = "#1A2320"
-textColor = "#E8EFEC"               # 15.4:1
+backgroundColor = "#141414"
+secondaryBackgroundColor = "#1F1F1F"
+textColor = "#EDEDED"               # 16.0:1, neutral: dark mode is plain dark
 linkColor = "#5CC2A6"
-codeBackgroundColor = "#1A2320"
-codeTextColor = "#D5E1DC"
-borderColor = "#2C3833"
-dataframeBorderColor = "#2C3833"
-dataframeHeaderBackgroundColor = "#1A2320"
-dataframeHeaderTextColor = "#E8EFEC"
+codeBackgroundColor = "#1F1F1F"
+codeTextColor = "#DADADA"
+borderColor = "#333333"
+dataframeBorderColor = "#333333"
+dataframeHeaderBackgroundColor = "#1F1F1F"
+dataframeHeaderTextColor = "#EDEDED"
 redColor = "#F0806A"                # 6.9:1
 orangeColor = "#F0A060"
 yellowColor = "#E3C35A"
 greenColor = "#6CC28F"
 blueColor = "#6FB3D2"
 violetColor = "#B39BE0"
-grayColor = "#A9B8B2"
+grayColor = "#ABABAB"
 
 [theme.dark.sidebar]
-backgroundColor = "#0E1412"
-secondaryBackgroundColor = "#18201D"
-textColor = "#E8EFEC"
-borderColor = "#26302C"
+backgroundColor = "#0F0F0F"
+secondaryBackgroundColor = "#1C1C1C"
+textColor = "#EDEDED"
+borderColor = "#2A2A2A"
 primaryColor = "#18806A"

@@ -157,7 +157,7 @@ def _page_setup() -> None:
           .mv-brand.big .name { font-size: 2rem; }
           /* The order slip: the one bold element. Total on top, a tear line, the dishes. */
           .slip { border: 1px solid rgba(24, 128, 106, 0.35); border-radius: 14px;
-            background: rgba(24, 128, 106, 0.05); padding: 0 1rem 0.15rem; margin: 0.2rem 0 0.6rem; }
+            background: rgba(128, 128, 128, 0.06); padding: 0 1rem 0.15rem; margin: 0.2rem 0 0.6rem; }
           .slip-head { display: flex; flex-wrap: wrap; align-items: baseline;
             justify-content: space-between; gap: 0.2rem 1rem; padding: 0.9rem 0 0.75rem;
             border-bottom: 2px dashed rgba(24, 128, 106, 0.45); }
@@ -167,14 +167,14 @@ def _page_setup() -> None:
           .slip .order-list li:last-child { border-bottom: none; }
           .order-sum { display: flex; flex-wrap: wrap; align-items: baseline;
             gap: 0.2rem 0.9rem; padding: 0.85rem 1rem; border-radius: 12px;
-            background: rgba(24, 128, 106, 0.07); margin: 0.2rem 0 0.4rem; }
+            background: rgba(128, 128, 128, 0.08); margin: 0.2rem 0 0.4rem; }
           .order-sum .total { font-size: 1.9rem; font-weight: 700; line-height: 1.1; }
           .order-sum .meta { opacity: 0.8; }
           .order-list { list-style: none; margin: 0.1rem 0 0.6rem !important;
             padding: 0 !important; }
           .order-list li { margin: 0 !important; }
           .order-list li { display: flex; justify-content: space-between; gap: 1rem;
-            padding: 0.75rem 0.1rem; border-bottom: 1px solid rgba(110, 130, 122, 0.25); }
+            padding: 0.75rem 0.1rem; border-bottom: 1px solid rgba(128, 128, 128, 0.25); }
           .order-list .cn { font-weight: 700; font-size: 1.15rem; letter-spacing: 0.01em; }
           .order-list .en { font-size: 0.88rem; opacity: 0.8; }
           .order-list .why { font-size: 0.8rem; opacity: 0.72; margin-top: 0.1rem; }
@@ -198,7 +198,7 @@ _page_setup()
 # --------------------------------------------------------------------------- #
 def _mat() -> tuple[int, int, int]:
     """Mat colour behind a thumbnail: one step off the page in either theme."""
-    return (26, 35, 32) if st.context.theme.get("type") == "dark" else (242, 246, 244)
+    return (31, 31, 31) if st.context.theme.get("type") == "dark" else (242, 246, 244)
 
 
 def _fit(size: tuple[int, int], max_width: int, max_height: int) -> tuple[int, int]:
