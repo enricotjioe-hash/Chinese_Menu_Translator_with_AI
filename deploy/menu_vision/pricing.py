@@ -182,3 +182,40 @@ def annotate_prices(items: list[EnrichedItem]) -> None:
     priced = [item for item in items if item.price_value is not None]
     for item in items:
         item.dish.price_comment = _comment(item, priced)
+
+
+_PIECES_RE = re.compile(r"(\d{1,3})\s*(个|只|串|块|片|根)")
+
+
+def portion_label(price_raw: str | None) -> str:
+    """What the printed price buys, in English: "5 pcs", "per basket", "half bird".
+
+    Empty for an ordinary portion (份 or nothing), so the UI only shows a label
+    when the unit changes what the number means. Interim test6 showed "8元/5个"
+    as just "¥8"; the five meatballs were lost.
+    """
+    raw = (price_raw or "").replace(" ", "")
+    if not raw:
+        return ""
+    if "半只" in raw:
+        return "half bird"
+    match = _PIECES_RE.search(raw.split("元", 1)[-1] if "元" in raw else raw)
+    if match:
+        count = int(match.group(1))
+        if match.group(2) == "只":
+            return f"{count} whole" if count > 1 else "whole bird"
+        return f"{count} pcs" if count != 1 else "1 pc"
+    for marker, label in (("只", "whole bird"), ("笼", "per basket"), ("碗", "per bowl"),
+                          ("斤", "per jin (500 g)"), ("两", "per liang (50 g)"),
+                          ("例", "per plate"), ("杯", "per cup"), ("串", "per skewer")):
+        if marker in raw:
+            return label
+    return ""
+
+
+if __name__ == "__main__":
+    for raw, want in [("8元/5个", "5 pcs"), ("16元14个", "14 pcs"), ("12元/15个", "15 pcs"),
+                      ("8元/笼", "per basket"), ("50元半只", "half bird"), ("88例", "per plate"),
+                      ("12元/份", ""), ("15元", ""), (None, "")]:
+        assert portion_label(raw) == want, (raw, portion_label(raw), want)
+    print("portion self-check: ok")

@@ -87,11 +87,56 @@ def _intent(question: str) -> str:
     return "describe"
 
 
-def _unknown_allergen_line() -> str:
+# Allergen -> how a waiter would say it. Used to fill the phrase a student
+# shows the staff, so it is never a template with a blank in it.
+ALLERGEN_CN: dict[str, str] = {
+    "peanut": "花生", "tree nut": "坚果", "nut": "坚果", "sesame": "芝麻",
+    "soy": "黄豆", "wheat": "小麦", "gluten": "面筋（麸质）", "egg": "鸡蛋",
+    "milk": "牛奶", "dairy": "奶制品", "fish": "鱼", "shellfish": "虾蟹贝类",
+    "msg": "味精", "pork": "猪肉", "beef": "牛肉", "chicken": "鸡肉",
+    "meat": "肉", "seafood": "海鲜", "lamb": "羊肉",
+}
+
+
+def allergen_in_question(question: str, profile: TasteProfile | None = None) -> str | None:
+    """The allergen a question is about, else the first one the diner avoids."""
+    text = (question or "").lower()
+    for word in sorted(ALLERGEN_CN, key=len, reverse=True):
+        if word in text or ALLERGEN_CN[word] in (question or ""):
+            return word
+    if profile is not None and profile.avoid_allergens:
+        return profile.avoid_allergens[0].strip().lower() or None
+    return None
+
+
+def staff_phrase(item: EnrichedItem, allergen: str | None = None) -> tuple[str, str]:
+    """A complete Chinese question for the staff, with its English meaning."""
+    if allergen:
+        cn_word = ALLERGEN_CN.get(allergen, allergen)
+        return (
+            f"请问「{item.cn}」里面有{cn_word}吗？我对{cn_word}过敏。",
+            f"Excuse me, does {item.dish.en or item.cn} contain {allergen}? "
+            f"I am allergic to {allergen}.",
+        )
     return (
-        "The menu does not list ingredients for this dish, so I cannot tell you "
-        "whether it is safe. Ask the staff: 我对…过敏 (I am allergic to …)."
+        f"请问「{item.cn}」里面有什么材料？",
+        f"Excuse me, what is in {item.dish.en or item.cn}?",
     )
+
+
+def _phrase_line(item: EnrichedItem, allergen: str | None) -> str:
+    cn, en = staff_phrase(item, allergen)
+    return f"Show the staff: {cn} ({en})"
+
+
+def _unknown_allergen_line(item: EnrichedItem | None = None, allergen: str | None = None) -> str:
+    line = (
+        "The menu does not list ingredients for this dish, so I cannot tell you "
+        "whether it is safe."
+    )
+    if item is None:
+        return line + " Ask the staff before ordering."
+    return f"{line} {_phrase_line(item, allergen)}"
 
 
 def _answer_dish(
@@ -99,6 +144,7 @@ def _answer_dish(
     item: EnrichedItem,
     profile: TasteProfile,
     reasons: Sequence[Reason] = (),
+    question: str = "",
 ) -> str:
     dish = item.dish
     facts = has_dish_facts(item)
@@ -114,7 +160,7 @@ def _answer_dish(
 
     if intent == "allergen":
         if not facts:
-            return _unknown_allergen_line()
+            return _unknown_allergen_line(item, allergen_in_question(question, profile))
         listed = [token for token in dish.allergens if token.strip()]
         avoided = {token.strip().lower() for token in profile.avoid_allergens}
         hits = [token for token in listed if token.lower() in avoided]
@@ -130,7 +176,7 @@ def _answer_dish(
             )
         return (
             "No allergens are listed for this dish, which does not mean there are "
-            "none. Ask the staff: 有没有…？(does it contain …?)"
+            "none. " + _phrase_line(item, allergen_in_question(question, profile))
         )
 
     if intent == "vegetarian":
@@ -314,9 +360,14 @@ Rules, all of them mandatory:
 3. Never do arithmetic. Every money figure in FACTS is final: quote it, do not
    sum, average or compare it yourself.
 4. Never tell someone a dish is safe for an allergy. If the allergen list is
-   "not stated", tell them to ask the staff and give them the phrase 有没有…？
-5. Answer in at most 80 words, in plain language, in {language}. No markdown
-   tables, no bullet lists longer than four items.
+   "not stated", tell them to ask the staff and give them a COMPLETE phrase with
+   the real dish name and ingredient filled in, Chinese then English, e.g.
+   请问「麻婆豆腐」里面有花生吗？ (Does the mapo tofu contain peanuts?). Never
+   leave a blank or "…" in a phrase.
+5. Answer the question directly in the first sentence (yes / no / the menu does
+   not say), then explain. When you name a dish, write it Chinese / English,
+   e.g. 麻婆豆腐 / Mapo Tofu. At most 80 words, plain language, in {language}.
+   No markdown tables, no bullet lists longer than four items.
 6. If the question is not about this menu, say in one line what you can answer.
 """
 
@@ -491,7 +542,7 @@ def ask_about_dish(
 ) -> Answer:
     """Answer a question about one dish."""
     intent = _intent(question)
-    fallback = _answer_dish(intent, item, profile, reasons)
+    fallback = _answer_dish(intent, item, profile, reasons, question)
     # Questions the facts answer outright never pay for a model call.
     if intent in ("price", "spice", "vegetarian", "ingredient", "portion", "recommend"):
         return Answer(text=fallback, source="facts")

@@ -27,7 +27,9 @@ from .vision import (
     build_vision_prompt,
     encode_image,
     parse_vision_rows,
+    split_notes,
 )
+from .verify import check_items
 
 
 def scan_menu(
@@ -141,6 +143,10 @@ def _scan_vision(
             for key in ("prompt_tokens", "completion_tokens", "total_tokens", "reasoning_tokens")
         }
 
+    # Ordering rules printed on the menu come back as {note_cn, note_en}
+    # objects; they are not dishes.
+    notes, rows = split_notes(rows)
+    result.notes = notes
     items, dropped, sections, warnings = parse_vision_rows(
         rows, currency=settings.currency, explain=explain
     )
@@ -171,6 +177,8 @@ def _scan_vision(
     # model explained the dishes, and it degrades to a flat comparison when it
     # did not.
     annotate_prices(result.items)
+    # Verification step: test the model's guesses against the printed names.
+    result.metrics["fact_check"] = check_items(result.items).as_dict()
 
     result.metrics["vision_ms"] = round(model_ms, 1)
     result.metrics["items_returned"] = len(result.items)
