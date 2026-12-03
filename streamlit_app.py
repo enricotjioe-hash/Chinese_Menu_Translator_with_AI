@@ -309,16 +309,21 @@ def _set_current(image_bytes: bytes | None, name: str, source: str,
     st.session_state.pop("force_rescan", None)
 
 
-def _on_camera() -> None:
-    photo = st.session_state.get("camera_photo")
-    if photo is not None:
-        _set_current(photo.getvalue(), "camera photo", "camera")
+def _on_read_new() -> None:
+    """The New menu form's submit: photo + where + who's eating, then read.
 
-
-def _on_upload() -> None:
-    upload = st.session_state.get("upload_photo")
-    if upload is not None and upload.size:
-        _set_current(upload.getvalue(), upload.name, "upload")
+    Reading used to start the moment a photo was uploaded, before the diner had
+    named the restaurant or set the table. Now nothing happens until they press
+    "Read this menu", and the scan is saved under the name they typed.
+    """
+    camera = st.session_state.get("camera_photo") if st.session_state.get("live_camera") else None
+    photo = camera or st.session_state.get("upload_photo")
+    if photo is None or not getattr(photo, "size", 1):
+        st.session_state["new_menu_error"] = "Add a photo of the menu first."
+        return
+    name = " ".join(str(st.session_state.get("venue_label", "")).split())
+    _set_current(photo.getvalue(), getattr(photo, "name", "") or "camera photo",
+                 "camera" if camera else "upload", restaurant=name)
 
 
 def _pick_sample(name: str) -> None:
@@ -347,10 +352,14 @@ def _rescan() -> None:
 # --------------------------------------------------------------------------- #
 def _brand(compact: bool = False) -> None:
     if compact:
-        # Once a menu is open the page is about that menu: the name stays as a
-        # quiet anchor and the tagline goes.
-        st.html('<div class="mv-brand"><span class="seal" aria-hidden="true">菜</span>'
-                '<span class="name">Menu Vision</span></div>')
+        # Once a menu is open the page is about that menu: Back on the left, the
+        # name as a quiet anchor, no tagline.
+        with st.container(horizontal=True, vertical_alignment="center", gap="small"):
+            st.button("Back", icon=":material/arrow_back:", key="back",
+                      on_click=_close_menu, type="tertiary",
+                      help="Back to your menus and samples")
+            st.html('<div class="mv-brand"><span class="seal" aria-hidden="true">菜</span>'
+                    '<span class="name">Menu Vision</span></div>', width="content")
         return
     st.html('<h1 class="mv-brand big"><span class="seal" aria-hidden="true">菜</span>'
             '<span class="name">Menu Vision</span></h1>')
@@ -375,26 +384,29 @@ def _setup_notice() -> None:
 
 
 def _saved_menus_panel() -> None:
+    """Menus this diner has read. The bundled samples live in their own tab."""
     lib = library()
-    restaurants = lib.restaurants()
-    if not restaurants:
-        st.caption("No saved menus yet. Every menu you scan is saved here under its restaurant.")
+    own = [menu for menu in lib.menus() if not menu.seeded]
+    if not own:
+        st.info(
+            "Menus you read are saved here under the restaurant's name, so next time "
+            "they open instantly. Read one from the **New menu** tab, or try a sample.",
+            icon=":material/bookmark:",
+        )
         return
-    st.caption(
-        "Every scan is saved under its restaurant, so the next visit opens instantly "
-        "with no new scan."
-    )
-    names = [name for name, _ in restaurants]
-    counts = dict(restaurants)
+    counts: dict[str, int] = {}
+    for menu in own:
+        counts[menu.restaurant] = counts.get(menu.restaurant, 0) + 1
+    names = sorted(counts, key=str.lower)
     choice = st.selectbox(
         "Restaurant", names, key="saved_restaurant",
         format_func=lambda name: f"{name} ({_plural(counts[name], 'menu')})",
     )
-    for menu in lib.menus(choice):
+    for menu in [m for m in own if m.restaurant == choice]:
         with st.container(border=True, horizontal=True, vertical_alignment="center"):
             st.markdown(
                 f"**{_plural(menu.dishes, 'dish', 'dishes')}** · {menu.filename or 'photo'}  \n"
-                f":gray[saved {_when(menu.scanned_at)}{' · sample' if menu.seeded else ''}]",
+                f":gray[saved {_when(menu.scanned_at)}]",
                 width="stretch",
             )
             st.button("Open", key=f"open_{menu.id}", icon=":material/menu_book:",
@@ -417,48 +429,54 @@ def _sample_gallery() -> None:
                               width="stretch", on_click=_pick_sample, args=(name,))
 
 
-def _menu_chosen(current: dict) -> None:
-    """Once a menu is open, the picker folds to one line so the answer is on screen."""
-    source = {"sample": "sample photo", "upload": "your photo", "camera": "camera photo",
-              "saved": "saved menu"}.get(current.get("source", ""), "menu")
-    label = f"{current.get('name') or 'Saved menu'} · {source}"
-    with st.container(border=True, horizontal=True, vertical_alignment="center"):
-        st.markdown(f":material/menu_book: {label}", width="stretch")
-        st.button("Other menu", icon=":material/swap_horiz:", key="change_menu",
-                  on_click=_close_menu, type="tertiary")
-
-
 def _menu_input(has_key: bool) -> None:
-    st.markdown("### 1 · Your menu")
-    st.text_input(
-        "Where are you eating?",
-        key="venue_label",
-        placeholder="e.g. Canteen 2 · noodle stall",
-        help="New scans are saved under this name, so the next visit is instant "
-             "and your price memory stays with the right place.",
-    )
-    tabs = st.tabs(["Photo", "Saved menus", "Samples"])
+    tabs = st.tabs(["New menu", "Saved menus", "Samples"])
     with tabs[0]:
-        if not has_key:
-            st.caption("Add an API key (see above) to read new photos.")
-        st.file_uploader(
-            "Take or upload a photo of the menu",
-            type=["jpg", "jpeg", "png", "webp", "bmp"],
-            key="upload_photo",
-            on_change=_on_upload,
-            disabled=not has_key,
-            help="On a phone this opens the camera. A straight-on photo works best; "
-                 "a hand-held one at an angle is fine.",
-        )
-        # Opt-in: st.camera_input asks for camera permission as soon as it is
-        # drawn, which on a laptop is a pop-up nobody asked for.
-        if has_key and st.toggle("Use the live camera instead", key="live_camera"):
-            st.camera_input("Point the camera at the menu", key="camera_photo",
-                            on_change=_on_camera)
+        _new_menu_form(has_key)
     with tabs[1]:
         _saved_menus_panel()
     with tabs[2]:
         _sample_gallery()
+
+
+def _new_menu_form(has_key: bool) -> None:
+    """Photo, where, who's eating, then one button. A real three-step sequence."""
+    if not has_key:
+        st.caption("Reading a new photo needs an API key (see above). Saved menus and "
+                   "samples work without one.")
+    # Outside the form: a toggle inside a form would only take effect on submit.
+    live = has_key and st.toggle("Use the live camera instead of a photo", key="live_camera")
+    with st.form("new_menu_form", border=False, enter_to_submit=False):
+        st.markdown("**1 · The menu**")
+        if live:
+            # Opt-in: camera_input asks for camera permission as soon as it is drawn.
+            st.camera_input("Point the camera at the menu", key="camera_photo",
+                            label_visibility="collapsed")
+        else:
+            st.file_uploader(
+                "Take or upload a photo of the menu",
+                type=["jpg", "jpeg", "png", "webp", "bmp"],
+                key="upload_photo",
+                label_visibility="collapsed",
+                help="On a phone this opens the camera. A straight-on photo works best.",
+            )
+        st.markdown("**2 · Where are you eating?**")
+        st.text_input(
+            "Where are you eating?", key="venue_label", label_visibility="collapsed",
+            placeholder="e.g. Canteen 2, noodle stall",
+            help="The menu is saved under this name, so next time it opens instantly.",
+        )
+        st.markdown("**3 · Who's eating**")
+        with st.expander(_table_summary(), icon=":material/groups:"):
+            _table_fields()
+        st.form_submit_button(
+            "Read this menu", key="read_menu", type="primary", width="stretch",
+            icon=":material/auto_awesome:", on_click=_on_read_new,
+            help="Takes about a minute. The menu is then saved for next time.",
+        )
+    error = st.session_state.pop("new_menu_error", None)
+    if error:
+        st.warning(error, icon=":material/photo_camera:")
 
 
 def _table_summary() -> str:
@@ -476,8 +494,8 @@ def _table_summary() -> str:
     return ", ".join(parts)
 
 
-def _table_settings(compact: bool = False) -> TasteProfile:
-    """Party, budget, taste and restrictions: the things only the diner knows."""
+def _seed_table() -> TasteProfile:
+    """Pre-fill the table widgets from the saved profile (once per key)."""
     stored, _warnings = _stated_profile()
 
     def seed(key: str, value: object) -> None:
@@ -492,40 +510,49 @@ def _table_settings(compact: bool = False) -> TasteProfile:
     seed("avoid", list(stored.avoid_allergens))
     seed("adventure", float(stored.adventurousness))
     seed("diet_notes", stored.dietary_notes)
+    return stored
 
-    if not compact:
-        st.markdown("### 2 · Your table")
-    label = f"For {_table_summary()}" if compact else _table_summary()
+
+def _table_fields() -> None:
+    """Party, budget, taste and restrictions. Always rendered inside a form."""
+    left, right = st.columns(2, gap="medium")
+    with left:
+        st.number_input("How many people?", 1, 12, key="party_size")
+        st.number_input("Total budget in ¥ (0 = no limit)", 0, 5000, step=10,
+                        key="budget_total", help="For the whole table, not per person.")
+        st.select_slider("Spice tolerance", options=[0, 1, 2, 3], key="spice_tolerance",
+                         format_func=lambda v: f"{SPICE_LABELS[v]} ({v}/3)")
+        st.checkbox("Learn my spice level from what I like", key="spice_learn")
+    with right:
+        st.checkbox("Vegetarian only", key="veg_only")
+        st.multiselect(
+            "Allergies / avoid", sorted(set(COMMON_ALLERGENS)), key="avoid",
+            help="A dish is hidden only when its allergen list names one of these. "
+                 "An unlisted allergen means unknown, not safe.",
+        )
+        st.text_area(
+            "Anything else? (e.g. no pork, halal)", key="diet_notes", height=68,
+            help="The AI review reads this, and the code then checks its "
+                 "suggestion against it.",
+        )
+        st.slider("Adventurousness", 0.0, 1.0, key="adventure", step=0.1,
+                  help="0 sticks to what you liked before; 1 pushes new dishes up.")
+
+
+def _table_editor() -> None:
+    """Once a menu is open: one line to change who's eating, with Apply."""
     # A form: nothing re-runs while the diner types; one Apply updates the plan.
     # Without it every keystroke re-ran the page, the expander label (which shows
     # the summary) changed, and the panel folded shut mid-edit.
-    with st.expander(label, icon=":material/groups:"), \
+    with st.expander(f"For {_table_summary()}", icon=":material/groups:"), \
             st.form("table_form", border=False, enter_to_submit=False):
-        left, right = st.columns(2, gap="medium")
-        with left:
-            st.number_input("How many people?", 1, 12, key="party_size")
-            st.number_input("Total budget in ¥ (0 = no limit)", 0, 5000, step=10,
-                            key="budget_total", help="For the whole table, not per person.")
-            st.select_slider("Spice tolerance", options=[0, 1, 2, 3], key="spice_tolerance",
-                             format_func=lambda v: f"{SPICE_LABELS[v]} ({v}/3)")
-            st.checkbox("Learn my spice level from what I like", key="spice_learn")
-        with right:
-            st.checkbox("Vegetarian only", key="veg_only")
-            st.multiselect(
-                "Allergies / avoid", sorted(set(COMMON_ALLERGENS)), key="avoid",
-                help="A dish is hidden only when its allergen list names one of these. "
-                     "An unlisted allergen means unknown, not safe.",
-            )
-            st.text_area(
-                "Anything else? (e.g. no pork, halal)", key="diet_notes", height=68,
-                help="The AI review reads this, and the code then checks its "
-                     "suggestion against it.",
-            )
-            st.slider("Adventurousness", 0.0, 1.0, key="adventure", step=0.1,
-                      help="0 sticks to what you liked before; 1 pushes new dishes up.")
+        _table_fields()
         st.form_submit_button("Apply", key="table_apply", type="primary",
                               icon=":material/check:", width="stretch")
 
+
+def _stated_table(stored: TasteProfile) -> TasteProfile:
+    """The profile as the form last submitted it; saved when it changes."""
     stated = TasteProfile(
         party_size=int(st.session_state["party_size"]),
         budget_total=float(st.session_state["budget_total"]) or None,
@@ -548,7 +575,10 @@ def _table_settings(compact: bool = False) -> TasteProfile:
 # Getting a result: saved, or scanned now
 # --------------------------------------------------------------------------- #
 def _run_scan(image_bytes: bytes, enrich: bool) -> MenuResult:
-    with st.status("Reading the menu - about a minute", expanded=True) as status:
+    # In a placeholder so the progress box disappears once the menu is read; the
+    # header's "Read in Ns" badge already says how long it took.
+    slot = st.empty()
+    with slot.status("Reading the menu - about a minute", expanded=True) as status:
         try:
             result = scan_menu(
                 image_bytes,
@@ -559,8 +589,7 @@ def _run_scan(image_bytes: bytes, enrich: bool) -> MenuResult:
             status.update(label="Could not read the menu", state="error", expanded=True)
             st.error(f"{type(exc).__name__}: {exc}")
             st.stop()
-        seconds = (result.metrics.get("total_ms") or 0) / 1000
-        status.update(label=f"Read in {seconds:.0f}s", state="complete", expanded=False)
+    slot.empty()
     return result
 
 
@@ -599,7 +628,8 @@ def _result_for(current: dict, translate: bool, has_key: bool) -> tuple[MenuResu
             st.stop()
         result = _run_scan(image_bytes, translate)
         restaurant = clean_name(
-            st.session_state.get("venue_label", "") or current.get("restaurant", "")
+            current.get("restaurant") or st.session_state.get("venue_label", "")
+            or f"My menu, {datetime.now():%d %b %H:%M}"
         )
         if result.items and translate and not any("failed" in w.lower() for w in result.warnings):
             lib.save(restaurant, image_bytes, result, filename=current["name"])
@@ -1130,18 +1160,17 @@ def main() -> None:
     translate = _advanced_sidebar(settings)
     if not has_key:
         _setup_notice()
+    stored = _seed_table()
     if current:
-        _menu_chosen(current)
+        _table_editor()
     else:
         _menu_input(has_key)
-    stated = _table_settings(compact=bool(current))
+    stated = _stated_table(stored)
     _memory_sidebar(stated)
     for warning in st.session_state.get("data_warnings", []):
         st.sidebar.warning(warning)
 
     if not current:
-        st.caption("Choose a menu above to begin: take a photo, upload one, or open a "
-                   "saved menu or a sample.")
         return
 
     result, meta = _result_for(current, translate, has_key)

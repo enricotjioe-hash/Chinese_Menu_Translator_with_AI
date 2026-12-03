@@ -46,7 +46,7 @@ class PageTests(unittest.TestCase):
         self.assertFalse(self.at.exception)
         text = " ".join(m.value for m in self.at.markdown)
         self.assertIn("needs a free API key", text)
-        self.assertEqual([t.label for t in self.at.tabs], ["Photo", "Saved menus", "Samples"])
+        self.assertEqual([t.label for t in self.at.tabs], ["New menu", "Saved menus", "Samples"])
 
     def test_every_sample_has_an_open_button(self):
         keys = {button.key for button in self.at.button}
@@ -73,8 +73,8 @@ class PageTests(unittest.TestCase):
     @unittest.skipUnless(SEEDED, "no seeds generated yet")
     def test_choosing_another_menu_returns_to_the_picker(self):
         self.at.button(key=f"pick_{SEEDED[0]}").click().run()
-        self.at.button(key="change_menu").click().run()
-        self.assertEqual([t.label for t in self.at.tabs], ["Photo", "Saved menus", "Samples"])
+        self.at.button(key="back").click().run()
+        self.assertEqual([t.label for t in self.at.tabs], ["New menu", "Saved menus", "Samples"])
 
     def test_table_changes_wait_for_apply(self):
         """Typing a new party size must not re-plan until Apply (no panel collapse)."""
@@ -88,8 +88,23 @@ class PageTests(unittest.TestCase):
 
     def test_profile_is_saved_to_the_data_dir(self):
         self.at.number_input(key="party_size").set_value(3)
-        self.at.button(key="table_apply").click().run()
+        self.at.button(key="read_menu").click().run()
         self.assertTrue((Path(self.tmp.name) / "profile.json").exists())
+
+
+class NewMenuFlowTests(PageTests):
+    """Reading starts only from the button, and Saved menus holds only your scans."""
+
+    def test_read_without_a_photo_asks_for_one(self):
+        self.at.button(key="read_menu").click().run()
+        self.assertFalse(self.at.exception)
+        self.assertIn("Add a photo of the menu first.", [w.value for w in self.at.warning])
+        self.assertEqual([t.label for t in self.at.tabs], ["New menu", "Saved menus", "Samples"])
+
+    def test_saved_menus_does_not_list_the_samples(self):
+        open_buttons = [b.key for b in self.at.button if (b.key or "").startswith("open_")]
+        self.assertEqual(open_buttons, [])
+        self.assertTrue(any("Menus you read are saved here" in i.value for i in self.at.info))
 
 
 if __name__ == "__main__":
