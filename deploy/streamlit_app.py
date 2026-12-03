@@ -481,7 +481,7 @@ def _new_menu_form(has_key: bool) -> None:
         st.form_submit_button(
             "Read this menu", key="read_menu", type="primary", width="stretch",
             icon=":material/auto_awesome:", on_click=_on_read_new,
-            help="Takes about a minute. The menu is then saved for next time.",
+            help="About a minute; a big menu (40+ dishes) can take 4 to 5. It is then saved, so next time it opens instantly.",
         )
     error = st.session_state.pop("new_menu_error", None)
     if error:
@@ -596,7 +596,7 @@ def _run_scan(image_bytes: bytes, enrich: bool) -> MenuResult:
     # In a placeholder so the progress box disappears once the menu is read; the
     # header's "Read in Ns" badge already says how long it took.
     slot = st.empty()
-    with slot.status("Reading the menu - about a minute", expanded=True) as status:
+    with slot.status("Reading the menu - about a minute, longer for a big menu", expanded=True) as status:
         try:
             result = scan_menu(
                 image_bytes,

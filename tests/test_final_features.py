@@ -300,5 +300,29 @@ class FeedbackLoopTests(unittest.TestCase):
         self.assertNotEqual(first, second)
 
 
+class TimeoutTests(unittest.TestCase):
+    """A read timeout is not retried: the same long job would only start over."""
+
+    def test_timeout_fails_once_not_three_times(self):
+        import requests
+        from menu_vision.llm import OpenAICompatibleClient
+        client = OpenAICompatibleClient(Settings.from_env(), model="m", timeout=1)
+        calls = []
+
+        def slow(body):
+            calls.append(body)
+            raise requests.ReadTimeout("Read timed out.")
+
+        client._post = slow
+        with self.assertRaises(LLMError) as caught:
+            client.chat_text([{"role": "user", "content": "hi"}])
+        self.assertEqual(len(calls), 1)
+        self.assertIn("did not answer within 1 s", str(caught.exception))
+
+    def test_vision_wait_covers_a_big_menu(self):
+        # 272 s measured on a 40-dish board (4 Dec).
+        self.assertGreaterEqual(Settings().vision_timeout, 300)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

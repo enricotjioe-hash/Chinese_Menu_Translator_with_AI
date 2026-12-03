@@ -71,9 +71,10 @@ class Settings:
     # fast, and a wrong dish name costs more than the image tokens.
     vision_max_side: int = 2400
     vision_jpeg_quality: int = 90
-    # A vision call measured 19-65 s. Shorter than the text-model timeout
-    # because there is only one call and a hang should surface quickly.
-    vision_timeout: float = 180.0
+    # A vision call measured 19-65 s on the samples, but a 40-dish board took
+    # 272 s (10.8k output tokens): the reply arrives only once it is all
+    # written, so this must cover the biggest menu, not the typical one.
+    vision_timeout: float = 420.0
     # glm-4.5v accepts {"type": "disabled"}, and it is genuinely faster
     # (test5: 50 s vs 56 s), but with reasoning off it invented 13 nameless
     # rows on a board whose left column is cropped. "low" keeps it honest.

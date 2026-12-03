@@ -305,6 +305,13 @@ class OpenAICompatibleClient:
             body.update(self._extra_params(allow_json=allow_json))
             try:
                 response = self._post(body)
+            except requests.Timeout as exc:
+                # A read timeout means the reply was still being written. Asking
+                # again starts the same long job from zero, so a retry only
+                # multiplies the wait (3 x 180 s = 541 s seen on a 40-dish menu).
+                raise LLMError(
+                    f"The AI did not answer within {self._timeout:g} s: {exc}"
+                ) from exc
             except requests.RequestException as exc:
                 last_error = exc
             else:
