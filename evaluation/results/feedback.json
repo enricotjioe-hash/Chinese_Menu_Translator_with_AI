@@ -96,5 +96,180 @@
   "disliked": "超浓水牛奶双皮奶",
   "left_plan": true,
   "plan_size_after": 0
+ },
+ {
+  "menu": "test4",
+  "persona": "solo_tight",
+  "disliked": "潮汕肉卷饭",
+  "left_plan": true,
+  "plan_size_after": 3
+ },
+ {
+  "menu": "test4",
+  "persona": "four_friends_mild",
+  "disliked": "潮汕肉卷饭",
+  "left_plan": true,
+  "plan_size_after": 6
+ },
+ {
+  "menu": "test4",
+  "persona": "vegetarian_pair",
+  "disliked": "可口可乐",
+  "left_plan": true,
+  "plan_size_after": 0
+ },
+ {
+  "menu": "test4",
+  "persona": "peanut_allergy",
+  "disliked": "卤水鸭腿饭",
+  "left_plan": true,
+  "plan_size_after": 4
+ },
+ {
+  "menu": "test4",
+  "persona": "halal_trio",
+  "disliked": "潮汕肉卷饭",
+  "left_plan": true,
+  "plan_size_after": 5
+ },
+ {
+  "menu": "test5",
+  "persona": "solo_tight",
+  "disliked": "原味抄手",
+  "left_plan": true,
+  "plan_size_after": 2
+ },
+ {
+  "menu": "test5",
+  "persona": "four_friends_mild",
+  "disliked": "原味抄手",
+  "left_plan": true,
+  "plan_size_after": 6
+ },
+ {
+  "menu": "test5",
+  "persona": "vegetarian_pair",
+  "disliked": "椒麻酱汁拌面",
+  "left_plan": true,
+  "plan_size_after": 4
+ },
+ {
+  "menu": "test5",
+  "persona": "peanut_allergy",
+  "disliked": "原味抄手",
+  "left_plan": true,
+  "plan_size_after": 4
+ },
+ {
+  "menu": "test5",
+  "persona": "halal_trio",
+  "disliked": "原味抄手",
+  "left_plan": true,
+  "plan_size_after": 5
+ },
+ {
+  "menu": "test6",
+  "persona": "solo_tight",
+  "disliked": "生烫云南米线(番茄)",
+  "left_plan": true,
+  "plan_size_after": 3
+ },
+ {
+  "menu": "test6",
+  "persona": "four_friends_mild",
+  "disliked": "生烫云南米线(番茄)",
+  "left_plan": true,
+  "plan_size_after": 6
+ },
+ {
+  "menu": "test6",
+  "persona": "vegetarian_pair",
+  "disliked": "生烫云南米线(番茄)",
+  "left_plan": true,
+  "plan_size_after": 3
+ },
+ {
+  "menu": "test6",
+  "persona": "peanut_allergy",
+  "disliked": "生烫云南米线(骨汤)",
+  "left_plan": true,
+  "plan_size_after": 4
+ },
+ {
+  "menu": "test6",
+  "persona": "halal_trio",
+  "disliked": "生烫云南米线(番茄)",
+  "left_plan": true,
+  "plan_size_after": 5
+ },
+ {
+  "menu": "test7",
+  "persona": "solo_tight",
+  "disliked": "潮式瘦肉粿条",
+  "left_plan": true,
+  "plan_size_after": 1
+ },
+ {
+  "menu": "test7",
+  "persona": "four_friends_mild",
+  "disliked": "潮式瘦肉粿条",
+  "left_plan": false,
+  "plan_size_after": 5
+ },
+ {
+  "menu": "test7",
+  "persona": "vegetarian_pair",
+  "disliked": "原味酸辣粉",
+  "left_plan": true,
+  "plan_size_after": 0
+ },
+ {
+  "menu": "test7",
+  "persona": "peanut_allergy",
+  "disliked": "潮式瘦肉粿条",
+  "left_plan": true,
+  "plan_size_after": 4
+ },
+ {
+  "menu": "test7",
+  "persona": "halal_trio",
+  "disliked": "原味酸辣粉",
+  "left_plan": true,
+  "plan_size_after": 5
+ },
+ {
+  "menu": "test8",
+  "persona": "solo_tight",
+  "disliked": "花生酱拌面",
+  "left_plan": true,
+  "plan_size_after": 2
+ },
+ {
+  "menu": "test8",
+  "persona": "four_friends_mild",
+  "disliked": "花生酱拌面",
+  "left_plan": true,
+  "plan_size_after": 6
+ },
+ {
+  "menu": "test8",
+  "persona": "vegetarian_pair",
+  "disliked": "花生酱拌面",
+  "left_plan": true,
+  "plan_size_after": 1
+ },
+ {
+  "menu": "test8",
+  "persona": "peanut_allergy",
+  "disliked": "柳叶蒸饺",
+  "left_plan": true,
+  "plan_size_after": 4
+ },
+ {
+  "menu": "test8",
+  "persona": "halal_trio",
+  "disliked": "花生酱拌面",
+  "left_plan": true,
+  "plan_size_after": 5
  }
 ]

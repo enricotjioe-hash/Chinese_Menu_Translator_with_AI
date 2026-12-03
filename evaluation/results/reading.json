@@ -6,11 +6,11 @@
   "priced": 21,
   "prices_ok": 21,
   "false_items": 0,
-  "seconds": 289,
+  "seconds": 159,
   "menu_notes": 0,
-  "fact_corrections": 1,
+  "fact_corrections": 0,
   "fact_confirmed": 26,
-  "ai_guesses": 46
+  "ai_guesses": 53
  },
  {
   "photo": "test2",
@@ -37,5 +37,70 @@
   "fact_corrections": 0,
   "fact_confirmed": 1,
   "ai_guesses": 2
+ },
+ {
+  "photo": "test4",
+  "dishes": 22,
+  "found": 22,
+  "priced": 14,
+  "prices_ok": 14,
+  "false_items": 0,
+  "seconds": 509,
+  "menu_notes": 1,
+  "fact_corrections": 0,
+  "fact_confirmed": 22,
+  "ai_guesses": 56
+ },
+ {
+  "photo": "test5",
+  "dishes": 13,
+  "found": 13,
+  "priced": 13,
+  "prices_ok": 13,
+  "false_items": 0,
+  "seconds": 111,
+  "menu_notes": 1,
+  "fact_corrections": 0,
+  "fact_confirmed": 22,
+  "ai_guesses": 36
+ },
+ {
+  "photo": "test6",
+  "dishes": 13,
+  "found": 13,
+  "priced": 13,
+  "prices_ok": 13,
+  "false_items": 0,
+  "seconds": 118,
+  "menu_notes": 1,
+  "fact_corrections": 0,
+  "fact_confirmed": 8,
+  "ai_guesses": 21
+ },
+ {
+  "photo": "test7",
+  "dishes": 10,
+  "found": 10,
+  "priced": 10,
+  "prices_ok": 10,
+  "false_items": 0,
+  "seconds": 101,
+  "menu_notes": 1,
+  "fact_corrections": 0,
+  "fact_confirmed": 12,
+  "ai_guesses": 19
+ },
+ {
+  "photo": "test8",
+  "dishes": 11,
+  "found": 11,
+  "priced": 11,
+  "prices_ok": 11,
+  "false_items": 1,
+  "seconds": 244,
+  "menu_notes": 1,
+  "fact_corrections": 5,
+  "fact_confirmed": 11,
+  "ai_guesses": 23
  }
 ]

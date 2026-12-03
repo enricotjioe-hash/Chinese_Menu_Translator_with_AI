@@ -63,6 +63,12 @@ class FactCheckTests(unittest.TestCase):
         self.assertNotIn("fish", item.dish.allergens)
         self.assertIn("vegetarian", item.dish.ai_guess)
 
+    def test_egg_is_not_meat(self):
+        item = dish(1, "凉瓜鸡蛋饭", vegetarian=True)
+        check_item(item)
+        self.assertIs(item.dish.vegetarian, True)
+        self.assertIn("egg", item.dish.allergens)
+
     def test_green_pepper_is_not_spicy_but_la_is(self):
         mild, hot = dish(1, "青椒土豆丝", spice_level=0), dish(2, "麻辣香锅", spice_level=0)
         check_items([mild, hot])

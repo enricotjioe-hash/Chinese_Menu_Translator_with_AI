@@ -1,0 +1,516 @@
+{
+ "restaurant": "Sample · Xianggucun snacks (特色小吃)",
+ "result": {
+  "source": "test8.jpg",
+  "image_size": [
+   1280,
+   2007
+  ],
+  "extractor": "vision",
+  "ocr_engine": "",
+  "llm_model": "glm-4.5v",
+  "items": [
+   {
+    "id": 1,
+    "cn": "柳叶蒸饺",
+    "price_raw": "8元/笼",
+    "price_value": 8.0,
+    "currency": "CNY",
+    "price_display": "¥8",
+    "section": null,
+    "ocr_confidence": 0.0,
+    "en_printed": "Steamed Willow-Leaf Shaped Dumplings",
+    "dish": {
+     "is_dish": true,
+     "pinyin": "liǔ yè zhēng jiǎo",
+     "en": "Steamed Willow-Leaf Shaped Dumplings",
+     "description": "Delicate steamed dumplings folded into the shape of willow leaves, typically filled with seasoned pork and vegetables, offering a tender and juicy bite.",
+     "ingredients": [
+      "pork",
+      "dumpling wrapper",
+      "scallion",
+      "ginger"
+     ],
+     "category": "dumpling",
+     "spice_level": 0,
+     "vegetarian": false,
+     "allergens": [
+      "gluten",
+      "soy",
+      "wheat"
+     ],
+     "price_comment": "8 CNY - the cheapest of the 4 dumplings here (median 12 CNY).",
+     "confidence": 1.0,
+     "reason": "",
+     "checks": [
+      "Name contains 饺, so wheat added (corrected)."
+     ],
+     "ai_guess": [
+      "some allergens",
+      "ingredients"
+     ]
+    }
+   },
+   {
+    "id": 2,
+    "cn": "原味鲜肉小云吞（汤/干拌）",
+    "price_raw": "12元/15个",
+    "price_value": 12.0,
+    "currency": "CNY",
+    "price_display": "¥12",
+    "section": null,
+    "ocr_confidence": 0.0,
+    "en_printed": "Original Flavor Fresh Pork Small Wontons( Soup / Dry Style )",
+    "dish": {
+     "is_dish": true,
+     "pinyin": "yuán wèi xiān ròu xiǎo yún tūn (tāng / gān bàn)",
+     "en": "Fresh Pork Wontons (Soup or Dry-tossed)",
+     "description": "Small, delicate wontons filled with fresh minced pork, served either in a clear savory broth or tossed dry with a light sauce.",
+     "ingredients": [
+      "pork",
+      "wonton wrapper",
+      "scallion",
+      "soup base"
+     ],
+     "category": "dumpling",
+     "spice_level": 0,
+     "vegetarian": false,
+     "allergens": [
+      "gluten",
+      "soy",
+      "wheat"
+     ],
+     "price_comment": "12 CNY - about the typical price of the 4 dumplings here (median 12 CNY).",
+     "confidence": 1.0,
+     "reason": "",
+     "checks": [
+      "Name contains 云吞, so wheat added (corrected)."
+     ],
+     "ai_guess": [
+      "some allergens",
+      "ingredients"
+     ]
+    }
+   },
+   {
+    "id": 3,
+    "cn": "玉米猪肉小云吞（汤/干拌）",
+    "price_raw": "12元/15个",
+    "price_value": 12.0,
+    "currency": "CNY",
+    "price_display": "¥12",
+    "section": null,
+    "ocr_confidence": 0.0,
+    "en_printed": "Corn and Pork Small Wontons( Soup / Dry Style )",
+    "dish": {
+     "is_dish": true,
+     "pinyin": "yù mǐ zhū ròu xiǎo yún tūn (tāng / gān bàn)",
+     "en": "Corn and Pork Wontons (Soup or Dry-tossed)",
+     "description": "Small wontons stuffed with a sweet and savory mixture of fresh corn kernels and minced pork, available in soup or dry style.",
+     "ingredients": [
+      "corn",
+      "pork",
+      "wonton wrapper"
+     ],
+     "category": "dumpling",
+     "spice_level": 0,
+     "vegetarian": false,
+     "allergens": [
+      "gluten",
+      "soy",
+      "wheat"
+     ],
+     "price_comment": "12 CNY - about the typical price of the 4 dumplings here (median 12 CNY).",
+     "confidence": 1.0,
+     "reason": "",
+     "checks": [
+      "Name contains 云吞, so wheat added (corrected)."
+     ],
+     "ai_guess": [
+      "some allergens",
+      "ingredients"
+     ]
+    }
+   },
+   {
+    "id": 4,
+    "cn": "香菇牛肉小云吞（汤/干拌）",
+    "price_raw": "16元/15个",
+    "price_value": 16.0,
+    "currency": "CNY",
+    "price_display": "¥16",
+    "section": null,
+    "ocr_confidence": 0.0,
+    "en_printed": "Mushroom and Beef Small Wontons( Soup / Dry Style )",
+    "dish": {
+     "is_dish": true,
+     "pinyin": "xiāng gū niú ròu xiǎo yún tūn (tāng / gān bàn)",
+     "en": "Mushroom and Beef Wontons (Soup or Dry-tossed)",
+     "description": "Premium small wontons filled with finely chopped beef and shiitake mushrooms, offering a rich, earthy flavor in soup or dry-tossed form.",
+     "ingredients": [
+      "beef",
+      "shiitake mushroom",
+      "wonton wrapper"
+     ],
+     "category": "dumpling",
+     "spice_level": 0,
+     "vegetarian": false,
+     "allergens": [
+      "gluten",
+      "soy",
+      "wheat"
+     ],
+     "price_comment": "16 CNY - the most expensive of the 4 dumplings here (median 12 CNY).",
+     "confidence": 1.0,
+     "reason": "",
+     "checks": [
+      "Name contains 云吞, so wheat added (corrected)."
+     ],
+     "ai_guess": [
+      "some allergens",
+      "ingredients"
+     ]
+    }
+   },
+   {
+    "id": 5,
+    "cn": "云吞面",
+    "price_raw": "16元/份",
+    "price_value": 16.0,
+    "currency": "CNY",
+    "price_display": "¥16",
+    "section": "拌面系列：Mixed Noodles Collection",
+    "ocr_confidence": 0.0,
+    "en_printed": "Wonton Noodles",
+    "dish": {
+     "is_dish": true,
+     "pinyin": "yún tūn miàn",
+     "en": "Wonton Noodles",
+     "description": "A classic Cantonese dish featuring bouncy egg noodles topped with several plump pork wontons, often served with a side of clear broth for dipping.",
+     "ingredients": [
+      "egg noodles",
+      "pork wontons",
+      "scallions",
+      "broth"
+     ],
+     "category": "noodle",
+     "spice_level": 0,
+     "vegetarian": false,
+     "allergens": [
+      "gluten",
+      "egg",
+      "soy",
+      "wheat"
+     ],
+     "price_comment": "16 CNY - the most expensive of the 4 noodles here (median 8 CNY).",
+     "confidence": 1.0,
+     "reason": "",
+     "checks": [
+      "Name contains 面, so wheat added (corrected)."
+     ],
+     "ai_guess": [
+      "some allergens",
+      "ingredients"
+     ]
+    }
+   },
+   {
+    "id": 6,
+    "cn": "花生酱拌面",
+    "price_raw": "8元/份",
+    "price_value": 8.0,
+    "currency": "CNY",
+    "price_display": "¥8",
+    "section": "拌面系列：Mixed Noodles Collection",
+    "ocr_confidence": 0.0,
+    "en_printed": "Noodles Mixed with Peanut Butter",
+    "dish": {
+     "is_dish": true,
+     "pinyin": "huā shēng jiàng bàn miàn",
+     "en": "Peanut Butter Noodles",
+     "description": "Smooth noodles tossed in a creamy, nutty peanut butter sauce with hints of sesame and garlic, creating a rich and comforting dish.",
+     "ingredients": [
+      "noodles",
+      "peanut butter",
+      "garlic",
+      "soy sauce"
+     ],
+     "category": "noodle",
+     "spice_level": 0,
+     "vegetarian": true,
+     "allergens": [
+      "peanut",
+      "gluten",
+      "wheat",
+      "soy"
+     ],
+     "price_comment": "8 CNY - tied for cheapest (3 at this price) of the 4 noodles here (median 8 CNY).",
+     "confidence": 1.0,
+     "reason": "",
+     "checks": [],
+     "ai_guess": [
+      "vegetarian",
+      "some allergens",
+      "ingredients"
+     ]
+    }
+   },
+   {
+    "id": 7,
+    "cn": "葱油拌面",
+    "price_raw": "8元/份",
+    "price_value": 8.0,
+    "currency": "CNY",
+    "price_display": "¥8",
+    "section": "拌面系列：Mixed Noodles Collection",
+    "ocr_confidence": 0.0,
+    "en_printed": "Noodles Mixed with Scallion Oil",
+    "dish": {
+     "is_dish": true,
+     "pinyin": "cōng yóu bàn miàn",
+     "en": "Scallion Oil Noodles",
+     "description": "Simple yet aromatic noodles coated in fragrant fried scallion oil, soy sauce, and sugar, delivering a savory and addictive flavor.",
+     "ingredients": [
+      "noodles",
+      "scallion",
+      "oil",
+      "soy sauce",
+      "sugar"
+     ],
+     "category": "noodle",
+     "spice_level": 0,
+     "vegetarian": true,
+     "allergens": [
+      "gluten",
+      "wheat",
+      "soy"
+     ],
+     "price_comment": "8 CNY - tied for cheapest (3 at this price) of the 4 noodles here (median 8 CNY).",
+     "confidence": 1.0,
+     "reason": "",
+     "checks": [],
+     "ai_guess": [
+      "vegetarian",
+      "some allergens",
+      "ingredients"
+     ]
+    }
+   },
+   {
+    "id": 8,
+    "cn": "沙茶酱拌面",
+    "price_raw": "8元/份",
+    "price_value": 8.0,
+    "currency": "CNY",
+    "price_display": "¥8",
+    "section": "拌面系列：Mixed Noodles Collection",
+    "ocr_confidence": 0.0,
+    "en_printed": "n Satay Sauce",
+    "dish": {
+     "is_dish": true,
+     "pinyin": "shā chá jiàng bàn miàn",
+     "en": "Satay Sauce Noodles",
+     "description": "Noodles tossed in a complex, savory-sweet satay (shacha) sauce made from seafood, nuts, and spices, offering a rich umami kick.",
+     "ingredients": [
+      "noodles",
+      "satay sauce",
+      "garlic",
+      "peanut"
+     ],
+     "category": "noodle",
+     "spice_level": 1,
+     "vegetarian": false,
+     "allergens": [
+      "gluten",
+      "wheat",
+      "soy",
+      "shellfish",
+      "peanut",
+      "sesame"
+     ],
+     "price_comment": "8 CNY - tied for cheapest (3 at this price) of the 4 noodles here (median 8 CNY).",
+     "confidence": 0.85,
+     "reason": "",
+     "checks": [],
+     "ai_guess": [
+      "spice level",
+      "some allergens",
+      "ingredients"
+     ]
+    }
+   },
+   {
+    "id": 9,
+    "cn": "原味老鸭汤",
+    "price_raw": "12元/份",
+    "price_value": 12.0,
+    "currency": "CNY",
+    "price_display": "¥12",
+    "section": "炖汤系列：Stewed Soup Series Collection",
+    "ocr_confidence": 0.0,
+    "en_printed": "Original Old Duck Soup",
+    "dish": {
+     "is_dish": true,
+     "pinyin": "yuán wèi lǎo yā tāng",
+     "en": "Traditional Old Duck Soup",
+     "description": "A nourishing clear soup slowly stewed with aged duck, ginger, and herbs, known for its deep, rich flavor and warming properties.",
+     "ingredients": [
+      "duck",
+      "ginger",
+      "scallion",
+      "herbs"
+     ],
+     "category": "soup",
+     "spice_level": 0,
+     "vegetarian": false,
+     "allergens": [],
+     "price_comment": "12 CNY - tied for cheapest (3 at this price) of the 4 soups here (median 12 CNY).",
+     "confidence": 1.0,
+     "reason": "",
+     "checks": [],
+     "ai_guess": [
+      "ingredients"
+     ]
+    }
+   },
+   {
+    "id": 10,
+    "cn": "虫草花乌鸡汤",
+    "price_raw": "12元/份",
+    "price_value": 12.0,
+    "currency": "CNY",
+    "price_display": "¥12",
+    "section": "炖汤系列：Stewed Soup Series Collection",
+    "ocr_confidence": 0.0,
+    "en_printed": "Black-Bone Chicken Soup with Cordyceps Militaris",
+    "dish": {
+     "is_dish": true,
+     "pinyin": "chóng cǎo huā wū jī tāng",
+     "en": "Black-Bone Chicken Soup with Cordyceps Flowers",
+     "description": "A medicinal tonic soup featuring black-bone (silkie) chicken and cordyceps mushrooms, valued for its immune-boosting properties and earthy sweetness.",
+     "ingredients": [
+      "black-bone chicken",
+      "cordyceps militaris",
+      "goji berries",
+      "ginger"
+     ],
+     "category": "soup",
+     "spice_level": 0,
+     "vegetarian": false,
+     "allergens": [],
+     "price_comment": "12 CNY - tied for cheapest (3 at this price) of the 4 soups here (median 12 CNY).",
+     "confidence": 1.0,
+     "reason": "",
+     "checks": [],
+     "ai_guess": [
+      "ingredients"
+     ]
+    }
+   },
+   {
+    "id": 11,
+    "cn": "茶树菇排骨汤",
+    "price_raw": "12元/份",
+    "price_value": 12.0,
+    "currency": "CNY",
+    "price_display": "¥12",
+    "section": "炖汤系列：Stewed Soup Series Collection",
+    "ocr_confidence": 0.0,
+    "en_printed": "Pork Rib Soup with Agrocybe Aegerita",
+    "dish": {
+     "is_dish": true,
+     "pinyin": "chá shù gū pái gǔ tāng",
+     "en": "Pork Rib Soup with Tea Tree Mushrooms",
+     "description": "A hearty, aromatic soup made by slow-cooking pork ribs with tea tree mushrooms (Agrocybe aegerita), resulting in a deeply umami-rich broth.",
+     "ingredients": [
+      "pork ribs",
+      "tea tree mushroom",
+      "ginger",
+      "dates"
+     ],
+     "category": "soup",
+     "spice_level": 0,
+     "vegetarian": false,
+     "allergens": [],
+     "price_comment": "12 CNY - tied for cheapest (3 at this price) of the 4 soups here (median 12 CNY).",
+     "confidence": 1.0,
+     "reason": "",
+     "checks": [],
+     "ai_guess": [
+      "ingredients"
+     ]
+    }
+   },
+   {
+    "id": 12,
+    "cn": "花旗参鸽子汤",
+    "price_raw": "15元/份",
+    "price_value": 15.0,
+    "currency": "CNY",
+    "price_display": "¥15",
+    "section": "炖汤系列：Stewed Soup Series Collection",
+    "ocr_confidence": 0.0,
+    "en_printed": "Pigeon Soup with American Ginseng",
+    "dish": {
+     "is_dish": true,
+     "pinyin": "huā qí shēn gē zi tāng",
+     "en": "Pigeon Soup with American Ginseng",
+     "description": "A premium restorative soup stewed with whole pigeon and American ginseng, offering a mild, slightly bitter-sweet herbal flavor.",
+     "ingredients": [
+      "pigeon",
+      "American ginseng",
+      "red dates",
+      "goji berries"
+     ],
+     "category": "soup",
+     "spice_level": 0,
+     "vegetarian": false,
+     "allergens": [],
+     "price_comment": "15 CNY - the most expensive of the 4 soups here (median 12 CNY).",
+     "confidence": 1.0,
+     "reason": "",
+     "checks": [],
+     "ai_guess": [
+      "ingredients"
+     ]
+    }
+   }
+  ],
+  "sections": [
+   "拌面系列：Mixed Noodles Collection",
+   "炖汤系列：Stewed Soup Series Collection"
+  ],
+  "vector": [],
+  "boxes": [],
+  "dropped": [],
+  "notes": [
+   {
+    "cn": "备注：现场出品会根据食材采购及现场售卖情况进行微调",
+    "en": "Note: On-site production may be adjusted according to ingredient procurement and sales situation."
+   }
+  ],
+  "warnings": [],
+  "metrics": {
+   "extractor": "vision",
+   "explain": true,
+   "encode_ms": 33.1,
+   "image_kb": 438.6,
+   "tokens": {
+    "prompt_tokens": 3926,
+    "completion_tokens": 6609,
+    "total_tokens": 10535,
+    "reasoning_tokens": 3949
+   },
+   "fact_check": {
+    "dishes_checked": 12,
+    "corrections": 5,
+    "confirmed": 11,
+    "guesses": 23
+   },
+   "vision_ms": 244205.5,
+   "items_returned": 12,
+   "items_dropped": 0,
+   "total_ms": 244238.6
+  }
+ }
+}

@@ -31,8 +31,9 @@ MEAT_MARKERS: tuple[str, ...] = (
     "肠", "叉烧", "腩", "鸽", "火腿", "肝", "鱿", "蛤", "贝", "蚝", "鲍", "骨汤",
 )
 # Names that contain a meat character but are not meat. 鱼香 is a sauce;
-# 素肉 is mock meat; 牛奶 is milk.
-NOT_MEAT: tuple[str, ...] = ("鱼香", "素肉", "牛奶", "水牛奶", "牛油果")
+# 素肉 is mock meat; 牛奶 is milk; 鸡蛋 is an egg (the final evaluation caught
+# 凉瓜鸡蛋饭, bitter melon and egg rice, being marked as meat).
+NOT_MEAT: tuple[str, ...] = ("鱼香", "素肉", "牛奶", "水牛奶", "牛油果", "鸡蛋", "鸭蛋", "鹅蛋")
 
 # Spicy markers. 椒 alone is deliberately absent: 青椒 is a mild green pepper.
 SPICY_MARKERS: tuple[str, ...] = ("辣", "剁椒", "红油", "泡椒", "椒麻", "水煮", "麻辣")
@@ -216,6 +217,10 @@ def _demo() -> None:
     milk = item("超浓水牛奶双皮奶", vegetarian=True)
     check_item(milk)
     assert milk.dish.vegetarian is True and "dairy" in milk.dish.allergens
+
+    egg = item("凉瓜鸡蛋饭", vegetarian=True)
+    check_item(egg)
+    assert egg.dish.vegetarian is True and "egg" in egg.dish.allergens
 
     squid = item("鱿鱼须", allergens=[])
     check_item(squid)

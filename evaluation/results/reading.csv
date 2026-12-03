@@ -1,4 +1,9 @@
 photo,dishes,found,priced,prices_ok,false_items,seconds,menu_notes,fact_corrections,fact_confirmed,ai_guesses
-test,21,21,21,21,0,289,0,1,26,46
+test,21,21,21,21,0,159,0,0,26,53
 test2,30,30,0,0,0,168,0,1,19,84
 test3,1,1,1,1,0,23,0,0,1,2
+test4,22,22,14,14,0,509,1,0,22,56
+test5,13,13,13,13,0,111,1,0,22,36
+test6,13,13,13,13,0,118,1,0,8,21
+test7,10,10,10,10,0,101,1,0,12,19
+test8,11,11,11,11,1,244,1,5,11,23
