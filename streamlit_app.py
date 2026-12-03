@@ -1199,6 +1199,8 @@ def main() -> None:
     _memory_sidebar(stated)
     for warning in st.session_state.get("data_warnings", []):
         st.sidebar.warning(warning)
+    if library().warning:
+        st.sidebar.warning(library().warning)
 
     if not current:
         return

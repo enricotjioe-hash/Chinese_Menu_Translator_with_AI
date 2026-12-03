@@ -330,6 +330,24 @@ class QuestionRoutingTests(unittest.TestCase):
         self.assertEqual(_intent("how much is it"), "price")
 
 
+class ReadOnlyDiskTests(unittest.TestCase):
+    """A host that cannot write the data folder still runs; menus live in memory."""
+
+    def test_read_only_folder_falls_back_to_memory(self):
+        import os
+        with tempfile.TemporaryDirectory() as tmp:
+            locked = Path(tmp) / "locked"
+            locked.mkdir()
+            os.chmod(locked, 0o555)
+            try:
+                lib = MenuLibrary(locked / "data")
+                self.assertIsNotNone(lib.warning)
+                lib.save("Canteen 2", b"photo", MenuResult(items=[dish(1, "凉皮")]))
+                self.assertEqual(len(lib.menus()), 1)
+            finally:
+                os.chmod(locked, 0o755)
+
+
 class TimeoutTests(unittest.TestCase):
     """A read timeout is not retried: the same long job would only start over."""
 

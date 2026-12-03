@@ -83,10 +83,19 @@ def clean_name(name: str) -> str:
 
 class MenuLibrary:
     def __init__(self, data_dir: Path) -> None:
-        data_dir.mkdir(parents=True, exist_ok=True)
+        # A host with a read-only disk (some sandboxes) must not take the app
+        # down: keep the library in memory for this run and say so.
+        self.warning: str | None = None
         self.path = data_dir / DB_NAME
-        self._conn = sqlite3.connect(self.path, check_same_thread=False)
-        self._conn.executescript(_SCHEMA)
+        try:
+            data_dir.mkdir(parents=True, exist_ok=True)
+            self._conn = sqlite3.connect(self.path, check_same_thread=False)
+            self._conn.executescript(_SCHEMA)
+        except (OSError, sqlite3.Error) as exc:
+            self.warning = (f"Saved menus are kept only until the app restarts: "
+                            f"{data_dir} cannot be written ({exc}).")
+            self._conn = sqlite3.connect(":memory:", check_same_thread=False)
+            self._conn.executescript(_SCHEMA)
         self._conn.commit()
 
     # -- writes -------------------------------------------------------------
