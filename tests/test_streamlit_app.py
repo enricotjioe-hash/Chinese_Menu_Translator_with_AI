@@ -65,7 +65,8 @@ class PageTests(unittest.TestCase):
     @unittest.skipUnless(SEEDED, "no seeds generated yet")
     def test_table_settings_change_the_plan_heading(self):
         self.at.button(key=f"pick_{SEEDED[0]}").click().run()
-        self.at.number_input(key="party_size").set_value(4).run()
+        self.at.number_input(key="party_size").set_value(4)
+        self.at.button(key="table_apply").click().run()
         subheaders = " ".join(s.value for s in self.at.subheader)
         markdown = " ".join(m.value for m in self.at.markdown); self.assertIn("Your order for 4 people", markdown)
 
@@ -75,8 +76,19 @@ class PageTests(unittest.TestCase):
         self.at.button(key="change_menu").click().run()
         self.assertEqual([t.label for t in self.at.tabs], ["Photo", "Saved menus", "Samples"])
 
+    def test_table_changes_wait_for_apply(self):
+        """Typing a new party size must not re-plan until Apply (no panel collapse)."""
+        self.at.button(key=f"pick_{SEEDED[0]}").click().run() if SEEDED else None
+        before = " ".join(m.value for m in self.at.markdown)
+        self.at.number_input(key="party_size").set_value(5)
+        self.at.run()
+        after = " ".join(m.value for m in self.at.markdown)
+        self.assertEqual("Your order for 5 people" in after, False)
+        self.assertEqual(before.count("Your order for 5"), after.count("Your order for 5"))
+
     def test_profile_is_saved_to_the_data_dir(self):
-        self.at.number_input(key="party_size").set_value(3).run()
+        self.at.number_input(key="party_size").set_value(3)
+        self.at.button(key="table_apply").click().run()
         self.assertTrue((Path(self.tmp.name) / "profile.json").exists())
 
 

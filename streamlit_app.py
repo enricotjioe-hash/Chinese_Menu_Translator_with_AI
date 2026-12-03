@@ -496,7 +496,11 @@ def _table_settings(compact: bool = False) -> TasteProfile:
     if not compact:
         st.markdown("### 2 · Your table")
     label = f"For {_table_summary()}" if compact else _table_summary()
-    with st.expander(label, icon=":material/groups:"):
+    # A form: nothing re-runs while the diner types; one Apply updates the plan.
+    # Without it every keystroke re-ran the page, the expander label (which shows
+    # the summary) changed, and the panel folded shut mid-edit.
+    with st.expander(label, icon=":material/groups:"), \
+            st.form("table_form", border=False, enter_to_submit=False):
         left, right = st.columns(2, gap="medium")
         with left:
             st.number_input("How many people?", 1, 12, key="party_size")
@@ -519,6 +523,8 @@ def _table_settings(compact: bool = False) -> TasteProfile:
             )
             st.slider("Adventurousness", 0.0, 1.0, key="adventure", step=0.1,
                       help="0 sticks to what you liked before; 1 pushes new dishes up.")
+        st.form_submit_button("Apply", key="table_apply", type="primary",
+                              icon=":material/check:", width="stretch")
 
     stated = TasteProfile(
         party_size=int(st.session_state["party_size"]),
