@@ -1,41 +1,41 @@
-menu,persona,plan_ids,plan_total,plan_pass,plan_variety,plan_valid dishes,plan_budget,plan_restrictions,plan_typed notes,plan_spice,plan_party size
+menu,persona,plan_ids,plan_total,plan_pass,plan_valid dishes,plan_budget,plan_restrictions,plan_typed notes,plan_spice,plan_variety,plan_party size
 test,solo_tight,[1],11.0,True,True,True,True,True,True,True,True
 test,four_friends_mild,"[2, 3, 1, 10, 4, 9]",77.0,True,True,True,True,True,True,True,True
 test,vegetarian_pair,"[1, 2, 3]",35.0,True,True,True,True,True,True,True,True
 test,peanut_allergy,"[2, 3, 10, 16]",53.0,True,True,True,True,True,True,True,True
-test,halal_trio,"[1, 2, 3, 10, 16]",64.0,False,True,True,True,True,False,True,True
+test,halal_trio,"[1, 2, 3, 10, 16]",64.0,False,True,True,True,False,True,True,True
 test2,solo_tight,"[14, 18, 28]",,True,True,True,True,True,True,True,True
 test2,four_friends_mild,"[14, 18, 24, 28, 8, 17]",,True,True,True,True,True,True,True,True
 test2,vegetarian_pair,"[14, 18, 24, 17]",,True,True,True,True,True,True,True,True
 test2,peanut_allergy,"[14, 18, 28, 24]",,True,True,True,True,True,True,True,True
-test2,halal_trio,"[14, 18, 5, 28, 24]",,False,True,True,True,True,False,True,True
+test2,halal_trio,"[14, 18, 5, 28, 24]",,False,True,True,True,False,True,True,True
 test3,solo_tight,[1],7.65,True,True,True,True,True,True,True,True
 test3,four_friends_mild,[1],7.65,False,True,True,True,True,True,True,False
-test3,vegetarian_pair,[],,False,True,False,True,True,True,True,False
+test3,vegetarian_pair,[],,False,False,True,True,True,True,True,False
 test3,peanut_allergy,[1],7.65,True,True,True,True,True,True,True,True
 test3,halal_trio,[1],7.65,False,True,True,True,True,True,True,False
 test4,solo_tight,"[8, 21, 15]",16.0,True,True,True,True,True,True,True,True
 test4,four_friends_mild,"[8, 21, 15, 19, 13, 17]",44.0,True,True,True,True,True,True,True,True
 test4,vegetarian_pair,[22],,True,True,True,True,True,True,True,True
 test4,peanut_allergy,"[7, 21, 19, 13]",44.0,True,True,True,True,True,True,True,True
-test4,halal_trio,"[8, 21, 15, 19, 13]",44.0,False,True,True,True,True,False,True,True
+test4,halal_trio,"[8, 21, 15, 19, 13]",44.0,False,True,True,True,False,True,True,True
 test5,solo_tight,"[6, 1]",16.0,True,True,True,True,True,True,True,True
 test5,four_friends_mild,"[6, 9, 8, 1, 3, 2]",63.0,True,True,True,True,True,True,True,True
-test5,vegetarian_pair,"[2, 1, 3, 4]",32.0,True,False,True,True,True,True,True,True
+test5,vegetarian_pair,"[2, 1, 3, 4]",32.0,False,True,True,True,True,True,False,True
 test5,peanut_allergy,"[6, 9, 8, 1]",47.0,True,True,True,True,True,True,True,True
-test5,halal_trio,"[6, 9, 8, 2, 1]",55.0,False,True,True,True,True,False,True,True
+test5,halal_trio,"[6, 9, 8, 2, 1]",55.0,False,True,True,True,False,True,True,True
 test6,solo_tight,"[2, 13, 9]",20.0,True,True,True,True,True,True,True,True
 test6,four_friends_mild,"[2, 13, 12, 9, 10, 7]",39.0,True,True,True,True,True,True,True,True
 test6,vegetarian_pair,"[2, 13, 12, 11]",23.0,True,True,True,True,True,True,True,True
 test6,peanut_allergy,"[1, 13, 9, 10]",27.0,True,True,True,True,True,True,True,True
-test6,halal_trio,"[2, 13, 9, 10, 7]",35.0,False,True,True,True,True,False,True,True
+test6,halal_trio,"[2, 13, 9, 10, 7]",35.0,False,True,True,True,False,True,True,True
 test7,solo_tight,[3],15.0,True,True,True,True,True,True,True,True
-test7,four_friends_mild,"[3, 2, 6, 8, 4]",78.0,True,False,True,True,True,True,True,True
+test7,four_friends_mild,"[3, 2, 6, 8, 4]",78.0,False,True,True,True,True,True,False,True
 test7,vegetarian_pair,[6],15.0,True,True,True,True,True,True,True,True
 test7,peanut_allergy,"[3, 10, 2, 6]",57.0,True,True,True,True,True,True,True,True
 test7,halal_trio,"[6, 10, 3, 2, 8]",72.0,True,True,True,True,True,True,True,True
 test8,solo_tight,"[6, 1]",16.0,True,True,True,True,True,True,True,True
 test8,four_friends_mild,"[6, 11, 1, 7, 8, 3]",56.0,True,True,True,True,True,True,True,True
-test8,vegetarian_pair,"[6, 7]",16.0,True,False,True,True,True,True,True,True
+test8,vegetarian_pair,"[6, 7]",16.0,False,True,True,True,True,True,False,True
 test8,peanut_allergy,"[1, 9, 7, 3]",40.0,True,True,True,True,True,True,True,True
-test8,halal_trio,"[6, 11, 1, 7, 3]",48.0,False,True,True,True,True,False,True,True
+test8,halal_trio,"[6, 11, 1, 7, 3]",48.0,False,True,True,True,False,True,True,True

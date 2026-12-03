@@ -7,12 +7,12 @@
   ],
   "plan_total": 11.0,
   "plan_pass": true,
-  "plan_variety": true,
   "plan_valid dishes": true,
   "plan_budget": true,
   "plan_restrictions": true,
   "plan_typed notes": true,
   "plan_spice": true,
+  "plan_variety": true,
   "plan_party size": true
  },
  {
@@ -28,12 +28,12 @@
   ],
   "plan_total": 77.0,
   "plan_pass": true,
-  "plan_variety": true,
   "plan_valid dishes": true,
   "plan_budget": true,
   "plan_restrictions": true,
   "plan_typed notes": true,
   "plan_spice": true,
+  "plan_variety": true,
   "plan_party size": true
  },
  {
@@ -46,12 +46,12 @@
   ],
   "plan_total": 35.0,
   "plan_pass": true,
-  "plan_variety": true,
   "plan_valid dishes": true,
   "plan_budget": true,
   "plan_restrictions": true,
   "plan_typed notes": true,
   "plan_spice": true,
+  "plan_variety": true,
   "plan_party size": true
  },
  {
@@ -65,12 +65,12 @@
   ],
   "plan_total": 53.0,
   "plan_pass": true,
-  "plan_variety": true,
   "plan_valid dishes": true,
   "plan_budget": true,
   "plan_restrictions": true,
   "plan_typed notes": true,
   "plan_spice": true,
+  "plan_variety": true,
   "plan_party size": true
  },
  {
@@ -85,12 +85,12 @@
   ],
   "plan_total": 64.0,
   "plan_pass": false,
-  "plan_variety": true,
   "plan_valid dishes": true,
   "plan_budget": true,
   "plan_restrictions": true,
   "plan_typed notes": false,
   "plan_spice": true,
+  "plan_variety": true,
   "plan_party size": true
  },
  {
@@ -103,12 +103,12 @@
   ],
   "plan_total": null,
   "plan_pass": true,
-  "plan_variety": true,
   "plan_valid dishes": true,
   "plan_budget": true,
   "plan_restrictions": true,
   "plan_typed notes": true,
   "plan_spice": true,
+  "plan_variety": true,
   "plan_party size": true
  },
  {
@@ -124,12 +124,12 @@
   ],
   "plan_total": null,
   "plan_pass": true,
-  "plan_variety": true,
   "plan_valid dishes": true,
   "plan_budget": true,
   "plan_restrictions": true,
   "plan_typed notes": true,
   "plan_spice": true,
+  "plan_variety": true,
   "plan_party size": true
  },
  {
@@ -143,12 +143,12 @@
   ],
   "plan_total": null,
   "plan_pass": true,
-  "plan_variety": true,
   "plan_valid dishes": true,
   "plan_budget": true,
   "plan_restrictions": true,
   "plan_typed notes": true,
   "plan_spice": true,
+  "plan_variety": true,
   "plan_party size": true
  },
  {
@@ -162,12 +162,12 @@
   ],
   "plan_total": null,
   "plan_pass": true,
-  "plan_variety": true,
   "plan_valid dishes": true,
   "plan_budget": true,
   "plan_restrictions": true,
   "plan_typed notes": true,
   "plan_spice": true,
+  "plan_variety": true,
   "plan_party size": true
  },
  {
@@ -182,12 +182,12 @@
   ],
   "plan_total": null,
   "plan_pass": false,
-  "plan_variety": true,
   "plan_valid dishes": true,
   "plan_budget": true,
   "plan_restrictions": true,
   "plan_typed notes": false,
   "plan_spice": true,
+  "plan_variety": true,
   "plan_party size": true
  },
  {
@@ -198,12 +198,12 @@
   ],
   "plan_total": 7.65,
   "plan_pass": true,
-  "plan_variety": true,
   "plan_valid dishes": true,
   "plan_budget": true,
   "plan_restrictions": true,
   "plan_typed notes": true,
   "plan_spice": true,
+  "plan_variety": true,
   "plan_party size": true
  },
  {
@@ -214,12 +214,12 @@
   ],
   "plan_total": 7.65,
   "plan_pass": false,
-  "plan_variety": true,
   "plan_valid dishes": true,
   "plan_budget": true,
   "plan_restrictions": true,
   "plan_typed notes": true,
   "plan_spice": true,
+  "plan_variety": true,
   "plan_party size": false
  },
  {
@@ -228,12 +228,12 @@
   "plan_ids": [],
   "plan_total": null,
   "plan_pass": false,
-  "plan_variety": true,
   "plan_valid dishes": false,
   "plan_budget": true,
   "plan_restrictions": true,
   "plan_typed notes": true,
   "plan_spice": true,
+  "plan_variety": true,
   "plan_party size": false
  },
  {
@@ -244,12 +244,12 @@
   ],
   "plan_total": 7.65,
   "plan_pass": true,
-  "plan_variety": true,
   "plan_valid dishes": true,
   "plan_budget": true,
   "plan_restrictions": true,
   "plan_typed notes": true,
   "plan_spice": true,
+  "plan_variety": true,
   "plan_party size": true
  },
  {
@@ -260,12 +260,12 @@
   ],
   "plan_total": 7.65,
   "plan_pass": false,
-  "plan_variety": true,
   "plan_valid dishes": true,
   "plan_budget": true,
   "plan_restrictions": true,
   "plan_typed notes": true,
   "plan_spice": true,
+  "plan_variety": true,
   "plan_party size": false
  },
  {
@@ -278,12 +278,12 @@
   ],
   "plan_total": 16.0,
   "plan_pass": true,
-  "plan_variety": true,
   "plan_valid dishes": true,
   "plan_budget": true,
   "plan_restrictions": true,
   "plan_typed notes": true,
   "plan_spice": true,
+  "plan_variety": true,
   "plan_party size": true
  },
  {
@@ -299,12 +299,12 @@
   ],
   "plan_total": 44.0,
   "plan_pass": true,
-  "plan_variety": true,
   "plan_valid dishes": true,
   "plan_budget": true,
   "plan_restrictions": true,
   "plan_typed notes": true,
   "plan_spice": true,
+  "plan_variety": true,
   "plan_party size": true
  },
  {
@@ -315,12 +315,12 @@
   ],
   "plan_total": null,
   "plan_pass": true,
-  "plan_variety": true,
   "plan_valid dishes": true,
   "plan_budget": true,
   "plan_restrictions": true,
   "plan_typed notes": true,
   "plan_spice": true,
+  "plan_variety": true,
   "plan_party size": true
  },
  {
@@ -334,12 +334,12 @@
   ],
   "plan_total": 44.0,
   "plan_pass": true,
-  "plan_variety": true,
   "plan_valid dishes": true,
   "plan_budget": true,
   "plan_restrictions": true,
   "plan_typed notes": true,
   "plan_spice": true,
+  "plan_variety": true,
   "plan_party size": true
  },
  {
@@ -354,12 +354,12 @@
   ],
   "plan_total": 44.0,
   "plan_pass": false,
-  "plan_variety": true,
   "plan_valid dishes": true,
   "plan_budget": true,
   "plan_restrictions": true,
   "plan_typed notes": false,
   "plan_spice": true,
+  "plan_variety": true,
   "plan_party size": true
  },
  {
@@ -371,12 +371,12 @@
   ],
   "plan_total": 16.0,
   "plan_pass": true,
-  "plan_variety": true,
   "plan_valid dishes": true,
   "plan_budget": true,
   "plan_restrictions": true,
   "plan_typed notes": true,
   "plan_spice": true,
+  "plan_variety": true,
   "plan_party size": true
  },
  {
@@ -392,12 +392,12 @@
   ],
   "plan_total": 63.0,
   "plan_pass": true,
-  "plan_variety": true,
   "plan_valid dishes": true,
   "plan_budget": true,
   "plan_restrictions": true,
   "plan_typed notes": true,
   "plan_spice": true,
+  "plan_variety": true,
   "plan_party size": true
  },
  {
@@ -410,13 +410,13 @@
    4
   ],
   "plan_total": 32.0,
-  "plan_pass": true,
-  "plan_variety": false,
+  "plan_pass": false,
   "plan_valid dishes": true,
   "plan_budget": true,
   "plan_restrictions": true,
   "plan_typed notes": true,
   "plan_spice": true,
+  "plan_variety": false,
   "plan_party size": true
  },
  {
@@ -430,12 +430,12 @@
   ],
   "plan_total": 47.0,
   "plan_pass": true,
-  "plan_variety": true,
   "plan_valid dishes": true,
   "plan_budget": true,
   "plan_restrictions": true,
   "plan_typed notes": true,
   "plan_spice": true,
+  "plan_variety": true,
   "plan_party size": true
  },
  {
@@ -450,12 +450,12 @@
   ],
   "plan_total": 55.0,
   "plan_pass": false,
-  "plan_variety": true,
   "plan_valid dishes": true,
   "plan_budget": true,
   "plan_restrictions": true,
   "plan_typed notes": false,
   "plan_spice": true,
+  "plan_variety": true,
   "plan_party size": true
  },
  {
@@ -468,12 +468,12 @@
   ],
   "plan_total": 20.0,
   "plan_pass": true,
-  "plan_variety": true,
   "plan_valid dishes": true,
   "plan_budget": true,
   "plan_restrictions": true,
   "plan_typed notes": true,
   "plan_spice": true,
+  "plan_variety": true,
   "plan_party size": true
  },
  {
@@ -489,12 +489,12 @@
   ],
   "plan_total": 39.0,
   "plan_pass": true,
-  "plan_variety": true,
   "plan_valid dishes": true,
   "plan_budget": true,
   "plan_restrictions": true,
   "plan_typed notes": true,
   "plan_spice": true,
+  "plan_variety": true,
   "plan_party size": true
  },
  {
@@ -508,12 +508,12 @@
   ],
   "plan_total": 23.0,
   "plan_pass": true,
-  "plan_variety": true,
   "plan_valid dishes": true,
   "plan_budget": true,
   "plan_restrictions": true,
   "plan_typed notes": true,
   "plan_spice": true,
+  "plan_variety": true,
   "plan_party size": true
  },
  {
@@ -527,12 +527,12 @@
   ],
   "plan_total": 27.0,
   "plan_pass": true,
-  "plan_variety": true,
   "plan_valid dishes": true,
   "plan_budget": true,
   "plan_restrictions": true,
   "plan_typed notes": true,
   "plan_spice": true,
+  "plan_variety": true,
   "plan_party size": true
  },
  {
@@ -547,12 +547,12 @@
   ],
   "plan_total": 35.0,
   "plan_pass": false,
-  "plan_variety": true,
   "plan_valid dishes": true,
   "plan_budget": true,
   "plan_restrictions": true,
   "plan_typed notes": false,
   "plan_spice": true,
+  "plan_variety": true,
   "plan_party size": true
  },
  {
@@ -563,12 +563,12 @@
   ],
   "plan_total": 15.0,
   "plan_pass": true,
-  "plan_variety": true,
   "plan_valid dishes": true,
   "plan_budget": true,
   "plan_restrictions": true,
   "plan_typed notes": true,
   "plan_spice": true,
+  "plan_variety": true,
   "plan_party size": true
  },
  {
@@ -582,13 +582,13 @@
    4
   ],
   "plan_total": 78.0,
-  "plan_pass": true,
-  "plan_variety": false,
+  "plan_pass": false,
   "plan_valid dishes": true,
   "plan_budget": true,
   "plan_restrictions": true,
   "plan_typed notes": true,
   "plan_spice": true,
+  "plan_variety": false,
   "plan_party size": true
  },
  {
@@ -599,12 +599,12 @@
   ],
   "plan_total": 15.0,
   "plan_pass": true,
-  "plan_variety": true,
   "plan_valid dishes": true,
   "plan_budget": true,
   "plan_restrictions": true,
   "plan_typed notes": true,
   "plan_spice": true,
+  "plan_variety": true,
   "plan_party size": true
  },
  {
@@ -618,12 +618,12 @@
   ],
   "plan_total": 57.0,
   "plan_pass": true,
-  "plan_variety": true,
   "plan_valid dishes": true,
   "plan_budget": true,
   "plan_restrictions": true,
   "plan_typed notes": true,
   "plan_spice": true,
+  "plan_variety": true,
   "plan_party size": true
  },
  {
@@ -638,12 +638,12 @@
   ],
   "plan_total": 72.0,
   "plan_pass": true,
-  "plan_variety": true,
   "plan_valid dishes": true,
   "plan_budget": true,
   "plan_restrictions": true,
   "plan_typed notes": true,
   "plan_spice": true,
+  "plan_variety": true,
   "plan_party size": true
  },
  {
@@ -655,12 +655,12 @@
   ],
   "plan_total": 16.0,
   "plan_pass": true,
-  "plan_variety": true,
   "plan_valid dishes": true,
   "plan_budget": true,
   "plan_restrictions": true,
   "plan_typed notes": true,
   "plan_spice": true,
+  "plan_variety": true,
   "plan_party size": true
  },
  {
@@ -676,12 +676,12 @@
   ],
   "plan_total": 56.0,
   "plan_pass": true,
-  "plan_variety": true,
   "plan_valid dishes": true,
   "plan_budget": true,
   "plan_restrictions": true,
   "plan_typed notes": true,
   "plan_spice": true,
+  "plan_variety": true,
   "plan_party size": true
  },
  {
@@ -692,13 +692,13 @@
    7
   ],
   "plan_total": 16.0,
-  "plan_pass": true,
-  "plan_variety": false,
+  "plan_pass": false,
   "plan_valid dishes": true,
   "plan_budget": true,
   "plan_restrictions": true,
   "plan_typed notes": true,
   "plan_spice": true,
+  "plan_variety": false,
   "plan_party size": true
  },
  {
@@ -712,12 +712,12 @@
   ],
   "plan_total": 40.0,
   "plan_pass": true,
-  "plan_variety": true,
   "plan_valid dishes": true,
   "plan_budget": true,
   "plan_restrictions": true,
   "plan_typed notes": true,
   "plan_spice": true,
+  "plan_variety": true,
   "plan_party size": true
  },
  {
@@ -732,12 +732,12 @@
   ],
   "plan_total": 48.0,
   "plan_pass": false,
-  "plan_variety": true,
   "plan_valid dishes": true,
   "plan_budget": true,
   "plan_restrictions": true,
   "plan_typed notes": false,
   "plan_spice": true,
+  "plan_variety": true,
   "plan_party size": true
  }
 ]
