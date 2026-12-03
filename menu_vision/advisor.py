@@ -65,7 +65,7 @@ _INTENTS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("allergen", ("allerg", "peanut", "nut", "dairy", "milk", "gluten", "shellfish",
                   "egg", "soy", "sesame", "safe", "过敏", "安全")),
     ("vegetarian", ("vegetarian", "vegan", "meat", "pork", "素食", "素", "肉")),
-    ("spice", ("spicy", "spice", "hot", "chilli", "chili", "辣", "麻")),
+    ("spice", ("spicy", "spice", "hot", "chilli", "chili", "mild", "辣", "麻")),
     ("price", ("price", "cost", "expensive", "cheap", "how much", "¥", "钱",
                "贵", "便宜")),
     ("portion", ("portion", "enough", "feed", "share", "how many", "size",
@@ -84,7 +84,9 @@ def _intent(question: str) -> str:
     for name, keywords in _INTENTS:
         if any(keyword in text for keyword in keywords):
             return name
-    return "describe"
+    # Not a question the facts answer: the model gets it. This used to be
+    # "describe", so "Which dish here is the mildest?" got the plan summary.
+    return "other"
 
 
 # Allergen -> how a waiter would say it. Used to fill the phrase a student
@@ -258,7 +260,7 @@ def _answer_menu(
     items = list(result.items)
     dishes = len(slot_template(profile.party_size))
 
-    if intent == "recommend" or intent == "describe":
+    if intent in ("recommend", "describe", "other"):
         if not recs.plan.slots:
             return "No plan yet - scan a menu first."
         names = ", ".join(
@@ -562,7 +564,9 @@ def ask_about_menu(
     """Answer a question about the whole menu."""
     intent = _intent(question)
     fallback = _answer_menu(intent, result, profile, recs)
-    if intent in ("price", "portion", "vegetarian", "spice", "recommend", "describe"):
+    # A general "describe" or an unrecognised question goes to the model; the
+    # plan summary is only the fallback when there is no model.
+    if intent in ("price", "portion", "vegetarian", "spice", "recommend"):
         return Answer(text=fallback, source="facts")
     return _ask(question, menu_context(result, profile, recs), fallback, client,
                 language=language)

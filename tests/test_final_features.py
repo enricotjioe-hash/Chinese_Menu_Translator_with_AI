@@ -319,6 +319,17 @@ class NotesInPlanTests(unittest.TestCase):
         self.assertIn("your note rules it out", reasons[1])
 
 
+class QuestionRoutingTests(unittest.TestCase):
+    """A question the facts cannot answer goes to the model, not to a canned summary."""
+
+    def test_routing(self):
+        from menu_vision.advisor import _intent
+        self.assertEqual(_intent("Which dish here is the mildest?"), "spice")
+        self.assertEqual(_intent("Is this halal?"), "other")
+        self.assertEqual(_intent("What goes well with rice?"), "other")
+        self.assertEqual(_intent("how much is it"), "price")
+
+
 class TimeoutTests(unittest.TestCase):
     """A read timeout is not retried: the same long job would only start over."""
 
@@ -341,6 +352,11 @@ class TimeoutTests(unittest.TestCase):
     def test_vision_wait_covers_a_big_menu(self):
         # 272 s measured on a 40-dish board (4 Dec).
         self.assertGreaterEqual(Settings().vision_timeout, 300)
+        # .env.example is what a teammate copies, and it overrides the default.
+        example = (Path(__file__).resolve().parents[1] / ".env.example").read_text()
+        for line in example.splitlines():
+            if line.startswith("MENU_VISION_TIMEOUT="):
+                self.assertGreaterEqual(float(line.split("=", 1)[1]), 300)
 
 
 if __name__ == "__main__":

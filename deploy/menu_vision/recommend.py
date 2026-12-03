@@ -866,6 +866,44 @@ def _pick_slot(
     return pool[0]
 
 
+def _add_variety(chosen, eligible, used, items, budget) -> None:
+    """Swap one pick for another kind of dish when the meal is all one kind.
+
+    The meal check flags "every dish is noodle" when the table could eat
+    something else here, so the plan fixes it first: the weakest pick of the
+    repeated kind makes way for the best-ranked allowed dish of another kind,
+    if the total still fits the budget. Same rule as the check (variety_ok,
+    counted over the dishes this table may eat).
+    """
+    from .review import _category, variety_ok  # review imports this module
+    if len(chosen) < 2:
+        return
+    by_id = {item.id: item for item in items}
+    allowed = [by_id[dish.item_id] for dish in eligible if dish.item_id in by_id]
+    ids = [dish.item_id for _, dish in chosen]
+    if variety_ok(ids, items, allowed):
+        return
+    kinds = {_category(by_id[i]) for i in ids if i in by_id}
+    candidate = next(
+        (dish for dish in eligible  # eligible is best-first
+         if dish.item_id not in used and dish.item_id in by_id
+         and _category(by_id[dish.item_id]) and _category(by_id[dish.item_id]) not in kinds),
+        None,
+    )
+    if candidate is None:
+        return
+    rank = {dish.item_id: n for n, dish in enumerate(eligible)}
+    index = max(range(len(chosen)), key=lambda n: rank.get(chosen[n][1].item_id, 0))
+    trial = list(chosen)
+    trial[index] = (trial[index][0], candidate)
+    spent = _total(trial)
+    if budget is not None and spent is not None and spent > budget + BUDGET_TOLERANCE:
+        return
+    used.discard(chosen[index][1].item_id)
+    used.add(candidate.item_id)
+    chosen[index] = trial[index]
+
+
 def build_plan(
     items: Sequence[EnrichedItem],
     profile: TasteProfile,
@@ -952,6 +990,8 @@ def build_plan(
             dropped.append(chosen[victim][0])
             used.discard(chosen[victim][1].item_id)
             chosen.pop(victim)
+
+    _add_variety(chosen, eligible, used, items, budget)
 
     total_known = _total(chosen)
     unpriced = sum(1 for _, dish in chosen if dish.price_value is None)

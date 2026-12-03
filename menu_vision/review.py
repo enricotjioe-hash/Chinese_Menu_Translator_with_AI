@@ -128,10 +128,16 @@ def _category(item: EnrichedItem) -> str:
     return (item.dish.category or "").strip().lower()
 
 
-def variety_ok(dish_ids: Sequence[int], items: Sequence[EnrichedItem]) -> bool:
-    """Not all one category, when the menu and the size of the meal allow more."""
+def variety_ok(dish_ids: Sequence[int], items: Sequence[EnrichedItem],
+               allowed: Sequence[EnrichedItem] | None = None) -> bool:
+    """Not all one category, when the menu and the size of the meal allow more.
+
+    `allowed` is the part of the menu this table may eat. A pork rice bowl does
+    not count as "another kind of dish" for someone who wrote "no pork".
+    """
     by_id = {item.id: item for item in items}
-    on_menu = {_category(item) for item in items if _category(item)}
+    on_menu = {_category(item) for item in (items if allowed is None else allowed)
+               if _category(item)}
     in_meal = {_category(by_id[i]) for i in dish_ids if i in by_id and _category(by_id[i])}
     need = min(2, len(on_menu), len(set(dish_ids)))
     return len(in_meal) >= need
@@ -196,7 +202,8 @@ def check_meal(
         else "Too spicy: " + ", ".join(item.cn for item in hot),
     ))
 
-    varied = variety_ok(list(dict.fromkeys(dish_ids)), items)
+    allowed = [item for item in items if hard_exclusion(item, profile) is None]
+    varied = variety_ok(list(dict.fromkeys(dish_ids)), items, allowed)
     kinds = sorted({_category(item) for item in chosen if _category(item)})
     result.checks.append(Check(
         "variety", varied,
