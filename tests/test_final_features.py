@@ -348,6 +348,20 @@ class ReadOnlyDiskTests(unittest.TestCase):
                 os.chmod(locked, 0o755)
 
 
+class DislikeWinsTests(unittest.TestCase):
+    """"Not again" is never undone by the budget swap or the variety step."""
+
+    def test_budget_swap_does_not_bring_back_a_disliked_dish(self):
+        from menu_vision.preferences import event_from_item
+        items = [dish(1, "凉瓜鸡蛋饭", 12, category="rice bowl"), dish(2, "西红柿蛋饭", 12, category="rice bowl"),
+                 dish(3, "酸辣土豆丝", 11, category="rice bowl"), dish(4, "木耳肉片饭", 14, category="rice bowl")]
+        profile = TasteProfile(party_size=1, budget_total=20)
+        events = [event_from_item(items[2], "dislike")]
+        ids = [slot.item_id for slot in build_plan(items, profile, events).plan.slots]
+        self.assertTrue(ids)
+        self.assertNotIn(3, ids)
+
+
 class TimeoutTests(unittest.TestCase):
     """A read timeout is not retried: the same long job would only start over."""
 

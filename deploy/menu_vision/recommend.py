@@ -778,10 +778,12 @@ def _best_swap(
     chosen: list[tuple[str, ScoredDish]],
     pools: dict[str, list[ScoredDish]],
     used: set[int],
+    disliked: frozenset[str] = frozenset(),
 ) -> tuple[int, ScoredDish] | None:
     """Swap one dish for a cheaper one of the same course, losing the least score.
 
-    Always strictly cheaper, so the repair loop cannot oscillate.
+    Always strictly cheaper, so the repair loop cannot oscillate. Never a dish
+    the diner said "Not again" to: saving a yuan does not override that.
     """
     best: tuple[float, int, ScoredDish] | None = None
     for index, (slot, current) in enumerate(chosen):
@@ -789,6 +791,8 @@ def _best_swap(
             continue
         for candidate in pools.get(slot, []):
             if candidate.item_id in used or candidate.price_value is None:
+                continue
+            if name_key(candidate.cn) in disliked:
                 continue
             if candidate.price_value >= current.price_value:
                 continue
@@ -866,7 +870,7 @@ def _pick_slot(
     return pool[0]
 
 
-def _add_variety(chosen, eligible, used, items, budget) -> None:
+def _add_variety(chosen, eligible, used, items, budget, disliked=frozenset()) -> None:
     """Swap one pick for another kind of dish when the meal is all one kind.
 
     The meal check flags "every dish is noodle" when the table could eat
@@ -887,6 +891,7 @@ def _add_variety(chosen, eligible, used, items, budget) -> None:
     candidate = next(
         (dish for dish in eligible  # eligible is best-first
          if dish.item_id not in used and dish.item_id in by_id
+         and name_key(dish.cn) not in disliked  # "Not again" beats variety
          and _category(by_id[dish.item_id]) and _category(by_id[dish.item_id]) not in kinds),
         None,
     )
@@ -973,7 +978,7 @@ def build_plan(
             spent = _total(chosen)
             if spent is None or spent <= budget + BUDGET_TOLERANCE:
                 break
-            swap = _best_swap(chosen, pools, used)
+            swap = _best_swap(chosen, pools, used, ctx.disliked)
             if swap is not None:
                 index, candidate = swap
                 used.discard(chosen[index][1].item_id)
@@ -991,7 +996,7 @@ def build_plan(
             used.discard(chosen[victim][1].item_id)
             chosen.pop(victim)
 
-    _add_variety(chosen, eligible, used, items, budget)
+    _add_variety(chosen, eligible, used, items, budget, ctx.disliked)
 
     total_known = _total(chosen)
     unpriced = sum(1 for _, dish in chosen if dish.price_value is None)

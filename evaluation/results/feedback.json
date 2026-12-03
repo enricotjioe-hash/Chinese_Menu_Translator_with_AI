@@ -16,9 +16,9 @@
  {
   "menu": "test",
   "persona": "vegetarian_pair",
-  "disliked": "西红柿蛋饭",
+  "disliked": "酸辣土豆丝",
   "left_plan": true,
-  "plan_size_after": 1
+  "plan_size_after": 2
  },
  {
   "menu": "test",
@@ -30,7 +30,7 @@
  {
   "menu": "test",
   "persona": "halal_trio",
-  "disliked": "凉瓜鸡蛋饭",
+  "disliked": "酸辣土豆丝",
   "left_plan": true,
   "plan_size_after": 5
  },
@@ -128,7 +128,7 @@
  {
   "menu": "test4",
   "persona": "halal_trio",
-  "disliked": "潮汕肉卷饭",
+  "disliked": "卤水鸭腿饭",
   "left_plan": true,
   "plan_size_after": 5
  },
@@ -163,9 +163,9 @@
  {
   "menu": "test5",
   "persona": "halal_trio",
-  "disliked": "原味抄手",
+  "disliked": "椒麻酱汁拌面",
   "left_plan": true,
-  "plan_size_after": 5
+  "plan_size_after": 3
  },
  {
   "menu": "test6",
@@ -213,8 +213,8 @@
   "menu": "test7",
   "persona": "four_friends_mild",
   "disliked": "潮式瘦肉粿条",
-  "left_plan": false,
-  "plan_size_after": 5
+  "left_plan": true,
+  "plan_size_after": 4
  },
  {
   "menu": "test7",
@@ -270,6 +270,6 @@
   "persona": "halal_trio",
   "disliked": "花生酱拌面",
   "left_plan": true,
-  "plan_size_after": 5
+  "plan_size_after": 4
  }
 ]
