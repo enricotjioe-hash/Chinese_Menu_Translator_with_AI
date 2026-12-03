@@ -411,6 +411,15 @@ def _saved_menus_panel() -> None:
             )
             st.button("Open", key=f"open_{menu.id}", icon=":material/menu_book:",
                       on_click=_open_saved, args=(menu.id,))
+            # A popover is the confirm step: one tap opens it, a second deletes.
+            with st.popover("", icon=":material/delete:", help="Delete this saved menu"):
+                st.markdown(f"Delete **{menu.restaurant}**? This cannot be undone.")
+                st.button("Delete", key=f"delete_{menu.id}", type="primary",
+                          icon=":material/delete:", on_click=_delete_saved, args=(menu.id,))
+
+
+def _delete_saved(menu_id: int) -> None:
+    library().delete(menu_id)
 
 
 def _sample_gallery() -> None:

@@ -106,6 +106,19 @@ class NewMenuFlowTests(PageTests):
         self.assertEqual(open_buttons, [])
         self.assertTrue(any("Menus you read are saved here" in i.value for i in self.at.info))
 
+    def test_a_saved_menu_can_be_deleted(self):
+        from menu_vision.library import MenuLibrary
+        from menu_vision.models import MenuResult
+        lib = MenuLibrary(Path(self.tmp.name))
+        lib.save("Da Fu Di", b"photo", MenuResult(items=[]), filename="dafudi.jpg")
+        self.at.run()
+        self.assertIn("Da Fu Di", self.at.selectbox(key="saved_restaurant").options[0])
+        menu_id = lib.menus()[0].id
+        self.at.button(key=f"delete_{menu_id}").click().run()
+        self.assertFalse(self.at.exception)
+        self.assertEqual([m for m in lib.menus() if not m.seeded], [])
+        self.assertTrue(any("Menus you read are saved here" in i.value for i in self.at.info))
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
