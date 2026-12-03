@@ -354,7 +354,11 @@ class TimeoutTests(unittest.TestCase):
     def test_timeout_fails_once_not_three_times(self):
         import requests
         from menu_vision.llm import OpenAICompatibleClient
-        client = OpenAICompatibleClient(Settings.from_env(), model="m", timeout=1)
+        import dataclasses
+        # A fake key: this test never reaches the network, and must pass on a
+        # teammate's machine that has no .env yet.
+        settings = dataclasses.replace(Settings.from_env(), llm_api_key="test-key")
+        client = OpenAICompatibleClient(settings, model="m", timeout=1)
         calls = []
 
         def slow(body):
